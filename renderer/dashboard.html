@@ -662,6 +662,7 @@
   <div class="taskmenu" id="taskmenu">
     <div class="tmi" id="tmAddSub">+ Add subtask</div>
     <div class="tmi" id="tmNote">Set resume note</div>
+    <div class="tmi" id="tmEst">Set estimate (min)</div>
     <div class="tmi" id="tmRename">Rename</div>
     <div class="tmi danger" id="tmDelete">Delete</div>
   </div>
@@ -1314,7 +1315,7 @@
           bankBtn.classList.toggle("show", bankMin >= 1);
           if (bankMin >= 1) bankBtn.textContent = `Bank +${bankMin}m`;
         }
-        if (s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 60000)) {
+        if (s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 600000)) {
           showCheckin(s.pendingCheckin);
         } else if ($("#checkinBar")?.classList.contains("show")) {
           $("#checkinBar").classList.remove("show");
@@ -1449,7 +1450,9 @@
             ec.className = "est-chip" + (estMin && actMin > estMin ? " over" : "");
             if (it.id) ec.setAttribute("data-focus-chip-id", it.id);
             ec.textContent = estMin ? `${actMin}m / ${estMin}m` : `${actMin}m`;
-            ec.title = estMin ? `Tracked ${actMin}m of ${estMin}m estimate` : `Tracked ${actMin}m`;
+            ec.title = estMin ? `Tracked ${actMin}m of ${estMin}m estimate (click to edit)` : `Tracked ${actMin}m (click to set estimate)`;
+            ec.style.cursor = "pointer";
+            ec.addEventListener("click", (e) => { e.stopPropagation(); openTaskEstimateEdit(i, row, ec); });
             row.appendChild(ec);
           }
 
@@ -2654,8 +2657,10 @@
         ts.textContent = relTime(n.ts);
         const act = document.createElement("span"); act.className = "nact";
         if (n.url) {
-          const lk = document.createElement("span"); lk.className = "na link";
-          lk.title = n.url; lk.innerHTML = ICO_NLINK;
+          const lk = document.createElement("button"); lk.className = "na link";
+          lk.type = "button";
+          lk.title = `Open link: ${n.url}`; lk.innerHTML = ICO_NLINK;
+          lk.addEventListener("click", (e) => { e.stopPropagation(); api.ui("openExternalUrl", n.url); });
           act.appendChild(lk);
         }
         const del = document.createElement("button"); del.className = "na del"; del.title = "Delete note";
@@ -2693,6 +2698,38 @@
         m.style.left = Math.round(left) + "px";
         m.style.top = Math.round(top) + "px";
       }
+      function openTaskEstimateEdit(i, rowEl, replaceEl) {
+        if (i < 0 || !cur || !cur.subtasks[i] || !rowEl) return;
+        const curMin = cur.subtasks[i].estSec ? Math.round(cur.subtasks[i].estSec / 60) : 25;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.min = "0";
+        inp.max = "600";
+        inp.className = "renInp";
+        inp.style.maxWidth = "78px";
+        inp.placeholder = "min";
+        inp.value = String(curMin);
+        if (replaceEl) replaceEl.replaceWith(inp);
+        else rowEl.appendChild(inp);
+        inp.focus(); inp.select();
+        let done = false;
+        const commit = (save) => {
+          if (done) return; done = true;
+          const v = Number(inp.value);
+          lastSubsKey = "";
+          if (save && Number.isFinite(v) && v >= 0) api.cmd("setSubEstimate", { i, estMin: v });
+          else render(cur);
+        };
+        inp.addEventListener("click", e => e.stopPropagation());
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") commit(true); else if (e.key === "Escape") commit(false); });
+        inp.addEventListener("blur", () => commit(true));
+      }
+      $("#tmEst")?.addEventListener("click", () => {
+        $("#taskmenu").classList.remove("open");
+        const i = tmIdx;
+        const row = $("#subs").querySelector(`.srow[data-pi="${i}"]`);
+        if (row) openTaskEstimateEdit(i, row, row.querySelector(".est-chip"));
+      });
       $("#tmDelete").addEventListener("click", () => {
         $("#taskmenu").classList.remove("open");
         if (tmIdx >= 0) api.cmd("delSub", tmIdx);
@@ -2931,7 +2968,8 @@
         (s.subtasks || []).forEach(st => {
           if (!st.done && st.id) items.push({ sec: "Tasks", title: `Focus task: ${st.t}`, tag: s.activeSubtaskId === st.id ? "Pinned" : "Pin", run: () => api.cmd("setActiveSubtask", st.id) });
         });
-        (s.notes || []).slice(0, 6).forEach(n => {
+        const notePool = rawQ ? (s.notes || []) : (s.notes || []).slice(0, 6);
+        notePool.forEach(n => {
           const title = n.title || n.text || "Untitled note";
           items.push({ sec: "Notes", title: `Open note: ${title}`, tag: "Note", run: () => openNoteEditor(n.id) });
         });
@@ -2998,7 +3036,7 @@
         if (doneBtn) doneBtn.style.display = checkinSubId ? "" : "none";
         bar.classList.add("show");
         clearTimeout(checkinTimer);
-        checkinTimer = setTimeout(() => bar.classList.remove("show"), 45000);
+        checkinTimer = setTimeout(() => bar.classList.remove("show"), 600000);
       }
       function commitCheckinCue() {
         const cue = $("#checkinCueInp")?.value.trim();

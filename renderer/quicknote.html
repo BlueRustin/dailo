@@ -217,11 +217,11 @@ body { padding: 6px; }
 
   <div class="write-wrap">
     <input type="text" class="title-input" id="noteTitle" placeholder="Note title…" maxlength="120" spellcheck="false" autocomplete="off" />
-    <textarea class="body-textarea" id="noteBody" placeholder="Capture a thought, snippet, or resume cue…" spellcheck="false"></textarea>
+    <textarea class="body-textarea" id="noteBody" maxlength="8000" placeholder="Capture a thought, snippet, or resume cue…" spellcheck="false"></textarea>
   </div>
 
   <div class="foot">
-    <span class="foot-hint">Ctrl+Enter saves &amp; hides · Ctrl+N new note</span>
+    <span class="foot-hint">Ctrl+Enter saves &amp; hides · Ctrl+N new note <button class="pill-btn" id="btnResumeRecent" style="display:none;margin-left:6px;padding:2px 7px;font-size:10px;"></button></span>
     <div class="foot-right">
       <span class="save-pill" id="savePill">Saved ✓</span>
       <span class="char-count" id="charCount">0 / 8,000</span>
@@ -335,6 +335,26 @@ function applyTheme(s) {
   if (s && s.theme) document.documentElement.dataset.theme = s.theme === "light" ? "light" : "dark";
 }
 
+function syncResumeRecentBtn() {
+  const btn = document.getElementById("btnResumeRecent");
+  if (!btn) return;
+  const recent = currentNotes[0];
+  const isFresh = !activeNoteId && !titleInp.value.trim() && !bodyInp.value.trim();
+  if (isFresh && recent && (Date.now() - (recent.ts || 0) < 900000)) {
+    const lbl = (recent.title || recent.text || "Recent").trim().slice(0, 22);
+    btn.textContent = `Resume: ${lbl}`;
+    btn.style.display = "inline-flex";
+  } else {
+    btn.style.display = "none";
+  }
+}
+
+document.getElementById("btnResumeRecent")?.addEventListener("click", () => {
+  if (currentNotes[0]) loadNote(currentNotes[0]);
+  syncResumeRecentBtn();
+  bodyInp.focus();
+});
+
 if (api) {
   if (api.getState) {
     api.getState().then(s => {
@@ -343,9 +363,8 @@ if (api) {
         currentFolders = s.noteFolders || [];
         currentNotes = s.notes || [];
         updateFolderOptions(currentFolders);
-        const recent = currentNotes[0];
-        if (recent && (Date.now() - (recent.ts || 0) < 900000)) loadNote(recent);
-        else loadNote(null);
+        loadNote(null);
+        syncResumeRecentBtn();
       }
     });
   }
@@ -356,6 +375,13 @@ if (api) {
         currentFolders = s.noteFolders || [];
         currentNotes = s.notes || [];
         updateFolderOptions(currentFolders);
+        if (activeNoteId && document.activeElement !== titleInp) {
+          const match = currentNotes.find(n => n.id === activeNoteId);
+          if (match && match.title && match.title !== titleInp.value) {
+            titleInp.value = match.title;
+          }
+        }
+        syncResumeRecentBtn();
       }
     });
   }
@@ -369,12 +395,7 @@ if (api) {
               applyTheme(s);
               currentFolders = s.noteFolders || [];
               currentNotes = s.notes || [];
-              const hasDraft = !!(titleInp.value.trim() || bodyInp.value.trim());
-              if (!hasDraft) {
-                const recent = currentNotes[0];
-                if (recent && (Date.now() - (recent.ts || 0) < 900000)) loadNote(recent);
-                else loadNote(null);
-              }
+              syncResumeRecentBtn();
             }
             setTimeout(() => (titleInp.value ? bodyInp.focus() : titleInp.focus()), 60);
           });

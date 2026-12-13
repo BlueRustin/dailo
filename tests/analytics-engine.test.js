@@ -18,7 +18,8 @@ const {
   computeExamPace,
   computeMilestonesSummary,
   isBacklogTask,
-  computeEarnedBreakSec
+  computeEarnedBreakSec,
+  buildDayTimelineBlocks
 } = require("../lib/analytics-engine");
 
 function makeBaseState(now = new Date(2026, 11, 11, 14, 30, 0)) {
@@ -348,4 +349,24 @@ test("computeMilestonesSummary isolates hours from startDay, scopes by subject, 
   assert.equal(osMs.remHours, 18);
   assert.equal(osMs.reqDaily, 0.9); // 18h / 20 days = 0.9h/d
   assert.equal(res.combinedReqDaily, 1.9); // 1.0 + 0.9 combined load
+});
+
+test("buildDayTimelineBlocks computes chronological positions, span hours, and longest block", () => {
+  const day = "2026-12-13";
+  const base = new Date(2026, 11, 13, 0, 0, 0, 0).getTime();
+  const logs = [
+    { id: "a", dayKey: day, tsStart: base + 9 * 3600000, tsEnd: base + 9.5 * 3600000, durSec: 1800, subject: "Math", rating: "deep", completed: true },
+    { id: "b", dayKey: day, tsStart: base + 14 * 3600000, tsEnd: base + 15.5 * 3600000, durSec: 5400, subject: "Code", rating: "good", completed: true },
+    { id: "other", dayKey: "2026-12-12", tsStart: base - 3600000, tsEnd: base, durSec: 3600, subject: "Other" }
+  ];
+  const tl = buildDayTimelineBlocks(logs, day);
+  assert.equal(tl.blocks.length, 2);
+  assert.equal(tl.totalSec, 7200);
+  assert.equal(tl.longestSec, 5400);
+  assert.equal(tl.firstStartMin, 9 * 60);
+  assert.equal(tl.lastEndMin, 15.5 * 60);
+  assert.ok(tl.startHour <= 8);
+  assert.ok(tl.endHour >= 22);
+  assert.ok(tl.blocks[0].leftPct < tl.blocks[1].leftPct);
+  assert.ok(tl.blocks[1].widthPct > tl.blocks[0].widthPct);
 });

@@ -918,6 +918,117 @@
     .av-rate-btn.on-good { background: rgba(59, 130, 246, 0.22); color: #60A5FA; }
     .av-rate-btn.on-distracted { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
 
+    /* Day Timeline + Session Log Filter Pills */
+    .av-tl-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 6px 2px;
+      min-height: 150px;
+    }
+    .av-tl-track {
+      position: relative;
+      height: 54px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--av-surface2) 72%, transparent);
+      border: 1px solid var(--av-border);
+      overflow: hidden;
+    }
+    .av-tl-tickline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--av-border);
+      pointer-events: none;
+    }
+    .av-tl-block {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      border-radius: 6px;
+      background: #9CA3B0;
+      border: 1px solid rgba(255,255,255,0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .av-tl-block.r-deep { background: #34D399; border-color: rgba(52,211,153,0.7); }
+    .av-tl-block.r-good { background: #60A5FA; border-color: rgba(96,165,250,0.7); }
+    .av-tl-block.r-distracted { background: #F59E0B; border-color: rgba(245,158,11,0.7); }
+    .av-tl-block.is-part {
+      background: repeating-linear-gradient(135deg, rgba(156,163,176,0.28) 0 4px, rgba(156,163,176,0.08) 4px 8px);
+      border-style: dashed;
+    }
+    .av-tl-block:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.14);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+    .av-tl-axis {
+      position: relative;
+      height: 14px;
+      font-family: var(--av-mono);
+      font-size: 9.5px;
+      color: var(--av-ink3);
+    }
+    .av-tl-axis span {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .av-tl-axis span:first-child { transform: translateX(0); }
+    .av-tl-axis span:last-child { transform: translateX(-100%); }
+    .av-tl-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      color: var(--av-ink3);
+    }
+    .av-tl-legend i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+    .av-log-filters {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .av-lf-btn {
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--av-ink3);
+      background: var(--av-surface2);
+      border: 1px solid var(--av-border);
+      transition: all 0.12s ease;
+    }
+    .av-lf-btn:hover { color: var(--av-ink); border-color: var(--av-border2); }
+    .av-lf-btn.on { color: var(--av-ink); border-color: var(--av-accent); background: rgba(59,130,246,0.16); }
+    .av-log-more {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--av-ink2);
+      background: var(--av-surface2);
+      border: 1px solid var(--av-border);
+      text-align: center;
+    }
+    .av-log-more:hover { color: var(--av-ink); border-color: var(--av-border2); }
+
     /* Empty + Tooltip + Modal */
     .av-empty {
       flex: 1 1 auto;
@@ -1184,8 +1295,10 @@
       let subjectFilter = null; // null | <subjectName>
       let heroMode = "bars"; // "bars" | "compare"
       let allocMode = "subjects"; // "subjects" | "tasks" | "modes"
-      let flowMode = "trajectory"; // "trajectory" | "hourly" | "apps"
+      let flowMode = "trajectory"; // "trajectory" | "timeline" | "hourly" | "apps"
       let auditMode = "heatmap"; // "heatmap" | "ledger"
+      let logFilter = "all"; // "all" | "deep" | "good" | "distracted" | "partial"
+      let logLimit = 40;
       let lastRenderKey = "";
       let lastFlowRenderer = null;
 
@@ -1321,9 +1434,15 @@
         });
       }
 
-      function filterHistoryBySubject(rawHist, subj) {
+      function filterHistoryBySubject(rawHist, subj, st) {
         if (!subj) return rawHist;
         const out = {};
+        const logsByDayItems = {};
+        for (const l of getFilteredLogs(st)) {
+          if (!l || l.subject !== subj || !l.dayKey || !l.taskTitle) continue;
+          if (!logsByDayItems[l.dayKey]) logsByDayItems[l.dayKey] = {};
+          logsByDayItems[l.dayKey][l.taskTitle] = (logsByDayItems[l.dayKey][l.taskTitle] || 0) + (l.durSec || 0);
+        }
         for (const [dk, rec] of Object.entries(rawHist || {})) {
           const sSec = (rec && rec.tasks && rec.tasks[subj]) || 0;
           if (sSec <= 0) continue;
@@ -1337,7 +1456,7 @@
             sec: sSec,
             sessions: Math.max(1, Math.round((rec.sessions || 1) * scale)),
             tasks: { [subj]: sSec },
-            items: rec.items || {},
+            items: logsByDayItems[dk] || {},
             hourly,
             modes
           };
@@ -1345,11 +1464,20 @@
         return out;
       }
 
-      function computeCalibrationForState(st) {
+      function computeCalibrationForState(st, dates) {
         let count = 0, totalEst = 0, totalAct = 0;
-        const addList = (list) => {
+        const dateSet = dates ? new Set(dates.map(dayKey)) : null;
+        const loggedTaskNames = dateSet ? new Set(
+          getFilteredLogs(st)
+            .filter(l => l && dateSet.has(l.dayKey) && l.taskTitle)
+            .map(l => `${l.subject || ""}|${l.taskTitle}`)
+        ) : null;
+
+        const addList = (list, subjName) => {
+          if (subjectFilter && subjName !== subjectFilter) return;
           for (const it of (Array.isArray(list) ? list : [])) {
             if (!it || !(it.estSec > 0) || !(it.focusSec >= 60)) continue;
+            if (loggedTaskNames && loggedTaskNames.size > 0 && !loggedTaskNames.has(`${subjName || ""}|${it.t}`)) continue;
             count++;
             totalEst += it.estSec;
             totalAct += it.focusSec;
@@ -1357,15 +1485,15 @@
         };
         if (sessionFilter === "all") {
           for (const s of (Array.isArray(st.sessions) ? st.sessions : [])) {
-            for (const tk of (Array.isArray(s.tasks) ? s.tasks : [])) addList(tk.subtasks);
+            for (const tk of (Array.isArray(s.tasks) ? s.tasks : [])) addList(tk.subtasks, tk.name);
           }
         } else {
           const targetId = sessionFilter === "active" ? st.activeSession : sessionFilter;
           const found = (st.sessions || []).find(x => x.id === targetId);
           if (found && Array.isArray(found.tasks)) {
-            for (const tk of found.tasks) addList(tk.subtasks);
+            for (const tk of found.tasks) addList(tk.subtasks, tk.name);
           } else {
-            addList(st.subtasks);
+            addList(st.subtasks, st.task);
           }
         }
         if (!count || !totalEst) return null;
@@ -1375,6 +1503,17 @@
           avgEstMin: Math.round(totalEst / count / 60),
           avgActMin: Math.round(totalAct / count / 60)
         };
+      }
+
+      function resolveTargetDailyPace(st, hist) {
+        const ms = st.milestoneSummary;
+        if (Array.isArray(st.milestones) && st.milestones.length) {
+          if (ms && Array.isArray(ms.active) && ms.active.length) {
+            return { daysLeft: ms.nearest ? ms.nearest.daysLeft : 0, reqDaily: ms.combinedReqDaily || 0, label: ms.nearest ? ms.nearest.title : "Milestones" };
+          }
+          return null;
+        }
+        return computeExamSummary(st, hist);
       }
 
       function computeExamSummary(st, hist) {
@@ -1627,7 +1766,7 @@
         `;
       }
 
-      function renderAlloc(agg, st) {
+      function renderAlloc(agg, st, dates) {
         const srcMap = allocMode === "subjects" ? agg.tasks : allocMode === "tasks" ? agg.items : agg.modes;
         const entries = Object.entries(srcMap || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
         const sum = entries.reduce((acc, [, v]) => acc + v, 0);
@@ -1668,7 +1807,7 @@
                 <div class="av-hair-track"><div class="av-hair-fill" style="width:${pct}%;background:${col}"></div></div>
               </div>`;
           }).join("") + `</div>`;
-          const cal = computeCalibrationForState(st);
+          const cal = computeCalibrationForState(st, dates);
           const calHtml = cal
             ? `<div class="av-alloc-foot"><span>EST. CALIBRATION (${cal.count} TASKS)</span><strong>${cal.ratio}× (${cal.avgActMin}m vs ${cal.avgEstMin}m)</strong></div>`
             : "";
@@ -1765,8 +1904,111 @@
         `;
       }
 
-      // Editorial Multi-Line Angular Polyline Chart (US Electric Power Demand aesthetic)
       function renderFlow(st, hist, agg) {
+        const flowToggleHtml = `
+          <div class="av-mini-seg" data-grp="flow">
+            <button data-val="trajectory" class="${flowMode === "trajectory" ? "active" : ""}">Trajectory</button>
+            <button data-val="timeline" class="${flowMode === "timeline" ? "active" : ""}">Timeline</button>
+            <button data-val="hourly" class="${flowMode === "hourly" ? "active" : ""}">Hourly</button>
+            <button data-val="apps" class="${flowMode === "apps" ? "active" : ""}">Apps</button>
+          </div>`;
+
+        if (flowMode === "timeline") {
+          lastFlowRenderer = null;
+          const allLogs = getFilteredLogs(st);
+          let targetDk = dayKey(anchorDate);
+          let dayLogs = allLogs.filter(l => l && l.dayKey === targetDk);
+          if (!dayLogs.length && allLogs.length) {
+            const pDates = getPeriodDates();
+            const dSet = pDates ? new Set(pDates.map(dayKey)) : null;
+            const latest = allLogs.filter(l => l && (!dSet || dSet.has(l.dayKey))).sort((a, b) => (b.tsEnd || 0) - (a.tsEnd || 0))[0];
+            if (latest && latest.dayKey) {
+              targetDk = latest.dayKey;
+              dayLogs = allLogs.filter(l => l && l.dayKey === targetDk);
+            }
+          }
+          const tlDate = parseDayKey(targetDk);
+          const dayStartMs = tlDate ? new Date(tlDate.getFullYear(), tlDate.getMonth(), tlDate.getDate()).getTime() : 0;
+          const blocks = dayLogs.map(l => {
+            const durSec = Math.max(60, l.durSec || 0);
+            const tsEnd = l.tsEnd || ((l.tsStart || dayStartMs + 3600000) + durSec * 1000);
+            const tsStart = l.tsStart || (tsEnd - durSec * 1000);
+            const sMin = Math.max(0, Math.min(1439, Math.floor((tsStart - dayStartMs) / 60000)));
+            const eMin = Math.max(sMin + 2, Math.min(1440, Math.ceil((tsEnd - dayStartMs) / 60000)));
+            return { ...l, durSec, sMin, eMin };
+          }).sort((a, b) => a.sMin - b.sMin);
+
+          let minHr = 8, maxHr = 22, totalSec = 0, longestSec = 0;
+          for (const b of blocks) {
+            minHr = Math.min(minHr, Math.floor(b.sMin / 60));
+            maxHr = Math.max(maxHr, Math.ceil(b.eMin / 60));
+            totalSec += b.durSec;
+            if (b.durSec > longestSec) longestSec = b.durSec;
+          }
+          const startHr = Math.max(0, Math.floor(minHr / 2) * 2);
+          const endHr = Math.min(24, Math.max(startHr + 6, Math.ceil(maxHr / 2) * 2));
+          const spanMin = Math.max(60, (endHr - startHr) * 60);
+          const fmtMin = (m) => `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`;
+
+          let tlStage = "";
+          if (!blocks.length) {
+            tlStage = `
+              <div class="av-empty">
+                <strong>No timed blocks on ${tlDate ? `${MONTHS_SHORT[tlDate.getMonth()]} ${tlDate.getDate()}` : "this day"}</strong>
+                <span>Completed Pomodoro, Tracking, or Countdown blocks plot chronologically here.</span>
+              </div>`;
+          } else {
+            const ticks = [];
+            for (let h = startHr; h <= endHr; h += 2) {
+              const left = ((h * 60 - startHr * 60) / spanMin) * 100;
+              ticks.push({ h, left });
+            }
+            const tickLinesHtml = ticks.slice(1, -1).map(t => `<span class="av-tl-tickline" style="left:${t.left.toFixed(2)}%"></span>`).join("");
+            const axisHtml = ticks.map(t => `<span style="left:${t.left.toFixed(2)}%">${t.h === 24 ? "24h" : fmtHourShort(t.h)}</span>`).join("");
+            const blocksHtml = blocks.map(b => {
+              const left = Math.max(0, Math.min(99.2, ((b.sMin - startHr * 60) / spanMin) * 100));
+              const w = Math.max(1.0, Math.min(100 - left, ((b.eMin - b.sMin) / spanMin) * 100));
+              const cls = b.completed === false ? "is-part" : (b.rating ? `r-${b.rating}` : "");
+              const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus";
+              const rateTxt = b.completed === false ? "Partial" : (b.rating ? b.rating[0].toUpperCase() + b.rating.slice(1) : "Unrated");
+              return `<div class="av-tl-block ${cls}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%" data-tl-id="${esc(b.id || "")}" data-tip-main="${esc(fmtMin(b.sMin))}–${esc(fmtMin(b.eMin))} · ${esc(fmtDur(b.durSec))}" data-tip-sub="${esc(lbl)} (${esc(rateTxt)} · Click to cycle tag)"></div>`;
+            }).join("");
+
+            tlStage = `
+              <div class="av-tl-wrap">
+                <div class="av-tl-track">${tickLinesHtml}${blocksHtml}</div>
+                <div class="av-tl-axis">${axisHtml}</div>
+                <div class="av-tl-legend">
+                  <span><i style="background:#34D399"></i>Deep</span>
+                  <span><i style="background:#60A5FA"></i>Good</span>
+                  <span><i style="background:#F59E0B"></i>Drift</span>
+                  <span><i style="background:#9CA3B0"></i>Unrated</span>
+                  <span><i style="border:1px dashed #9CA3B0;background:transparent"></i>Partial</span>
+                </div>
+              </div>`;
+          }
+
+          const spanSummary = blocks.length
+            ? `${fmtMin(blocks[0].sMin)} → ${fmtMin(blocks[blocks.length - 1].eMin)} · LONGEST: ${fmtDur(longestSec)}`
+            : "00:00 – 24:00";
+          const tlDateLbl = tlDate ? `${DAYS_SHORT[tlDate.getDay()]} ${MONTHS_SHORT[tlDate.getMonth()]} ${tlDate.getDate()}` : targetDk;
+
+          flowCard.innerHTML = `
+            <div class="av-ed-hd">
+              <div>
+                <div class="av-ed-title">CHRONOLOGICAL TIMELINE</div>
+                <div class="av-ed-span">${esc(tlDateLbl.toUpperCase())} · ${blocks.length} BLOCK${blocks.length === 1 ? "" : "S"} · ${fmtDur(totalSec)}</div>
+              </div>
+              ${flowToggleHtml}
+            </div>
+            ${tlStage}
+            <div class="av-ed-foot">
+              <span>${esc(spanSummary)}</span>
+              <span>CLICK BLOCK TO RATE</span>
+            </div>`;
+          return;
+        }
+
         if (flowMode === "apps") {
           lastFlowRenderer = null;
           const periodDates = getPeriodDates();
@@ -1785,8 +2027,8 @@
           if (!rows.length) {
             stageHtml = `
               <div class="av-empty">
-                <strong>No app telemetry yet</strong>
-                <span>Active application windows while focusing appear here automatically.</span>
+                <strong>No active-focus app data yet</strong>
+                <span>Tracks foreground windows strictly while a focus timer is running.</span>
               </div>`;
           } else {
             stageHtml = `<div class="av-apps-list">` + rows.map(([app, sec], i) => {
@@ -1809,13 +2051,9 @@
             <div class="av-ed-hd">
               <div>
                 <div class="av-ed-title">ACTIVE FOCUS WINDOWS</div>
-                <div class="av-ed-span">${rows.length ? `${rows.length} APPS · ${fmtDur(totalAppSec)}` : "WINDOW TELEMETRY"}</div>
+                <div class="av-ed-span">${rows.length ? `${rows.length} APPS · ${fmtDur(totalAppSec)}` : "FOCUS-ONLY TELEMETRY"}</div>
               </div>
-              <div class="av-mini-seg" data-grp="flow">
-                <button data-val="trajectory">Trajectory</button>
-                <button data-val="hourly">Hourly</button>
-                <button data-val="apps" class="active">Apps</button>
-              </div>
+              ${flowToggleHtml}
             </div>
             ${stageHtml}
           `;
@@ -1827,21 +2065,12 @@
         const end = anchorDate > today ? today : anchorDate;
         const goalHours = Math.max(0.5, Number(st.goal || 4));
 
-        // Build 3 crisp comparable editorial series:
-        // Trajectory (14D cumulative hours):
-        //   - White: Actual cumulative focus hours
-        //   - Lime (#B8E636): Target Goal Trajectory (goalHours/day cumulative)
-        //   - Cyan (#38BDF8): Prior 14D Benchmark Pace (cumulative)
-        // Hourly (24h cumulative day curve):
-        //   - White: Selected period hourly profile
-        //   - Lime (#B8E636): Stretch benchmark (1.2x baseline or 1h/slot)
-        //   - Cyan (#38BDF8): 14-day rolling hourly average
         const labels = [];
         const sActual = [];
         const sTarget = [];
         const sBase = [];
         const metaRows = [];
-        const exam = computeExamSummary(st, hist);
+        const exam = resolveTargetDailyPace(st, hist);
         let titleTxt = "Focus trajectory";
         let spanTxt = "";
         let legendLabels = ["ACTUAL", "GOAL TARGET", "PRIOR PACE"];
@@ -1904,7 +2133,9 @@
               });
             }
             const firstD = addDays(end, -(winDays - 1));
-            spanTxt = `${winDays}-DAY CUMULATIVE (${MONTHS_SHORT[firstD.getMonth()]} ${firstD.getDate()} – ${MONTHS_SHORT[end.getMonth()]} ${end.getDate()}) · HOURS`;
+            spanTxt = range === "today"
+              ? `14-DAY MOMENTUM TO ${MONTHS_SHORT[end.getMonth()].toUpperCase()} ${end.getDate()} · HOURS`
+              : `${winDays}-DAY CUMULATIVE (${MONTHS_SHORT[firstD.getMonth()]} ${firstD.getDate()} – ${MONTHS_SHORT[end.getMonth()]} ${end.getDate()}) · HOURS`;
             legendLabels = ["ACTUAL", exam && exam.daysLeft > 0 ? "REQ. PACE" : "GOAL TARGET", `PREV ${winDays}D`];
           }
         } else {
@@ -1983,11 +2214,7 @@
                 <div class="av-ed-leg-row"><span class="av-ed-sq" style="background:${colTarget}"></span><span>${legendLabels[1]}</span></div>
                 <div class="av-ed-leg-row"><span class="av-ed-sq" style="background:${colBase}"></span><span>${legendLabels[2]}</span></div>
               </div>
-              <div class="av-mini-seg" data-grp="flow">
-                <button data-val="trajectory" class="${flowMode === "trajectory" ? "active" : ""}">Trajectory</button>
-                <button data-val="hourly" class="${flowMode === "hourly" ? "active" : ""}">Hourly</button>
-                <button data-val="apps">Apps</button>
-              </div>
+              ${flowToggleHtml}
             </div>
           </div>
           <div class="av-ed-stage" id="avEdStage"></div>
@@ -2320,9 +2547,28 @@
         const deepCount = ratedLogs.filter(l => l.rating === "deep").length;
         const deepVal = ratedLogs.length ? `${Math.round((deepCount / ratedLogs.length) * 100)}%` : "Unrated";
 
+        const filteredLogs = periodLogs.filter(l => {
+          if (logFilter === "partial") return l.completed === false;
+          if (logFilter === "deep" || logFilter === "good" || logFilter === "distracted") return l.rating === logFilter;
+          return true;
+        });
+
+        const filterPillsHtml = periodLogs.length ? `
+          <div class="av-log-filters">
+            <button class="av-lf-btn${logFilter === "all" ? " on" : ""}" data-lf="all">All (${periodLogs.length})</button>
+            <button class="av-lf-btn${logFilter === "deep" ? " on" : ""}" data-lf="deep">Deep (${periodLogs.filter(l => l.rating === "deep").length})</button>
+            <button class="av-lf-btn${logFilter === "good" ? " on" : ""}" data-lf="good">Good (${periodLogs.filter(l => l.rating === "good").length})</button>
+            <button class="av-lf-btn${logFilter === "distracted" ? " on" : ""}" data-lf="distracted">Drift (${periodLogs.filter(l => l.rating === "distracted").length})</button>
+            <button class="av-lf-btn${logFilter === "partial" ? " on" : ""}" data-lf="partial">Partial (${periodLogs.filter(l => l.completed === false).length})</button>
+          </div>` : "";
+
         let bodyHtml = "";
-        if (periodLogs.length) {
-          bodyHtml = `<div class="av-ledger">` + periodLogs.slice(0, 40).map(l => {
+        if (filteredLogs.length) {
+          const visibleLogs = filteredLogs.slice(0, logLimit);
+          const moreBtn = filteredLogs.length > logLimit
+            ? `<button class="av-log-more" data-act="moreLogs">Show ${Math.min(40, filteredLogs.length - logLimit)} more (${filteredLogs.length - logLimit} remaining)</button>`
+            : "";
+          bodyHtml = filterPillsHtml + `<div class="av-ledger">` + visibleLogs.map(l => {
             const title = [l.subject, l.taskTitle].filter(Boolean).join(" · ") || (l.mode === "stopwatch" ? "Open Tracking" : "Focus Block");
             const timeStr = fmtTimeRange(l.tsStart, l.tsEnd);
             const dObj = parseDayKey(l.dayKey);
@@ -2346,12 +2592,12 @@
                   </div>
                 </div>
               </div>`;
-          }).join("") + `</div>`;
+          }).join("") + moreBtn + `</div>`;
         } else {
-          bodyHtml = `
+          bodyHtml = filterPillsHtml + `
             <div class="av-empty">
-              <strong>No blocks logged in this range</strong>
-              <span>Completed blocks appear here for deep-focus quality tagging.</span>
+              <strong>${periodLogs.length ? "No blocks match this filter" : "No blocks logged in this range"}</strong>
+              <span>${periodLogs.length ? "Pick All above to inspect every session." : "Completed blocks appear here for deep-focus quality tagging."}</span>
             </div>`;
         }
 
@@ -2390,7 +2636,7 @@
           JSON.stringify(st.milestones || []), st.milestoneSummary?.combinedReqDaily || 0,
           st.activeSession || "", sampleMode ? "1" : "0",
           range, dayKey(anchorDate), sessionFilter, subjectFilter || "",
-          heroMode, allocMode, flowMode, auditMode,
+          heroMode, allocMode, flowMode, auditMode, logFilter, logLimit,
           aggKey, logSig, st.streakData?.streak || 0
         ].join("#");
       }
@@ -2403,7 +2649,7 @@
 
         syncHeaderUI(st);
         const rawHist = getHistoryMap(st);
-        const hist = filterHistoryBySubject(rawHist, subjectFilter);
+        const hist = filterHistoryBySubject(rawHist, subjectFilter, st);
         const dates = getPeriodDates();
         const agg = aggregatePeriod(hist, dates);
         const rawAgg = subjectFilter ? aggregatePeriod(rawHist, dates) : agg;
@@ -2411,7 +2657,7 @@
         const prevAgg = prevDates ? aggregatePeriod(hist, prevDates) : null;
 
         renderHero(agg, prevAgg, dates);
-        renderAlloc(rawAgg, st);
+        renderAlloc(rawAgg, st, dates);
         renderTarget(st, hist, agg, dates);
         renderFlow(st, hist, agg);
         renderAudit(st, hist, agg, dates);
@@ -2463,11 +2709,37 @@
           }
           return;
         }
+        const lfBtn = e.target.closest(".av-lf-btn");
+        if (lfBtn && lfBtn.dataset.lf) {
+          logFilter = lfBtn.dataset.lf;
+          logLimit = 40;
+          render(true);
+          return;
+        }
+        const tlBlk = e.target.closest(".av-tl-block");
+        if (tlBlk && tlBlk.dataset.tlId) {
+          const order = ["", "deep", "good", "distracted"];
+          const id = tlBlk.dataset.tlId;
+          const target = (sampleMode && sampleData ? sampleData.sessionLogs : (rawState?.sessionLogs || [])).find(l => l.id === id);
+          if (target) {
+            const nextR = order[(order.indexOf(target.rating || "") + 1) % order.length];
+            if (sampleMode && sampleData) {
+              target.rating = nextR;
+              render(true);
+            } else if (api && api.cmd) {
+              api.cmd("tagLastSession", { id, rating: nextR });
+              target.rating = nextR;
+              render(true);
+            }
+          }
+          return;
+        }
         const actEl = e.target.closest("[data-act]");
         if (!actEl) return;
         const act = actEl.dataset.act;
         if (act === "prev") stepDate(-1);
         else if (act === "next") stepDate(1);
+        else if (act === "moreLogs") { logLimit += 40; render(true); }
         else if (act === "sample") { sampleMode = !sampleMode; render(true); }
         else if (act === "reset") { confirmBg.classList.add("open"); }
         else if (act === "goalUp" || act === "goalDown") {

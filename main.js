@@ -283,7 +283,7 @@ function statePayload() {
     milestones: state.milestones || [],
     milestoneSummary: buildMilestonesView(),
     breakBankSec: state.breakBankSec || 0,
-    pendingCheckin: (state.pendingCheckin && (Date.now() - state.pendingCheckin.createdAt < 60000)) ? state.pendingCheckin : null,
+    pendingCheckin: (state.pendingCheckin && (Date.now() - state.pendingCheckin.createdAt < 600000)) ? state.pendingCheckin : null,
     shortcuts: registeredShortcuts,
     appUsage: state.appUsage,
     musicDir: MUSIC_DIR,
@@ -474,7 +474,7 @@ function applySeconds(n) {
     if (n > 10) eff = Math.min(n, Math.max(0, state.remaining));
 
     state.remaining -= n;
-    if (state.mode === "pomodoro" && state.phase === "focus" && eff > 0) {
+    if (((state.mode === "pomodoro" && state.phase === "focus") || state.mode === "countdown") && eff > 0) {
       recordFocusTime(eff, state.task);
     }
 
@@ -593,10 +593,28 @@ function complete(isNatural = false) {
     notify("Tracking session ended", mins > 0 ? `Tracked ${mins} min of focus.` : "Tracking session ended.");
     if (widgetWin && !widgetWin.isDestroyed()) widgetWin.webContents.send("evt", { type: "sound", event: "focus_end" });
   } else { // countdown
+    const logged = flushActiveBlock(!!isNatural);
+    const cdMin = Math.round((state.durations?.countdown || 0) / 60);
+    if (isNatural && (state.durations?.countdown || 0) >= 60) {
+      recordSessionCompleted(state.task || "General");
+    }
+    if (logged) {
+      const checkin = {
+        type: "sessionCompletedCheckin",
+        logId: logged.id,
+        subject: logged.subject,
+        taskTitle: logged.taskTitle,
+        durSec: logged.durSec,
+        activeSubtaskId: state.activeSubtaskId || null,
+        createdAt: Date.now()
+      };
+      state.pendingCheckin = checkin;
+      sendEvt(checkin);
+    }
     state.running = false;
     state.remaining = state.durations.countdown;
     logActivity("COUNTDOWN_COMPLETED", {
-      durationMinutes: Math.round(state.durations.countdown / 60),
+      durationMinutes: cdMin,
       task: state.task || "General",
       project: getActiveSessionName()
     });
@@ -1007,13 +1025,26 @@ const cmds = {
   setSubEstimate(p) {
     if (!p || typeof p.i !== "number" || !state.subtasks[p.i]) return;
     const item = state.subtasks[p.i];
+    const focusDur = (state.durations && state.durations.focus) || 1500;
+    if (p.estMin !== undefined) {
+      const mins = Number(p.estMin);
+      if (!mins || mins <= 0) {
+        delete item.estPomos;
+        delete item.estSec;
+      } else {
+        const clampedMin = Math.min(600, Math.round(mins));
+        item.estSec = clampedMin * 60;
+        item.estPomos = Math.max(1, Math.round(item.estSec / focusDur));
+      }
+      return;
+    }
     const pomos = Number(p.estPomos);
     if (!pomos || pomos <= 0) {
       delete item.estPomos;
       delete item.estSec;
     } else {
       item.estPomos = Math.min(24, Math.round(pomos));
-      item.estSec = item.estPomos * ((state.durations && state.durations.focus) || 1500);
+      item.estSec = item.estPomos * focusDur;
     }
   },
   toggleSubCollapsed(i) {
@@ -1626,6 +1657,12 @@ ipcMain.on("ui", (_e, { type, payload }) => {
     case "toggleWidget": toggleWidget(); break;
     case "openQuickNote": toggleQuickNote(); break;
     case "hideQuickNote": if (quickNoteWin && !quickNoteWin.isDestroyed()) quickNoteWin.hide(); break;
+    case "openExternalUrl": {
+      if (typeof payload === "string" && /^https?:\/\//i.test(payload.trim())) {
+        shell.openExternal(payload.trim()).catch(() => { });
+      }
+      break;
+    }
     case "dashMin": if (dashWin && !dashWin.isDestroyed()) dashWin.minimize(); break;
     case "dashMax": toggleDashMax(); break;
     case "dashClose": if (dashWin && !dashWin.isDestroyed()) dashWin.close(); break;

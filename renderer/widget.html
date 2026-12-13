@@ -277,8 +277,13 @@ body.docked .resize-grip{display:none}
   font-size:10px;font-weight:650;padding:3px 7px;border-radius:6px;
   border:1px solid var(--btn-br);color:var(--ink2);background:var(--card);transition:all .12s;
 }
+.w-ck-cue{width:100%;height:26px;padding:0 8px;border-radius:7px;border:1px solid var(--btn-br);background:color-mix(in srgb,var(--elev) 65%,transparent);color:var(--ink);font-size:10.5px;outline:none;-webkit-app-region:no-drag;}
+.w-ck-cue:focus{border-color:var(--accent);}
+.w-ck-cue::placeholder{color:var(--ink3);}
 .w-ck-mini.flow{color:var(--accent);border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.08);}
 .w-ck-mini.flow:hover{background:rgba(59,130,246,.18);}
+.w-ck-mini.done{color:#10B981;border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.09);}
+.w-ck-mini.done:hover{background:rgba(16,185,129,.2);}
 .w-ck-mini.close{padding:3px 6px;color:var(--ink3);}
 .w-ck-mini.close:hover{color:var(--ink);background:var(--elev2);}
 
@@ -592,6 +597,7 @@ body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infini
 .dtime{font-size:19px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
 .dmeta{display:flex;gap:6px;font-size:9px;color:var(--ink2);font-weight:500;white-space:nowrap;padding-left:14px}
 .dmeta b{color:var(--ink);font-weight:600}
+.dtask{font-size:9px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:14px;max-width:124px}
 .dbar{height:2px;border-radius:99px;background:var(--elev);overflow:hidden;margin-top:4px}
 .dbar i{display:block;height:100%;width:0%;background:#E5484D;border-radius:99px;transition:width 1s linear}
 
@@ -604,6 +610,7 @@ body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infini
   <div class="dpeek">
     <div class="dtop"><span class="ddot"></span><span class="dtime" id="dockTime">25:00</span></div>
     <div class="dmeta"><b id="dockPhase">Focus</b><span id="dockSess">1/4 session</span></div>
+    <div class="dtask" id="dockTask"></div>
     <div class="dbar"><i id="dockFill"></i></div>
   </div>
 </div>
@@ -621,6 +628,9 @@ body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infini
           <span id="modeTitle">Pomodoro mode</span>
         </div>
         <div class="hbs">
+          <button class="hb" id="btnNote" title="Quick note (N)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
           <button class="hb" id="btnClock" title="Clock style">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
           </button>
@@ -682,9 +692,11 @@ body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infini
           <span class="w-ck-lbl" id="wCheckLbl">Session logged</span>
           <div class="w-ck-meta">
             <button class="w-ck-mini flow" id="btnWFlow" title="Extend unbroken focus by 5 minutes">+5m Flow</button>
+            <button class="w-ck-mini done" id="btnWTaskDone" style="display:none;" title="Mark pinned task complete">Done ✓</button>
             <button class="w-ck-mini close" id="btnWCheckClose" title="Dismiss">×</button>
           </div>
         </div>
+        <input class="w-ck-cue" id="wCheckinCue" placeholder="Next step cue…" maxlength="120" spellcheck="false" />
         <div class="w-ck-grid">
           <button class="w-ck-btn" data-wq="deep">Deep</button>
           <button class="w-ck-btn" data-wq="good">Good</button>
@@ -713,6 +725,7 @@ body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infini
   </div>
   <div class="taskmenu" id="taskmenu">
     <div class="tmi" id="tmAddSub">+ Add subtask</div>
+    <div class="tmi" id="tmEst">Set estimate (min)</div>
     <div class="tmi" id="tmRename">Rename</div>
     <div class="tmi danger" id="tmDelete">Delete</div>
   </div>
@@ -1014,7 +1027,7 @@ function render(s){
     wBank.classList.toggle("show", bm >= 1);
     if (bm >= 1) wBank.textContent = `+${bm}m Bank`;
   }
-  const hasPendingCk = !!(s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 60000));
+  const hasPendingCk = !!(s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 600000));
   if (hasPendingCk) showWidgetCheckin(s.pendingCheckin);
   else $("#wCheckin")?.classList.remove("show");
   const ovKey = `${hasPendingCk}`;
@@ -1087,6 +1100,11 @@ function render(s){
     ? (s.mode === "countdown" ? "Countdown" : "Tracking")
     : (s.phase === "focus" ? "Focus" : s.phase === "short" ? "Break" : "Long break");
   $("#dockSess").textContent = s.mode === "pomodoro" ? `${s.session}/${s.loops} session` : "";
+  const dockTaskEl = $("#dockTask");
+  if (dockTaskEl) {
+    const pinnedSub = (s.subtasks || []).find(x => x && x.id === s.activeSubtaskId && !x.done);
+    dockTaskEl.textContent = pinnedSub ? `${s.task || "Focus"} · ${pinnedSub.t}` : (s.task || "");
+  }
   const dTotal = s.mode === "pomodoro" ? s.durations[s.phase]
     : s.mode === "countdown" ? s.durations.countdown : 0;
   $("#dockFill").style.width = dTotal ? Math.min(100, (1 - s.remaining / dTotal) * 100).toFixed(1) + "%" : "0%";
@@ -1665,31 +1683,54 @@ $("#btnMusic").addEventListener("contextmenu", (e) => {
   }
 });
 $("#btnWBank")?.addEventListener("click", () => api.cmd("useEarnedBreak"));
-let wCheckTimer = null, wCheckLogId = null;
+let wCheckTimer = null, wCheckLogId = null, wCheckSubId = null;
 function showWidgetCheckin(v) {
   const box = $("#wCheckin");
   if (!box || !v) return;
   if (wCheckLogId === v.logId && box.classList.contains("show")) return;
   wCheckLogId = v.logId || null;
+  wCheckSubId = v.activeSubtaskId || null;
   const mins = Math.max(1, Math.round((v.durSec || 60) / 60));
   const title = v.taskTitle || v.subject || "Focus";
   const lbl = $("#wCheckLbl");
   if (lbl) lbl.textContent = `${mins}m logged · ${title}`;
+  const cueInp = $("#wCheckinCue");
+  if (cueInp) {
+    cueInp.value = "";
+    cueInp.style.display = wCheckSubId ? "" : "none";
+  }
+  const doneBtn = $("#btnWTaskDone");
+  if (doneBtn) doneBtn.style.display = wCheckSubId ? "" : "none";
   box.classList.add("show");
   clearTimeout(wCheckTimer);
   wCheckTimer = setTimeout(() => {
     box.classList.remove("show");
     syncHeight();
-  }, 45000);
+  }, 600000);
   syncHeight();
 }
+function commitWidgetCheckinCue() {
+  const cue = $("#wCheckinCue")?.value.trim();
+  if (cue && wCheckSubId) api.cmd("setSubNoteById", { id: wCheckSubId, note: cue });
+}
+$("#wCheckinCue")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); commitWidgetCheckinCue(); $("#wCheckinCue").value = ""; toast("Cue saved ✓"); }
+});
 document.querySelectorAll("#wCheckin [data-wq]").forEach(b => b.addEventListener("click", () => {
+  commitWidgetCheckinCue();
   if (wCheckLogId) api.cmd("tagLastSession", { id: wCheckLogId, rating: b.dataset.wq });
   $("#wCheckin").classList.remove("show");
   clearTimeout(wCheckTimer);
   syncHeight();
 }));
+$("#btnWTaskDone")?.addEventListener("click", () => {
+  commitWidgetCheckinCue();
+  if (wCheckSubId) api.cmd("toggleSubById", wCheckSubId);
+  $("#btnWTaskDone").style.display = "none";
+  syncHeight();
+});
 $("#btnWFlow")?.addEventListener("click", () => {
+  commitWidgetCheckinCue();
   api.cmd("extendFlow", 5);
   $("#wCheckin").classList.remove("show");
   clearTimeout(wCheckTimer);
@@ -1805,6 +1846,38 @@ $("#tmAddSub").addEventListener("click", () => {
   lastSubsKey = "";
   if (cur) render(cur);
   syncHeight();
+});
+$("#tmEst")?.addEventListener("click", () => {
+  $("#taskmenu").classList.remove("open");
+  const i = wtmIdx;
+  if (i < 0 || !cur || !cur.subtasks[i]) return;
+  const groups = document.querySelectorAll("#sublist .sit-group");
+  const row = groups[i]?.querySelector(".sit");
+  if (!row) return;
+  const existingInp = row.querySelector(".renInp");
+  if (existingInp) { existingInp.focus(); return; }
+  const curMin = cur.subtasks[i].estSec ? Math.round(cur.subtasks[i].estSec / 60) : 25;
+  const inp = document.createElement("input");
+  inp.type = "number";
+  inp.min = "0";
+  inp.max = "600";
+  inp.className = "renInp";
+  inp.style.maxWidth = "72px";
+  inp.placeholder = "min (0=off)";
+  inp.value = String(curMin);
+  row.appendChild(inp);
+  inp.focus(); inp.select();
+  let done = false;
+  const commit = (save) => {
+    if (done) return; done = true;
+    const v = Number(inp.value);
+    lastSubsKey = "";
+    if (save && Number.isFinite(v) && v >= 0) api.cmd("setSubEstimate", { i, estMin: v });
+    else if (cur) render(cur);
+    syncHeight();
+  };
+  inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") commit(true); else if (ev.key === "Escape") commit(false); });
+  inp.addEventListener("blur", () => commit(true));
 });
 $("#tmRename").addEventListener("click", () => {
   $("#taskmenu").classList.remove("open");
