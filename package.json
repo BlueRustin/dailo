@@ -22,6 +22,7 @@
   "build": {
     "appId": "com.dailo.app",
     "productName": "Dailo",
+    "generateUpdatesFilesForAllChannels": true,
     "directories": {
       "output": "dist",
       "buildResources": "build"

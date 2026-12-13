@@ -43,10 +43,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          npx electron-builder --win --publish always
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ("${{ steps.channel.outputs.is_pre }}" -eq "true") {
-            npx electron-builder --win --publish always -c.publish.releaseType=prerelease -c.generateUpdatesFilesForAllChannels=true
-          } else {
-            npx electron-builder --win --publish always -c.generateUpdatesFilesForAllChannels=true
+            gh release edit "${{ github.ref_name }}" --prerelease
           }
 
       - name: Upload installer artifacts
