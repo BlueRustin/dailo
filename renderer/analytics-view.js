@@ -251,13 +251,13 @@
     .av-s-pink:hover { border-color: transparent; }
 
     .av-s-lbl {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
-      color: #8C8D94;
+      color: #9A9BA2;
       letter-spacing: -0.01em;
     }
-    .av-s-ice .av-s-lbl { color: rgba(16, 17, 20, 0.62); }
-    .av-s-pink .av-s-lbl { color: rgba(19, 17, 24, 0.62); }
+    .av-s-ice .av-s-lbl { color: rgba(16, 17, 20, 0.72); }
+    .av-s-pink .av-s-lbl { color: rgba(19, 17, 24, 0.72); }
 
     .av-s-hd {
       display: flex;
@@ -322,6 +322,17 @@
     }
     .av-ice-col:hover .av-ice-pill { transform: scaleY(1.03); background: #1965E0; }
     .av-ice-col:hover .av-ice-dot { transform: scale(1.1); background: #647B9C; }
+    .av-ice-axis {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(16, 17, 20, 0.56);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
 
     .av-s1-bot {
       flex: 0 0 auto;
@@ -531,13 +542,13 @@
     .av-dm-circle.peak { background: rgba(19, 17, 24, 0.45); }
     .av-dot-col:hover .av-dm-circle.on { transform: scale(1.08); background: rgba(19, 17, 24, 0.55); }
     .av-dot-axis {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 500;
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 6px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 550;
       color: rgba(19, 17, 24, 0.62);
-      padding: 0 4px;
     }
 
     /* =====================================================================
@@ -545,51 +556,51 @@
        ===================================================================== */
     .av-adv-shell {
       flex: 1 1 auto;
-      min-height: 460px;
+      min-height: 480px;
       background: var(--av-adv-bg);
       border: 1px solid #1E2025;
       border-radius: 6px;
-      padding: 9px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       font-family: var(--av-tech);
     }
     .av-adv-ticker {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       padding: 4px 8px 8px;
       border-bottom: 1px solid #1B1C20;
-      font-size: 9.5px;
-      letter-spacing: 0.07em;
+      font-size: 11px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--av-adv-muted);
+      color: #93959D;
       flex: 0 0 auto;
       flex-wrap: wrap;
     }
     .av-adv-tick-items {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .av-adv-ti { display: inline-flex; align-items: baseline; gap: 5px; }
-    .av-adv-ti strong { color: var(--av-adv-ink); font-weight: 400; font-size: 10.5px; }
+    .av-adv-ti { display: inline-flex; align-items: baseline; gap: 6px; }
+    .av-adv-ti strong { color: var(--av-adv-ink); font-weight: 400; font-size: 11.5px; }
     .av-adv-tick-acts { display: flex; align-items: center; gap: 6px; }
     .av-adv-mini-btn {
       padding: 3px 8px;
       border-radius: 2px;
       background: #17181B;
-      border: 1px solid #26282E;
-      color: #B4B6BE;
+      border: 1px solid #2A2C33;
+      color: #C4C6CE;
       font-family: var(--av-tech);
-      font-size: 9.5px;
-      letter-spacing: 0.06em;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
-    .av-adv-mini-btn:hover { background: #23252B; color: #FFFFFF; border-color: #3D414B; }
+    .av-adv-mini-btn:hover { background: #23252B; color: #FFFFFF; border-color: #464B57; }
     .av-adv-mini-btn.on { background: var(--av-adv-slate); color: #FFFFFF; border-color: var(--av-adv-slate); }
 
     .av-adv-grid {
@@ -631,14 +642,14 @@
 
     .av-adv-k {
       font-family: var(--av-tech);
-      font-size: 10px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--av-adv-muted);
-      line-height: 1.2;
+      color: #93959D;
+      line-height: 1.25;
     }
-    .av-adv-tile.slate .av-adv-k { color: rgba(245, 246, 248, 0.82); }
-    .av-adv-tile.stone .av-adv-k { color: rgba(20, 21, 23, 0.72); }
+    .av-adv-tile.slate .av-adv-k { color: rgba(245, 246, 248, 0.86); }
+    .av-adv-tile.stone .av-adv-k { color: rgba(20, 21, 23, 0.76); }
 
     .av-adv-tile-hd {
       display: flex;
@@ -649,7 +660,7 @@
     }
     .av-adv-big {
       font-family: var(--av-tech);
-      font-size: 32px;
+      font-size: 34px;
       line-height: 1;
       letter-spacing: -0.02em;
       color: #F4F4EE;
@@ -658,9 +669,9 @@
     .av-adv-tile.slate .av-adv-big { color: #FFFFFF; }
     .av-adv-den {
       font-family: var(--av-tech);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      color: var(--av-adv-muted);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: #9698A0;
       white-space: nowrap;
     }
     .av-adv-tile.slate .av-adv-den { color: rgba(255, 255, 255, 0.78); }
@@ -742,11 +753,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11px;
-      color: #D2D3CE;
+      font-size: 12px;
+      color: #D8D9D4;
       cursor: pointer;
-      padding: 2px 4px;
-      margin: -2px -4px;
+      padding: 3px 5px;
+      margin: -2px -5px;
       border-radius: 2px;
     }
     .av-adv-row:hover { background: #212328; }
@@ -757,33 +768,34 @@
     /* Briefing Slate Card (Image 2 AESTHETIC-USABILITY EFFECT exact twin) */
     .av-adv-brief-title {
       font-family: var(--av-geo);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 600;
       letter-spacing: 0.04em;
-      line-height: 1.15;
+      line-height: 1.18;
       text-transform: uppercase;
       color: #FFFFFF;
-      margin-top: auto;
-      padding-top: 18px;
-      max-width: 90%;
+      padding-top: 4px;
+      max-width: 88%;
     }
     .av-adv-brief-body {
-      font-family: var(--av-tech);
-      font-size: 10px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.84);
+      font-family: var(--font, system-ui);
+      font-size: 12px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.9);
       margin-top: 8px;
     }
-    .av-adv-brief-foot {
-      margin-top: 12px;
+    .av-adv-brief-list {
+      margin: auto 0 0;
+      padding: 8px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--font, system-ui);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.88);
     }
-    .av-adv-dots { display: flex; gap: 4px; }
-    .av-adv-dots span { width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.6); cursor: pointer; }
-    .av-adv-dots span.on { background: #FFFFFF; border-color: #FFFFFF; }
 
     /* Wide Top Balance / Telemetry Pillars (Image 2 TOTAL BALANCE exact twin) */
     .av-adv-pillars-wrap {
@@ -820,8 +832,8 @@
     .av-adv-p-col.peak .av-adv-p-bar { background: var(--av-adv-slate); }
     .av-adv-p-col:hover .av-adv-p-bar { filter: brightness(1.14); }
     .av-adv-p-tag {
-      font-size: 8.5px;
-      line-height: 1.15;
+      font-size: 10px;
+      line-height: 1.2;
       color: #EAEAE4;
       text-align: center;
       margin-bottom: 4px;
@@ -893,8 +905,8 @@
       pointer-events: none;
       text-align: center;
     }
-    .av-adv-ring-num { font-size: 26px; color: #F4F4EE; letter-spacing: -0.02em; line-height: 1; }
-    .av-adv-ring-sub { font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--av-adv-muted); margin-top: 4px; }
+    .av-adv-ring-num { font-size: 28px; color: #F4F4EE; letter-spacing: -0.02em; line-height: 1; }
+    .av-adv-ring-sub { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: #9A9CA3; margin-top: 4px; }
 
     /* Stone Bottom Wide Banner: Session Audit Log */
     .av-t-audit-top {
@@ -903,25 +915,38 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .av-stone-title {
       font-family: var(--av-geo);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #141517;
       line-height: 1.1;
     }
+    .av-stone-search {
+      height: 24px;
+      width: 145px;
+      padding: 0 8px;
+      border-radius: 2px;
+      background: rgba(20, 21, 23, 0.08);
+      border: 1px solid rgba(20, 21, 23, 0.22);
+      color: #141517;
+      font-family: var(--font, system-ui);
+      font-size: 11px;
+    }
+    .av-stone-search::placeholder { color: rgba(20, 21, 23, 0.52); }
     .av-stone-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .av-stone-pill {
       padding: 2px 7px;
       border-radius: 2px;
       font-family: var(--av-tech);
-      font-size: 9px;
+      font-size: 10px;
       text-transform: uppercase;
-      border: 1px solid rgba(20, 21, 23, 0.25);
-      color: rgba(20, 21, 23, 0.72);
+      border: 1px solid rgba(20, 21, 23, 0.28);
+      color: rgba(20, 21, 23, 0.78);
     }
     .av-stone-pill.on { background: #141517; color: #EAEAE4; border-color: #141517; }
     .av-stone-list {
@@ -939,23 +964,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 6px;
-      border-bottom: 1px solid rgba(20, 21, 23, 0.12);
-      font-size: 10.5px;
+      padding: 5px 6px;
+      border-bottom: 1px solid rgba(20, 21, 23, 0.14);
+      font-size: 11.5px;
       color: #141517;
     }
     .av-stone-row:last-child { border-bottom: none; }
-    .av-stone-main { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
-    .av-stone-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-family: var(--font, system-ui); font-size: 11px; }
-    .av-stone-meta { font-size: 9.5px; color: rgba(20, 21, 23, 0.65); flex: 0 0 auto; }
-    .av-stone-rates { display: inline-flex; gap: 2px; }
+    .av-stone-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .av-stone-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-family: var(--font, system-ui); font-size: 12px; }
+    .av-stone-meta { font-size: 10.5px; color: rgba(20, 21, 23, 0.7); flex: 0 0 auto; }
+    .av-stone-rates { display: inline-flex; gap: 3px; }
     .av-stone-rbtn {
-      padding: 1.5px 5px;
+      padding: 2px 6px;
       border-radius: 2px;
-      font-size: 8.5px;
+      font-size: 9.5px;
       text-transform: uppercase;
-      border: 1px solid rgba(20, 21, 23, 0.2);
-      color: rgba(20, 21, 23, 0.72);
+      border: 1px solid rgba(20, 21, 23, 0.25);
+      color: rgba(20, 21, 23, 0.78);
     }
     .av-stone-rbtn.on-deep { background: #141517; color: #FFFFFF; border-color: #141517; }
     .av-stone-rbtn.on-good { background: var(--av-adv-slate); color: #FFFFFF; border-color: var(--av-adv-slate); }
@@ -1066,6 +1091,7 @@
     if (!src) return;
     dst.sec += src.sec || 0;
     dst.sessions += src.sessions || 0;
+    dst.breakSec = (dst.breakSec || 0) + (src.breakSec || 0);
     for (const [k, v] of Object.entries(src.hourly || {})) dst.hourly[k] = (dst.hourly[k] || 0) + v;
     for (const [k, v] of Object.entries(src.tasks || {})) dst.tasks[k] = (dst.tasks[k] || 0) + v;
     for (const [k, v] of Object.entries(src.items || {})) dst.items[k] = (dst.items[k] || 0) + v;
@@ -1077,17 +1103,18 @@
     const history = {};
     const wsHistories = { "sample-core": {}, "sample-eng": {}, "sample-write": {} };
     const wsTotals = { "sample-core": 0, "sample-eng": 0, "sample-write": 0 };
+    const itemPerf = {};
     const sessionLogs = [];
     const appUsage = {};
     const catalog = [
-      { ws: "sample-core", wsName: "Core Work", subj: "Product Strategy", task: "Q1 Roadmap & Spec Review", app: "Notion" },
-      { ws: "sample-core", wsName: "Core Work", subj: "Problem Solving", task: "Algorithm & Proof Practice", app: "Obsidian" },
-      { ws: "sample-core", wsName: "Core Work", subj: "Deep Reading", task: "Systems Research Notes", app: "Obsidian" },
-      { ws: "sample-eng", wsName: "Engineering", subj: "Systems", task: "Async Scheduler Refactor", app: "VS Code" },
-      { ws: "sample-eng", wsName: "Engineering", subj: "Open Source", task: "Dailo Core & Test Suite", app: "VS Code" },
-      { ws: "sample-eng", wsName: "Engineering", subj: "Systems", task: "CLI Digest Pipeline", app: "Terminal" },
-      { ws: "sample-write", wsName: "Writing & Research", subj: "Documentation", task: "Architecture Notes & RFC", app: "Obsidian" },
-      { ws: "sample-write", wsName: "Writing & Research", subj: "Design", task: "Editorial Grid Systems", app: "Figma" }
+      { ws: "sample-core", wsName: "Core Work", subj: "Product Strategy", task: "Q1 Roadmap & Spec Review", app: "Notion", estSec: 2700 },
+      { ws: "sample-core", wsName: "Core Work", subj: "Problem Solving", task: "Algorithm & Proof Practice", app: "Obsidian", estSec: 3000 },
+      { ws: "sample-core", wsName: "Core Work", subj: "Deep Reading", task: "Systems Research Notes", app: "Obsidian", estSec: 2400 },
+      { ws: "sample-eng", wsName: "Engineering", subj: "Systems", task: "Async Scheduler Refactor", app: "VS Code", estSec: 3000 },
+      { ws: "sample-eng", wsName: "Engineering", subj: "Open Source", task: "Dailo Core & Test Suite", app: "VS Code", estSec: 2700 },
+      { ws: "sample-eng", wsName: "Engineering", subj: "Systems", task: "CLI Digest Pipeline", app: "Terminal", estSec: 1800 },
+      { ws: "sample-write", wsName: "Writing & Research", subj: "Documentation", task: "Architecture Notes & RFC", app: "Obsidian", estSec: 2400 },
+      { ws: "sample-write", wsName: "Writing & Research", subj: "Design", task: "Editorial Grid Systems", app: "Figma", estSec: 2700 }
     ];
     const hourSlots = [8, 9, 11, 14, 15, 17, 19, 21];
     let logSeq = 1;
@@ -1098,8 +1125,9 @@
       const seed = (offset * 37 + d.getDate() * 17 + (d.getMonth() + 1) * 11) % 100;
       if (offset > 11 && (seed < 20 || (d.getDay() === 0 && seed < 45))) continue;
 
-      const blocks = offset === 0 ? 5 : (offset <= 13 ? 2 + (seed % 5) : 1 + (seed % 6));
-      const rec = { sec: 0, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: { pomodoro: 0, stopwatch: 0, countdown: 0 } };
+      const dayWeights = [2, 4, 6, 4, 5, 3, 2];
+      const blocks = offset === 0 ? 5 : Math.max(1, dayWeights[d.getDay()] - (seed % 2));
+      const rec = { sec: 0, breakSec: blocks * 300, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: { pomodoro: 0, stopwatch: 0, countdown: 0 } };
       const dayApps = {};
 
       for (let b = 0; b < blocks; b++) {
@@ -1113,6 +1141,8 @@
         const ratings = ["deep", "deep", "good", "good", "distracted"];
         const rating = ratings[(offset + b) % ratings.length];
         const mode = b % 4 === 2 ? "stopwatch" : b % 5 === 4 ? "countdown" : "pomodoro";
+        const pauseCount = rating === "distracted" ? 2 : (b === 3 ? 1 : 0);
+        const pausedSec = pauseCount * 95;
 
         rec.sec += sec;
         if (completed) rec.sessions += 1;
@@ -1121,10 +1151,15 @@
         rec.items[pick.task] = (rec.items[pick.task] || 0) + sec;
         rec.modes[mode] = (rec.modes[mode] || 0) + sec;
 
+        const ik = `${pick.ws}|${pick.subj}|${pick.task}`;
+        if (!itemPerf[ik]) itemPerf[ik] = { ws: pick.ws, subj: pick.subj, t: pick.task, estSec: pick.estSec, focusSec: 0 };
+        itemPerf[ik].focusSec += sec;
+
         const wh = wsHistories[pick.ws];
-        if (!wh[dk]) wh[dk] = { sec: 0, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: { pomodoro: 0, stopwatch: 0, countdown: 0 } };
+        if (!wh[dk]) wh[dk] = { sec: 0, breakSec: 0, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: { pomodoro: 0, stopwatch: 0, countdown: 0 } };
         const wRec = wh[dk];
         wRec.sec += sec;
+        wRec.breakSec += 300;
         if (completed) wRec.sessions += 1;
         wRec.hourly[hr] = (wRec.hourly[hr] || 0) + sec;
         wRec.tasks[pick.subj] = (wRec.tasks[pick.subj] || 0) + sec;
@@ -1138,7 +1173,7 @@
             id: `sample_${logSeq++}`,
             dayKey: dk, tsStart: start, tsEnd: end, durSec: sec, mode,
             sessionId: pick.ws, sessionName: pick.wsName,
-            subject: pick.subj, taskTitle: pick.task, completed, rating
+            subject: pick.subj, taskTitle: pick.task, completed, rating, pauseCount, pausedSec
           });
         }
       }
@@ -1146,14 +1181,27 @@
       appUsage[dk] = dayApps;
     }
 
+    const estRatios = [1.14, 0.92, 1.24, 1.05, 0.88, 1.18, 0.96, 1.11];
+    const buildWsTasks = (wsId) => {
+      const bySubj = {};
+      let ratioIdx = 0;
+      for (const p of Object.values(itemPerf)) {
+        if (p.ws !== wsId) continue;
+        if (!bySubj[p.subj]) bySubj[p.subj] = { name: p.subj, subtasks: [] };
+        const factor = estRatios[ratioIdx++ % estRatios.length];
+        bySubj[p.subj].subtasks.push({ id: `st_${p.t}`, t: p.t, estSec: Math.max(1800, Math.round(p.focusSec / factor)), focusSec: p.focusSec });
+      }
+      return Object.values(bySubj);
+    };
+
     return {
       theme: "dark",
       goal: 4,
       activeSession: "sample-core",
       sessions: [
-        { id: "sample-core", name: "Core Work", tag: "Focus", history: wsHistories["sample-core"], pomos: Math.round(wsTotals["sample-core"] / 1800), focusSec: wsTotals["sample-core"] },
-        { id: "sample-eng", name: "Engineering", tag: "Build", history: wsHistories["sample-eng"], pomos: Math.round(wsTotals["sample-eng"] / 1800), focusSec: wsTotals["sample-eng"] },
-        { id: "sample-write", name: "Writing & Research", tag: "Notes", history: wsHistories["sample-write"], pomos: Math.round(wsTotals["sample-write"] / 1800), focusSec: wsTotals["sample-write"] }
+        { id: "sample-core", name: "Core Work", tag: "Focus", history: wsHistories["sample-core"], pomos: Math.round(wsTotals["sample-core"] / 1800), focusSec: wsTotals["sample-core"], tasks: buildWsTasks("sample-core") },
+        { id: "sample-eng", name: "Engineering", tag: "Build", history: wsHistories["sample-eng"], pomos: Math.round(wsTotals["sample-eng"] / 1800), focusSec: wsTotals["sample-eng"], tasks: buildWsTasks("sample-eng") },
+        { id: "sample-write", name: "Writing & Research", tag: "Notes", history: wsHistories["sample-write"], pomos: Math.round(wsTotals["sample-write"] / 1800), focusSec: wsTotals["sample-write"], tasks: buildWsTasks("sample-write") }
       ],
       history,
       sessionLogs,
@@ -1189,11 +1237,11 @@
       let anchorDate = startOfDay(new Date());
       let sessionFilter = "active";
       let subjectFilter = null;
-      let allocMode = "subjects"; // "subjects" | "tasks" | "modes"
-      let advTelemetryMode = "14d"; // "7d" | "14d" | "30d" | "timeline" | "hourly" | "apps"
-      let briefSlideIdx = 0; // 0: summary verdict, 1: pacing/milestones, 2: estimation calibration
+      let allocMode = "subjects"; // "subjects" | "tasks" | "est" | "modes"
+      let advTelemetryMode = "14d"; // "7d" | "14d" | "30d" | "weekday" | "timeline" | "hourly" | "apps"
       let logFilter = "all";
-      let logLimit = 24;
+      let logSearch = "";
+      let logLimit = 30;
       let lastRenderKey = "";
 
       container.innerHTML = `
@@ -1488,7 +1536,7 @@
           : { headline: `${fmtDur(agg.sec)} logged`, bullets: [], markdownSummary: "", aiPromptText: "", metrics: { totalSec: agg.sec, goalPct: 0, deltaPct: null, primeWindow: "—", deepPct: null, completionPct: 100, longestSec: 0 } };
         lastComputedBrief = brief;
 
-        // Col 1 Ice Card: Build 10 pill/dot columns matching exact Image 1 proportion
+        // Col 1 Ice Card: Build 10 pill/dot columns matching exact Image 1 proportion + crisp X-axis labels
         const today = startOfDay(new Date());
         const end = anchorDate > today ? today : anchorDate;
         let iceCols = [];
@@ -1496,7 +1544,8 @@
           for (let b = 0; b < 10; b++) {
             const h1 = 6 + b * 2;
             const sec = ((agg.hourly[h1] || 0) + (agg.hourly[h1 + 1] || 0));
-            iceCols.push({ sec, tip: `${pad2(h1)}:00-${pad2(h1 + 2)}:00 · ${fmtDur(sec)}`, jump: "" });
+            const ax = b % 2 === 0 ? fmtHourShort(h1).toLowerCase() : "";
+            iceCols.push({ sec, ax, tip: `${pad2(h1)}:00-${pad2(h1 + 2)}:00 · ${fmtDur(sec)}`, jump: "" });
           }
         } else if (range === "all") {
           for (let m = 9; m >= 0; m--) {
@@ -1505,16 +1554,17 @@
             for (const x of agg.days) {
               if (x.date.getFullYear() === md.getFullYear() && x.date.getMonth() === md.getMonth()) sec += x.sec;
             }
-            iceCols.push({ sec, tip: `${MONTHS_SHORT[md.getMonth()]} ${md.getFullYear()} · ${fmtDur(sec)}`, jump: "" });
+            iceCols.push({ sec, ax: MONTHS_SHORT[md.getMonth()].slice(0, 3), tip: `${MONTHS_SHORT[md.getMonth()]} ${md.getFullYear()} · ${fmtDur(sec)}`, jump: "" });
           }
         } else {
-          const span = range === "week" ? 10 : 10;
+          const span = 10;
           const step = range === "month" ? 3 : 1;
           for (let i = span - 1; i >= 0; i--) {
             const d = addDays(end, -(i * step));
             let sec = 0;
             for (let k = 0; k < step; k++) sec += hist[dayKey(addDays(d, -k))]?.sec || 0;
-            iceCols.push({ sec, tip: `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()} · ${fmtDur(sec)}`, jump: dayKey(d) });
+            const ax = (i % 2 === 0 || step === 1) ? `${d.getDate()}${step > 1 ? "" : MONTHS_SHORT[d.getMonth()][0]}` : "";
+            iceCols.push({ sec, ax, tip: `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()} · ${fmtDur(sec)}`, jump: dayKey(d) });
           }
         }
         const maxIce = Math.max(1, ...iceCols.map(c => c.sec));
@@ -1525,12 +1575,14 @@
           const hPct = Math.max(20, Math.round((c.sec / maxIce) * 100));
           return `<div class="av-ice-col" data-tip-main="${esc(c.tip)}" data-jump="${esc(c.jump)}"><span class="av-ice-pill" style="height:${hPct}%"></span></div>`;
         }).join("");
+        const iceAxisHtml = iceCols.map(c => `<span>${esc(c.ax)}</span>`).join("");
 
         const lvl = st.streakData || {};
         const streak = lvl.streak || 0;
         const bestStreak = Math.max(streak, lvl.bestStreak || 0);
         const compCount = periodLogs.filter(l => l.completed !== false).length || agg.sessions;
         const totalBlockCount = periodLogs.length || agg.sessions;
+        const pomoCount = agg.sessions || compCount;
         const longestStr = brief.metrics.longestSec > 0 ? ` · ${fmtDur(brief.metrics.longestSec)} max` : "";
 
         // Col 2 Top: Subject Breakdown rows + underline proportional accent
@@ -1594,15 +1646,13 @@
           return `<div class="av-dot-col" data-jump="${esc(x.dk)}" data-tip-main="${esc(DAYS_SHORT[x.d.getDay()])}, ${MONTHS_SHORT[x.d.getMonth()]} ${x.d.getDate()} · ${fmtDur(x.sec)}" data-tip-sub="${Math.round((x.sec / dayGoalSec) * 100)}% of ${goalHours}h goal">${circles}</div>`;
         }).join("");
 
-        const dStart = dotDays[0].d, dEnd = dotDays[dotDays.length - 1].d;
-        const axisStart = `${dStart.getDate()} ${MONTHS_SHORT[dStart.getMonth()]}`;
-        const axisEnd = `${dEnd.getDate()} ${MONTHS_SHORT[dEnd.getMonth()]}`;
+        const dotAxisHtml = dotDays.map(x => `<span>${DAYS_SHORT[x.d.getDay()][0]}${x.d.getDate()}</span>`).join("");
 
         summaryWrap.innerHTML = `
           <div class="av-sum-col">
             <section class="av-s-card av-s-ice">
               <div class="av-s-hd">
-                <span class="av-s-lbl">Focus time · ${esc(wsName)}</span>
+                <span class="av-s-lbl">Focus time · ${esc(wsName)} · ${pomoCount} ${pomoCount === 1 ? "pomo" : "pomos"}</span>
                 <button class="av-s-cal-btn" data-act="openDatePick" title="Select date">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v3.5M16 3v3.5M3.5 9.5h17"/>
@@ -1611,9 +1661,10 @@
               </div>
               <div class="av-s-hero-num">${esc(fmtDur(agg.sec))}</div>
               <div class="av-ice-viz">${iceVizHtml}</div>
+              <div class="av-ice-axis">${iceAxisHtml}</div>
             </section>
             <section class="av-s-card av-s1-bot" data-act="switchToAdvance" title="Open Advance telemetry">
-              <span class="av-s-lbl">Sessions completed${esc(longestStr)}</span>
+              <span class="av-s-lbl">Completed rounds${esc(longestStr)}</span>
               <div class="av-s1-bot-row">
                 <span class="av-s1-bot-num">${compCount} / ${Math.max(compCount, totalBlockCount)}</span>
                 <span class="av-diag-arrow">↗</span>
@@ -1648,14 +1699,14 @@
 
           <div class="av-sum-col">
             <section class="av-s-card av-s3-top">
-              <span class="av-s-lbl">Completion · Prime window ${esc(m.primeWindow)}</span>
+              <span class="av-s-lbl">Completion · Prime ${esc(m.primeWindow)}</span>
               <div class="av-s-tick-row">
                 <span class="av-s-med-num">${compPct}<small style="font-size:18px;">%</small></span>
                 <div class="av-s-rising-ticks">${risingTicks}</div>
               </div>
             </section>
             <section class="av-s-card av-s3-mid">
-              <span class="av-s-lbl">Session quality split</span>
+              <span class="av-s-lbl">Focus quality · ${m.unbrokenPct ?? 100}% unbroken</span>
               <div class="av-s-split">
                 <div class="av-s-split-item">
                   <span class="av-s-split-val">${deepPct}<small>%</small></span>
@@ -1672,7 +1723,7 @@
               <div class="av-s-hero-num" style="margin-top:6px;">${goalPct > 0 ? `+${goalPct}` : "0"}<small>%</small></div>
               <div class="av-dot-matrix">
                 <div class="av-dot-cols">${dotsMatrixHtml}</div>
-                <div class="av-dot-axis"><span>${esc(axisStart)}</span><span>${esc(axisEnd)}</span></div>
+                <div class="av-dot-axis">${dotAxisHtml}</div>
               </div>
             </section>
           </div>
@@ -1750,33 +1801,65 @@
 
         // Column 2 Top: Breakdown Allocation rows
         const srcMap = allocMode === "subjects" ? rawAgg.tasks : allocMode === "tasks" ? rawAgg.items : rawAgg.modes;
-        const allocEntries = Object.entries(srcMap || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
-        const allocRowsHtml = allocEntries.slice(0, 5).map(([name, sec]) => {
-          const disp = allocMode === "modes" ? (name[0].toUpperCase() + name.slice(1)) : name;
-          const isSel = allocMode === "subjects" && subjectFilter === name;
-          const attr = allocMode === "subjects" ? ` data-subj="${esc(name)}"` : "";
-          return `<div class="av-adv-row${isSel ? " is-sel" : ""}"${attr}><span class="av-adv-row-lbl">${esc(disp)}</span><span class="av-adv-row-val">${fmtDur(sec)}</span></div>`;
-        }).join("") || `<div class="av-adv-row"><span class="av-adv-row-lbl">No records yet</span><span class="av-adv-row-val">0M</span></div>`;
+        let allocEntries = Object.entries(srcMap || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        let allocRowsHtml = "";
+        if (allocMode === "est") {
+          const estRows = [];
+          const listSessions = sessionFilter === "all"
+            ? (Array.isArray(st.sessions) ? st.sessions : [])
+            : (Array.isArray(st.sessions) ? st.sessions.filter(x => x && x.id === (sessionFilter === "active" ? st.activeSession : sessionFilter)) : []);
+          for (const ws of listSessions) {
+            for (const tk of (Array.isArray(ws.tasks) ? ws.tasks : [])) {
+              if (subjectFilter && tk.name !== subjectFilter) continue;
+              for (const sub of (Array.isArray(tk.subtasks) ? tk.subtasks : [])) {
+                if (sub && sub.estSec > 0 && sub.focusSec >= 60) {
+                  estRows.push({ label: sub.t, focusSec: sub.focusSec, estSec: sub.estSec, ratio: Math.round((sub.focusSec / sub.estSec) * 100) / 100 });
+                }
+              }
+            }
+          }
+          allocEntries = estRows;
+          allocRowsHtml = estRows.slice(0, 5).map(it => `<div class="av-adv-row"><span class="av-adv-row-lbl">${esc(it.label)}</span><span class="av-adv-row-val">${fmtDur(it.focusSec)} / ${fmtDur(it.estSec)} (${it.ratio}×)</span></div>`).join("")
+            || `<div class="av-adv-row"><span class="av-adv-row-lbl">Tag tasks with ~rounds (e.g. ~2)</span><span class="av-adv-row-val">—</span></div>`;
+        } else {
+          allocRowsHtml = allocEntries.slice(0, 5).map(([name, sec]) => {
+            const disp = allocMode === "modes" ? (name[0].toUpperCase() + name.slice(1)) : name;
+            const isSel = allocMode === "subjects" && subjectFilter === name;
+            const attr = allocMode === "subjects" ? ` data-subj="${esc(name)}"` : "";
+            return `<div class="av-adv-row${isSel ? " is-sel" : ""}"${attr}><span class="av-adv-row-lbl">${esc(disp)}</span><span class="av-adv-row-val">${fmtDur(sec)}</span></div>`;
+          }).join("") || `<div class="av-adv-row"><span class="av-adv-row-lbl">No records yet</span><span class="av-adv-row-val">0m</span></div>`;
+        }
 
-        // Column 2 Bottom: Geometric Slate Brief Slides
-        const slideTitle = briefSlideIdx === 0
-          ? (m.deltaPct !== null ? `${Math.abs(m.deltaPct)}% ${m.deltaPct >= 0 ? "MOMENTUM UP" : "BELOW PRIOR"}` : "FOCUS BRIEFING")
-          : briefSlideIdx === 1
-            ? (exam ? esc(exam.label) : "PACE TARGETS")
-            : "EST. CALIBRATION";
-        const slideBody = briefSlideIdx === 0
-          ? `${brief.headline}${brief.bullets[0] ? " " + brief.bullets[0] : ""}`
-          : briefSlideIdx === 1
-            ? (exam ? `${exam.daysLeft}d remaining. Required daily load: ${exam.reqDaily.toFixed(1)}h/d across active goal targets.` : `Daily goal set to ${goalHours}h/d. ${streak}d active streak (best ${bestStreak}d). Set deadlines in Settings for pace tracking.`)
-            : (cal ? `Tasks average ${cal.avgActMin}m actual vs ${cal.avgEstMin}m estimated (${cal.ratio}× factor across ${cal.count} tasks).` : `Tag task estimates with ~rounds (e.g. Ch.4 ~2) to measure estimation accuracy automatically.`);
+        const wbAll = engine && engine.computeWeekdayBreakdown ? engine.computeWeekdayBreakdown(hist, null) : { days: [], bestDay: null };
+        const bestWd = wbAll.bestDay || m.bestWeekday;
+        const diagTitle = m.deltaPct !== null
+          ? `${Math.abs(m.deltaPct)}% ${m.deltaPct >= 0 ? "AHEAD OF" : "BELOW"} PRIOR`
+          : (agg.sec > 0 ? `${agg.sessions || compCount} POMOS LOGGED` : "READY FOR FOCUS");
+        const diagBullets = [
+          brief.bullets[0] || "Start a session to build subject allocation insights.",
+          exam ? `Deadline (${exam.label}): ${exam.daysLeft}d left · ${exam.reqDaily.toFixed(1)}h/d required pace.` : `Daily pace goal: ${goalHours}h/d · Best day: ${bestWd ? `${bestWd.short} (${fmtDur(bestWd.avgSec)}/d)` : "—"}.`,
+          cal ? `Est. accuracy (${cal.count} tasks): ${cal.ratio}× (${cal.avgActMin}m actual vs ${cal.avgEstMin}m est).` : `Tag tasks with ~2 to measure actual-vs-estimate accuracy.`
+        ];
 
-        // Column 3-4 Top: Main Interactive Telemetry Panel (7D / 14D / 30D Pillars | Timeline | Hourly | Apps)
+        // Column 3-4 Top: Main Telemetry Panel (7D / 14D / 30D / WEEKDAY / TIMELINE / HOURLY / APPS)
         const end = anchorDate > today ? today : anchorDate;
         let teleReadout = `${fmtHoursCompact(agg.sec)}H`;
         let teleSub = `RANGE TOTAL`;
         let teleStageHtml = "";
 
-        if (advTelemetryMode === "timeline") {
+        if (advTelemetryMode === "weekday") {
+          const wb = wbAll;
+          const maxW = Math.max(1, ...wb.days.map(x => x.avgSec));
+          const bestIdx = wb.bestDay ? wb.bestDay.idx : -1;
+          teleReadout = wb.bestDay ? wb.bestDay.short.toUpperCase() : "—";
+          teleSub = `BEST WEEKDAY AVG (ALL HISTORY)`;
+          teleStageHtml = `<div class="av-adv-pillars" style="grid-template-columns:repeat(7, minmax(0, 1fr))">` +
+            wb.days.map(x => {
+              const isPeak = x.idx === bestIdx && x.avgSec > 0;
+              const h = x.avgSec > 0 ? Math.max(12, Math.round((x.avgSec / maxW) * 76)) : 4;
+              return `<div class="av-adv-p-col${isPeak ? " peak" : ""}" data-tip-main="${esc(x.full)} · Avg ${fmtDur(x.avgSec)}" data-tip-sub="${x.activeDays} active days (${fmtDur(x.totalSec)} total)">${isPeak ? `<div class="av-adv-p-tag">${fmtDur(x.avgSec)}<br/>${x.short.toUpperCase()}</div>` : `<div class="av-adv-p-tag" style="color:#82848B;">${x.short.toUpperCase()}</div>`}<div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
+            }).join("") + `</div>`;
+        } else if (advTelemetryMode === "timeline") {
           let targetDk = dayKey(anchorDate);
           let dayLogs = filteredLogs.filter(l => l && l.dayKey === targetDk);
           if (!dayLogs.length && filteredLogs.length) {
@@ -1794,8 +1877,8 @@
                 const clickId = (b.ids && b.ids[0]) || b.id || "";
                 return `<div class="av-adv-tl-blk ${cls}" style="left:${b.leftPct.toFixed(2)}%;width:${b.widthPct.toFixed(2)}%" data-tl-id="${esc(clickId)}" data-tip-main="${esc(lbl)} · ${fmtDur(b.durSec)}" data-tip-sub="Click block to cycle rating"></div>`;
               }).join("")}</div>
-              <div style="display:flex;justify-content:space-between;font-size:9px;color:#82848B;margin-top:6px;"><span>${tl.startHour}:00</span><span>CLICK BLOCK TO RATE (SLATE=DEEP · STONE=GOOD · AMBER=DRIFT)</span><span>${tl.endHour}:00</span></div>`
-            : `<div style="font-size:10px;color:#82848B;padding:24px 0;">NO TIMED BLOCKS RECORDED ON THIS DAY.</div>`;
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:#93959D;margin-top:8px;"><span>${tl.startHour}:00</span><span>CLICK BLOCK TO RATE (BLUE=DEEP · STONE=GOOD · AMBER=DRIFT)</span><span>${tl.endHour}:00</span></div>`
+            : `<div style="font-size:11px;color:#82848B;padding:24px 0;">NO TIMED BLOCKS RECORDED ON THIS DAY.</div>`;
         } else if (advTelemetryMode === "apps") {
           const usage = st.appUsage || {};
           const keysToRead = dates ? dates.map(dayKey) : Object.keys(usage);
@@ -1809,9 +1892,9 @@
             ? `<div class="av-adv-pillars" style="grid-template-columns:repeat(${topApps.length}, minmax(0, 1fr))">` +
               topApps.map(([app, sec], i) => {
                 const h = Math.max(12, Math.round((sec / maxApp) * 76));
-                return `<div class="av-adv-p-col${i === 0 ? " peak" : ""}" data-tip-main="${esc(app)} · ${fmtDur(sec)}"><div class="av-adv-p-tag">${esc(app.slice(0, 8))}</div><div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
+                return `<div class="av-adv-p-col${i === 0 ? " peak" : ""}" data-tip-main="${esc(app)} · ${fmtDur(sec)}"><div class="av-adv-p-tag">${esc(app.slice(0, 9))}</div><div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
               }).join("") + `</div>`
-            : `<div style="font-size:10px;color:#82848B;padding:24px 0;">FOREGROUND WINDOW TRACKING LOGS WHILE TIMER RUNS.</div>`;
+            : `<div style="font-size:11px;color:#82848B;padding:24px 0;">FOREGROUND WINDOW TRACKING LOGS WHILE TIMER RUNS.</div>`;
         } else if (advTelemetryMode === "hourly") {
           const cols = Array.from({ length: 12 }, (_, b) => {
             const h1 = b * 2, h2 = h1 + 1;
@@ -1819,13 +1902,15 @@
           });
           const maxH = Math.max(1, ...cols.map(c => c.sec));
           const peakVal = Math.max(...cols.map(c => c.sec));
+          let pkI = -1;
+          for (let i = cols.length - 1; i >= 0; i--) if (cols[i].sec > 0 && cols[i].sec === peakVal) { pkI = i; break; }
           teleReadout = m.primeWindow || "—";
           teleSub = `2-HOUR DISTRIBUTION`;
           teleStageHtml = `<div class="av-adv-pillars" style="grid-template-columns:repeat(12, minmax(0, 1fr))">` +
-            cols.map(c => {
-              const isPeak = c.sec > 0 && c.sec === peakVal;
-              const h = c.sec > 0 ? Math.max(10, Math.round((c.sec / maxH) * 76)) : 5;
-              return `<div class="av-adv-p-col${isPeak ? " peak" : ""}" data-tip-main="${c.lbl} · ${fmtDur(c.sec)}">${isPeak ? `<div class="av-adv-p-tag">${fmtDur(c.sec)}</div>` : ""}<div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
+            cols.map((c, idx) => {
+              const isPeak = idx === pkI;
+              const h = c.sec > 0 ? Math.max(12, Math.round((c.sec / maxH) * 76)) : 5;
+              return `<div class="av-adv-p-col${isPeak ? " peak" : ""}" data-tip-main="${c.lbl} · ${fmtDur(c.sec)}">${isPeak ? `<div class="av-adv-p-tag">${fmtDur(c.sec)}<br/>${c.lbl}</div>` : ""}<div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
             }).join("") + `</div>`;
         } else {
           const winDays = advTelemetryMode === "7d" ? 7 : advTelemetryMode === "30d" ? 30 : 14;
@@ -1856,51 +1941,64 @@
             }).join("") + `</div>`;
         }
 
-        // Balance Ring Score (Middle Col 4)
-        const goalRatio = goalTargetSec > 0 ? Math.min(1, agg.sec / goalTargetSec) : 0;
-        const deepRate = m.deepPct !== null ? m.deepPct : (m.completionPct ?? 0);
-        const balanceScore = Math.round(((goalRatio * 100) * 0.45 + (m.completionPct ?? 100) * 0.35 + deepRate * 0.2) * 10) / 100; // e.g. 0..10 scale like 7.89!
-        const ringPct = Math.min(100, Math.round((balanceScore / 10) * 100));
+        // Real Actionable Ring Metric: Deep Focus % (when blocks rated) OR Unbroken Execution %
+        const ratedCount = periodLogs.filter(l => l.rating).length;
+        const ringPct = ratedCount > 0 ? (m.deepPct ?? 0) : (m.unbrokenPct ?? (agg.sessions > 0 ? 100 : 0));
+        const ringSub = ratedCount > 0 ? `DEEP (${periodLogs.filter(l => l.rating === "deep").length}/${ratedCount})` : "UNBROKEN";
         const r = 56, circ = 2 * Math.PI * r;
-        const dashOffset = circ * (1 - ringPct / 100);
+        const dashOffset = circ * (1 - Math.min(100, ringPct) / 100);
 
-        // Pace Bar Ratio (Middle Col 3)
         const goalPctClamp = Math.min(100, Math.round((agg.sec / Math.max(1, goalTargetSec)) * 100));
+        const breakSec = agg.breakSec || 0;
+        const restLine = breakSec > 0
+          ? `REST ${fmtDur(breakSec).toUpperCase()} (${m.focusBreakRatio ? `${m.focusBreakRatio}:1` : "LOGGED"})`
+          : `NO BREAKS LOGGED`;
 
-        // Bottom Wide Stone Tile: Interactive Session Audit Log
-        const matchingLogs = periodLogs.filter(l => {
-          if (logFilter === "partial") return l.completed === false;
-          if (logFilter === "deep" || logFilter === "good" || logFilter === "distracted") return l.rating === logFilter;
-          return true;
-        });
-        const stoneRowsHtml = matchingLogs.slice(0, logLimit).map(l => {
-          const ttl = [l.subject, l.taskTitle].filter(Boolean).join(" · ") || "Focus Block";
-          const rate = l.rating || "";
-          const dObj = parseDayKey(l.dayKey);
-          const meta = `${MONTHS_SHORT[dObj.getMonth()]} ${dObj.getDate()} ${fmtTimeRange(l.tsStart, l.tsEnd)} · ${fmtDur(l.durSec)}`;
-          return `
-            <div class="av-stone-row">
-              <div class="av-stone-main">
-                <span class="av-stone-ttl" title="${esc(ttl)}">${esc(ttl)}</span>
-                <span class="av-stone-meta">${esc(meta)}</span>
-              </div>
-              <div class="av-stone-rates" data-log-id="${esc(l.id)}">
-                <button class="av-stone-rbtn${rate === "deep" ? " on-deep" : ""}" data-rate="deep">Deep</button>
-                <button class="av-stone-rbtn${rate === "good" ? " on-good" : ""}" data-rate="good">Good</button>
-                <button class="av-stone-rbtn${rate === "distracted" ? " on-distracted" : ""}" data-rate="distracted">Drift</button>
-              </div>
-            </div>`;
-        }).join("") || `<div class="av-stone-row"><span>NO MATCHING SESSIONS IN SELECTED FILTER</span></div>`;
+        const renderStoneRows = (logsList, flt, qStr) => {
+          const q = String(qStr || "").trim().toLowerCase();
+          const matched = logsList.filter(l => {
+            if (flt === "partial" && l.completed !== false) return false;
+            else if (flt === "paused" && !(l.pauseCount > 0)) return false;
+            else if ((flt === "deep" || flt === "good" || flt === "distracted") && l.rating !== flt) return false;
+            if (q) {
+              const hay = `${l.subject || ""} ${l.taskTitle || ""} ${l.sessionName || ""}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          return matched.slice(0, logLimit).map(l => {
+            const ttl = [l.subject, l.taskTitle].filter(Boolean).join(" · ") || "Focus Block";
+            const rate = l.rating || "";
+            const dObj = parseDayKey(l.dayKey);
+            const pTxt = l.pauseCount > 0 ? ` · ${l.pauseCount}p` : "";
+            const meta = `${MONTHS_SHORT[dObj.getMonth()]} ${dObj.getDate()} ${fmtTimeRange(l.tsStart, l.tsEnd)} · ${fmtDur(l.durSec)}${pTxt}`;
+            return `
+              <div class="av-stone-row">
+                <div class="av-stone-main">
+                  <span class="av-stone-ttl" title="${esc(ttl)}">${esc(ttl)}</span>
+                  <span class="av-stone-meta">${esc(meta)}</span>
+                </div>
+                <div class="av-stone-rates" data-log-id="${esc(l.id)}">
+                  <button class="av-stone-rbtn${rate === "deep" ? " on-deep" : ""}" data-rate="deep">Deep</button>
+                  <button class="av-stone-rbtn${rate === "good" ? " on-good" : ""}" data-rate="good">Good</button>
+                  <button class="av-stone-rbtn${rate === "distracted" ? " on-distracted" : ""}" data-rate="distracted">Drift</button>
+                </div>
+              </div>`;
+          }).join("") || `<div class="av-stone-row"><span>NO MATCHING SESSIONS IN FILTER</span></div>`;
+        };
+        const stoneRowsHtml = renderStoneRows(periodLogs, logFilter, logSearch);
+        const totalPauses = m.totalPauses || 0;
+        const unbrokenPctVal = m.unbrokenPct ?? (compCount > 0 ? 100 : 0);
 
         advanceWrap.innerHTML = `
           <div class="av-adv-ticker">
             <div class="av-adv-tick-items">
               <span class="av-adv-ti">WS <strong>${esc(wsName)}</strong></span>
+              <span class="av-adv-ti">POMOS <strong>${agg.sessions || compCount}</strong></span>
               <span class="av-adv-ti">PRIME <strong>${esc(m.primeWindow)}</strong></span>
-              <span class="av-adv-ti">AVG BLOCK <strong>${avgBlockSec > 0 ? fmtDur(avgBlockSec).toUpperCase() : "0M"}</strong></span>
-              <span class="av-adv-ti">COMPLETION <strong>${m.completionPct ?? 100}%</strong></span>
+              <span class="av-adv-ti">AVG <strong>${avgBlockSec > 0 ? fmtDur(avgBlockSec).toUpperCase() : "0M"}</strong></span>
+              <span class="av-adv-ti">UNBROKEN <strong>${unbrokenPctVal}% (${totalPauses}P)</strong></span>
               <span class="av-adv-ti">STREAK <strong>${streak}D / ${bestStreak}D</strong></span>
-              ${cal ? `<span class="av-adv-ti">EST FACTOR <strong>${cal.ratio}X</strong></span>` : ""}
             </div>
             <div class="av-adv-tick-acts">
               <button class="av-adv-mini-btn" data-act="copyBrief">Copy Brief</button>
@@ -1913,29 +2011,29 @@
               <span class="av-adv-k">${range === "today" ? "TODAY'S FOCUS" : `${rLabel} FOCUS`}</span>
               <div class="av-adv-num-row">
                 <span class="av-adv-big">${fmtHoursCompact(agg.sec)}</span>
-                <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H</span>
+                <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H · ${agg.sessions || compCount}P</span>
               </div>
             </section>
 
             <section class="av-adv-tile av-t-tasks">
-              <span class="av-adv-k">COMPLETED BLOCKS</span>
+              <span class="av-adv-k">UNBROKEN &amp; PAUSES</span>
               <div class="av-adv-num-row">
                 <span class="av-adv-big">${compCount}</span>
-                <span class="av-adv-den">/ ${Math.max(compCount, totalBlockCount)}</span>
+                <span class="av-adv-den">/ ${Math.max(compCount, totalBlockCount)} · ${totalPauses} PAUSES</span>
               </div>
             </section>
 
             <section class="av-adv-tile av-t-matrix">
               <div class="av-adv-tile-hd">
-                <span class="av-adv-k">CONSISTENCY &amp; TOTAL</span>
-                <span class="av-round-arrow" title="14-week intensity matrix">↗</span>
+                <span class="av-adv-k">LIFETIME &amp; BEST DAY</span>
+                <span class="av-round-arrow" data-advtele="weekday" style="cursor:pointer;" title="Inspect Mon-Sun weekday breakdown">↗</span>
               </div>
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;">
-                <span class="av-adv-big" style="font-size:26px;">${(lifeSec / 3600).toFixed(1)}</span>
+                <span class="av-adv-big" style="font-size:28px;">${(lifeSec / 3600).toFixed(1)}</span>
                 <span class="av-adv-den">/ ${examTargetH}H</span>
               </div>
               <div class="av-adv-hm-wrap">
-                <span class="av-adv-k" style="font-size:8.5px;">14-WEEK ACTIVITY MATRIX</span>
+                <span class="av-adv-k" style="font-size:9.5px;">BEST DAY: ${bestWd ? `${bestWd.short.toUpperCase()} (${fmtDur(bestWd.avgSec).toUpperCase()}/D)` : "—"}</span>
                 <div class="av-adv-hm-cols">${hmColsHtml}</div>
               </div>
             </section>
@@ -1946,6 +2044,7 @@
                 <div style="display:flex;gap:3px;">
                   <button class="av-adv-mini-btn${allocMode === "subjects" ? " on" : ""}" data-alloc="subjects">Subj</button>
                   <button class="av-adv-mini-btn${allocMode === "tasks" ? " on" : ""}" data-alloc="tasks">Task</button>
+                  <button class="av-adv-mini-btn${allocMode === "est" ? " on" : ""}" data-alloc="est">Est</button>
                   <button class="av-adv-mini-btn${allocMode === "modes" ? " on" : ""}" data-alloc="modes">Mode</button>
                 </div>
               </div>
@@ -1956,7 +2055,7 @@
               <div class="av-adv-rows">
                 ${allocRowsHtml}
               </div>
-              <div style="margin-top:auto;padding-top:8px;border-top:1px solid #26282E;display:flex;justify-content:space-between;font-size:9.5px;color:#82848B;">
+              <div style="margin-top:auto;padding-top:8px;border-top:1px solid #26282E;display:flex;justify-content:space-between;font-size:10.5px;color:#93959D;">
                 <span>TOTAL RANGE</span>
                 <span style="color:#EAEAE4;">${fmtDur(agg.sec).toUpperCase()}</span>
               </div>
@@ -1968,23 +2067,18 @@
                 <circle cx="86" cy="0" r="38" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
                 <line x1="22" y1="0" x2="86" y2="54" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
               </svg>
-              <div class="av-adv-brief-title">${esc(slideTitle)}</div>
-              <div class="av-adv-brief-body">${esc(slideBody)}</div>
-              <div class="av-adv-brief-foot">
-                <div class="av-adv-dots">
-                  <span class="${briefSlideIdx === 0 ? "on" : ""}" data-bslide="0"></span>
-                  <span class="${briefSlideIdx === 1 ? "on" : ""}" data-bslide="1"></span>
-                  <span class="${briefSlideIdx === 2 ? "on" : ""}" data-bslide="2"></span>
-                </div>
-                <button class="av-adv-mini-btn" style="background:rgba(0,0,0,0.22);border-color:rgba(255,255,255,0.28);color:#fff;" data-act="nextBriefSlide">NEXT →</button>
-              </div>
+              <div class="av-adv-brief-title">${esc(diagTitle)}</div>
+              <div class="av-adv-brief-body">${esc(brief.headline)}</div>
+              <ul class="av-adv-brief-list">
+                ${diagBullets.map(b => `<li>• ${esc(b)}</li>`).join("")}
+              </ul>
             </section>
 
             <section class="av-adv-tile av-t-balance">
               <div class="av-adv-tile-hd">
-                <span class="av-adv-k">FOCUS TELEMETRY (${esc(teleSub)})</span>
+                <span class="av-adv-k">TELEMETRY (${esc(teleSub)})</span>
                 <div style="display:flex;gap:3px;flex-wrap:wrap;">
-                  ${["7d", "14d", "30d", "timeline", "hourly", "apps"].map(k => `<button class="av-adv-mini-btn${advTelemetryMode === k ? " on" : ""}" data-advtele="${k}">${k.toUpperCase()}</button>`).join("")}
+                  ${["7d", "14d", "30d", "weekday", "timeline", "hourly", "apps"].map(k => `<button class="av-adv-mini-btn${advTelemetryMode === k ? " on" : ""}" data-advtele="${k}">${k.toUpperCase()}</button>`).join("")}
                 </div>
               </div>
               <div class="av-adv-pillars-wrap">
@@ -1998,7 +2092,7 @@
 
             <section class="av-adv-tile av-t-pace">
               <div class="av-adv-tile-hd">
-                <span class="av-adv-k">GOAL PACING</span>
+                <span class="av-adv-k">GOAL &amp; REST</span>
                 <div class="av-adv-stepper">
                   <button data-act="goalDown">−</button>
                   <span>${goalHours}H/D</span>
@@ -2009,6 +2103,7 @@
                 <span class="av-adv-big">${fmtHoursCompact(agg.sec)}</span>
                 <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H (${goalPctClamp}%)</span>
               </div>
+              <div style="margin-top:6px;font-size:10.5px;color:#93959D;">${esc(restLine)}</div>
               <div class="av-adv-prog-track"><div class="av-adv-prog-fill" style="width:${goalPctClamp}%"></div></div>
             </section>
 
@@ -2019,33 +2114,43 @@
                   <circle cx="69" cy="69" r="${r}" fill="none" stroke="#566B92" stroke-width="5.5" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 69 69)"/>
                 </svg>
                 <div class="av-adv-ring-center">
-                  <span class="av-adv-ring-num">${balanceScore.toFixed(2)}</span>
-                  <span class="av-adv-ring-sub">FOCUS BALANCE</span>
+                  <span class="av-adv-ring-num">${ringPct}%</span>
+                  <span class="av-adv-ring-sub">${esc(ringSub)}</span>
                 </div>
               </div>
             </section>
 
             <section class="av-adv-tile stone av-t-audit">
               <div class="av-t-audit-top">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <span class="av-stone-title">SESSION AUDIT</span>
                   <div class="av-stone-pills">
                     <button class="av-stone-pill${logFilter === "all" ? " on" : ""}" data-lf="all">All (${periodLogs.length})</button>
                     <button class="av-stone-pill${logFilter === "deep" ? " on" : ""}" data-lf="deep">Deep (${periodLogs.filter(l => l.rating === "deep").length})</button>
                     <button class="av-stone-pill${logFilter === "good" ? " on" : ""}" data-lf="good">Good (${periodLogs.filter(l => l.rating === "good").length})</button>
                     <button class="av-stone-pill${logFilter === "distracted" ? " on" : ""}" data-lf="distracted">Drift (${periodLogs.filter(l => l.rating === "distracted").length})</button>
+                    <button class="av-stone-pill${logFilter === "paused" ? " on" : ""}" data-lf="paused">Paused (${periodLogs.filter(l => l.pauseCount > 0).length})</button>
                     <button class="av-stone-pill${logFilter === "partial" ? " on" : ""}" data-lf="partial">Partial (${periodLogs.filter(l => l.completed === false).length})</button>
                   </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span class="av-adv-k">${compCount}/${Math.max(compCount, totalBlockCount)} BLOCKS</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <input type="text" class="av-stone-search" id="avAuditSearch" placeholder="Search tasks..." value="${esc(logSearch)}" />
                   <button class="av-round-arrow" data-act="export" title="Export CSV">↗</button>
                 </div>
               </div>
-              <div class="av-stone-list">${stoneRowsHtml}</div>
+              <div class="av-stone-list" id="avStoneList">${stoneRowsHtml}</div>
             </section>
           </div>
         `;
+
+        const searchEl = advanceWrap.querySelector("#avAuditSearch");
+        const listEl = advanceWrap.querySelector("#avStoneList");
+        if (searchEl && listEl) {
+          searchEl.addEventListener("input", () => {
+            logSearch = searchEl.value;
+            listEl.innerHTML = renderStoneRows(periodLogs, logFilter, logSearch);
+          });
+        }
       }
 
       let lastComputedBrief = null;
@@ -2053,7 +2158,7 @@
         const hist = getHistoryMap(st);
         const dates = getPeriodDates();
         const aggKey = dates
-          ? dates.map(d => `${dayKey(d)}:${hist[dayKey(d)]?.sec || 0}`).join(",")
+          ? dates.map(d => `${dayKey(d)}:${hist[dayKey(d)]?.sec || 0}:${hist[dayKey(d)]?.breakSec || 0}`).join(",")
           : `all:${Object.keys(hist).length}:${Object.values(hist).reduce((a, x) => a + (x?.sec || 0), 0)}`;
         const logs = st.sessionLogs || [];
         const logSig = logs.length + ":" + logs.slice(0, 16).map(l => `${l.id}:${l.rating || ""}`).join("|");
@@ -2061,8 +2166,8 @@
           st.theme || "dark", st.goal || 4, st.examDate || "", st.examTargetHours || 40, st.examLabel || "",
           JSON.stringify(st.milestones || []), st.milestoneSummary?.combinedReqDaily || 0,
           st.activeSession || "", sampleMode ? "1" : "0",
-          range, depthMode, advTelemetryMode, allocMode, briefSlideIdx, dayKey(anchorDate), sessionFilter, subjectFilter || "",
-          logFilter, logLimit, aggKey, logSig, st.streakData?.streak || 0
+          range, depthMode, advTelemetryMode, allocMode, dayKey(anchorDate), sessionFilter, subjectFilter || "",
+          logFilter, logSearch, logLimit, aggKey, logSig, st.streakData?.streak || 0
         ].join("#");
       }
 
@@ -2118,9 +2223,6 @@
         const teleBtn = e.target.closest("[data-advtele]");
         if (teleBtn) { advTelemetryMode = teleBtn.dataset.advtele; render(true); return; }
 
-        const bsBtn = e.target.closest("[data-bslide]");
-        if (bsBtn) { briefSlideIdx = Number(bsBtn.dataset.bslide) % 3; render(true); return; }
-
         const jumpEl = e.target.closest("[data-jump]");
         if (jumpEl && jumpEl.dataset.jump) {
           anchorDate = parseDayKey(jumpEl.dataset.jump);
@@ -2173,9 +2275,6 @@
           depthMode = "advance";
           try { localStorage.setItem("dailo.avDepth", "advance"); } catch (_) { }
           render(true);
-        } else if (act === "nextBriefSlide") {
-          briefSlideIdx = (briefSlideIdx + 1) % 3;
-          render(true);
         } else if (act === "copyBrief" || act === "copyAiPrompt") {
           const txt = lastComputedBrief ? (act === "copyAiPrompt" ? lastComputedBrief.aiPromptText : lastComputedBrief.markdownSummary) : "";
           if (txt && navigator.clipboard) {
@@ -2199,7 +2298,7 @@
           } else {
             const st = effectiveState();
             const logs = getFilteredLogs(st);
-            const rows = ["Date,Start,End,Subject,Task,Mode,DurationSec,Completed,Rating"];
+            const rows = ["Date,Start,End,Subject,Task,Mode,DurationSec,Completed,Rating,PauseCount,PausedSec"];
             for (const l of logs) {
               rows.push([
                 l.dayKey,
@@ -2210,7 +2309,9 @@
                 l.mode || "pomodoro",
                 l.durSec || 0,
                 l.completed !== false ? "true" : "false",
-                l.rating || ""
+                l.rating || "",
+                l.pauseCount || 0,
+                l.pausedSec || 0
               ].join(","));
             }
             const blob = new Blob([rows.join("\n")], { type: "text/csv" });

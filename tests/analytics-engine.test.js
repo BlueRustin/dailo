@@ -6,6 +6,7 @@ const {
   getActiveItemLabel,
   recordFocusTime,
   recordSessionCompleted,
+  recordBreakTime,
   appendSessionLog,
   tagSessionLog,
   computeStreakFromHistory,
@@ -14,6 +15,7 @@ const {
   formatDailyFocusMarkdown,
   reorderListItem,
   computePlanningCalibration,
+  computeWeekdayBreakdown,
   computeCognitiveInsights,
   computeExamPace,
   computeMilestonesSummary,
@@ -409,4 +411,32 @@ test("buildAnalyticsBriefing generates plain-English verdicts and AI review prom
   assert.equal(res.metrics.primeWindow, "9 AM–11 AM");
   assert.equal(res.metrics.deepPct, 100);
   assert.match(res.aiPromptText, /# Dailo Focus Brief/);
+});
+
+test("recordBreakTime, pauseCount telemetry, and computeWeekdayBreakdown track pomodoro execution cleanly", () => {
+  const now = new Date(2026, 11, 8, 10, 0, 0); // Tuesday
+  const st = makeBaseState(now);
+  recordFocusTime(st, 3000, "Mathematics", now);
+  recordBreakTime(st, 600, now);
+  const dk = dayKey(now);
+  assert.equal(st.history[dk].breakSec, 600);
+  assert.equal(st.sessions[0].history[dk].breakSec, 600);
+
+  const l1 = appendSessionLog(st, { durSec: 1500, completed: true, pauseCount: 0, pausedSec: 0 }, now);
+  const l2 = appendSessionLog(st, { durSec: 1500, completed: true, pauseCount: 2, pausedSec: 180 }, now);
+  assert.equal(l1.pauseCount, 0);
+  assert.equal(l2.pauseCount, 2);
+  assert.equal(l2.pausedSec, 180);
+
+  const ins = computeCognitiveInsights(st.history, st.sessionLogs);
+  assert.equal(ins.totalPauses, 2);
+  assert.equal(ins.unbrokenBlocks, 1);
+  assert.equal(ins.unbrokenPct, 50);
+  assert.equal(ins.breakSec, 600);
+  assert.equal(ins.bestWeekday.short, "Tue");
+  assert.equal(ins.bestWeekday.avgSec, 3000);
+
+  const wb = computeWeekdayBreakdown(st.history);
+  assert.equal(wb.days.length, 7);
+  assert.equal(wb.bestDay.short, "Tue");
 });

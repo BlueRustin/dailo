@@ -10,6 +10,7 @@ const {
   getActiveItemLabel,
   recordFocusTime: engineRecordFocusTime,
   recordSessionCompleted: engineRecordSessionCompleted,
+  recordBreakTime: engineRecordBreakTime,
   appendSessionLog: engineAppendSessionLog,
   tagSessionLog: engineTagSessionLog,
   calculateFocusSummary: engineCalculateFocusSummary,
@@ -412,6 +413,10 @@ function flushActiveBlock(completed = false) {
     activeBlock = null;
     return null;
   }
+  let pausedSec = activeBlock.pausedSec || 0;
+  if (activeBlock.pausedAt) {
+    pausedSec += Math.max(0, Math.round((Date.now() - activeBlock.pausedAt) / 1000));
+  }
   const logged = engineAppendSessionLog(state, {
     tsStart: activeBlock.tsStart,
     tsEnd: Date.now(),
@@ -421,7 +426,9 @@ function flushActiveBlock(completed = false) {
     sessionName: activeBlock.sessionName,
     subject: activeBlock.subject,
     taskTitle: activeBlock.taskTitle,
-    completed: !!completed
+    completed: !!completed,
+    pauseCount: activeBlock.pauseCount || 0,
+    pausedSec
   });
   activeBlock = null;
   if (logged) syncFocusLogToMarkdown(logged);
@@ -444,6 +451,9 @@ function recordFocusTime(eff, taskName) {
       activeBlock = {
         tsStart: Date.now() - eff * 1000,
         elapsedSec: 0,
+        pauseCount: 0,
+        pausedSec: 0,
+        pausedAt: null,
         mode: state.mode,
         sessionId: state.activeSession,
         sessionName: getActiveSessionName(),
@@ -476,6 +486,8 @@ function applySeconds(n) {
     state.remaining -= n;
     if (((state.mode === "pomodoro" && state.phase === "focus") || state.mode === "countdown") && eff > 0) {
       recordFocusTime(eff, state.task);
+    } else if (state.mode === "pomodoro" && state.phase !== "focus" && eff > 0) {
+      engineRecordBreakTime(state, eff, new Date());
     }
 
     if (state.remaining <= 0) {
@@ -641,6 +653,13 @@ const cmds = {
     if (state.running) {
       lastT = Date.now();
       if (state.mode !== "pomodoro" || state.phase === "focus") state.pendingCheckin = null;
+      if (activeBlock && activeBlock.pausedAt) {
+        activeBlock.pausedSec = (activeBlock.pausedSec || 0) + Math.max(0, Math.round((Date.now() - activeBlock.pausedAt) / 1000));
+        activeBlock.pausedAt = null;
+      }
+    } else if (activeBlock && (state.mode !== "pomodoro" || state.phase === "focus")) {
+      activeBlock.pauseCount = (activeBlock.pauseCount || 0) + 1;
+      activeBlock.pausedAt = Date.now();
     }
   },
   addNoteFolder: (p) => {
