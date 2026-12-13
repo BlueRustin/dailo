@@ -14,14 +14,14 @@
   padding:var(--sp,6px) var(--spx,5.5px);
 }
 
-/* ---- dots ---- */
+/* ---- dots (Rounded Pixel Cubes) ---- */
 .dots{display:grid;grid-template-columns:repeat(5,var(--dot,7.5px));grid-auto-rows:var(--dot,7.5px);gap:var(--dgap,1.8px)}
-.d{border-radius:50%;background:var(--dot-off);transition:background .12s ease, box-shadow .12s ease}
+.d{border-radius:max(1.5px,calc(var(--dot,7.5px) * .26));background:var(--dot-off);transition:background .12s ease, box-shadow .12s ease}
 .d.on{background:var(--dot-on);box-shadow:var(--dot-glow)}
 
 /* ---- colon (dots / flip / seg) ---- */
 .colon{display:flex;flex-direction:column;gap:var(--cgap,7px)}
-.colon i{width:var(--cdot,7px);height:var(--cdot,7px);border-radius:50%;background:var(--dot-on);box-shadow:var(--dot-glow)}
+.colon i{width:var(--cdot,7px);height:var(--cdot,7px);border-radius:max(1.5px,calc(var(--cdot,7px) * .28));background:var(--dot-on);box-shadow:var(--dot-glow)}
 .colon.run i{animation:cpulse 2s ease-in-out infinite}
 @keyframes cpulse{0%,100%{opacity:1}50%{opacity:.3}}
 
