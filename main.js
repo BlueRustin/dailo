@@ -335,7 +335,7 @@ function applyRecoveredPayload(rawInput) {
     if (!widgetSize.w || widgetSize.w < 160 || widgetSize.w > 650) widgetSize.w = WIDGET_W;
     if (!widgetSize.h || widgetSize.h < 90 || widgetSize.h > 1000) widgetSize.h = WIDGET_H;
   }
-  const ALLOWED_CLOCKS = ["dots", "flip", "text", "seg", "mono", "ring", "ticks"];
+  const ALLOWED_CLOCKS = ["dots", "flip", "text", "seg", "mono", "ticks"];
   state.clockStyle = (raw.clockStyle && ALLOWED_CLOCKS.includes(raw.clockStyle)) ? raw.clockStyle : "dots";
   if (raw.dock) {
     Object.assign(dock, raw.dock);
@@ -1137,7 +1137,7 @@ const cmds = {
     }
   },
   setTheme() { state.theme = "dark"; },
-  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ring", "ticks"].includes(v)) state.clockStyle = v; },
+  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ticks"].includes(v)) state.clockStyle = v; },
   setSettings(o) {
     if (!o) return;
     if (!state.settings) state.settings = {};

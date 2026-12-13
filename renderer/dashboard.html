@@ -529,7 +529,7 @@
               </div>
 
               <!-- Section 2: Appearance -->
-              <div class="set-section" data-sec="appearance" data-tags="appearance clock face dots flip text lcd chrono dial progress ticks theme background black aurora gradient ascii shader">
+              <div class="set-section" data-sec="appearance" data-tags="appearance clock face dots flip text lcd chrono progress ticks theme background black aurora gradient ascii shader">
                 <div class="set-sec-title">Appearance</div>
                 <div class="set-sec-sub">Switch clock face instrumentation and optional ambient background styles.</div>
 
@@ -538,7 +538,7 @@
                   <div class="set-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
                     <span>Timer typography &amp; readout</span>
                     <span class="csrow" id="setCsRow" style="max-width:100%;">
-                      <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ring">Dial</button><button data-cs="ticks">Progress</button>
+                      <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ticks">Progress</button>
                     </span>
                   </div>
                 </div>
@@ -3188,7 +3188,6 @@
           { sec: "Timer", title: s.running ? "Pause Timer" : "Start Timer", tag: "Space", run: () => api.cmd("toggle") },
           { sec: "Timer", title: "Extend Unbroken Focus (+5m Flow)", tag: "Flow", run: () => api.cmd("extendFlow", 5) },
           { sec: "Timer", title: "Clock Face: Chrono Split", tag: "Clock", run: () => api.cmd("setClockStyle", "mono") },
-          { sec: "Timer", title: "Clock Face: Radial Dial", tag: "Clock", run: () => api.cmd("setClockStyle", "ring") },
           { sec: "Timer", title: "Clock Face: Progress Bar", tag: "Clock", run: () => api.cmd("setClockStyle", "ticks") },
           { sec: "Timer", title: "Reset Timer", tag: "R", run: () => api.cmd("reset") },
           { sec: "Timer", title: "Skip / End Current Phase", tag: "Next", run: () => api.cmd("nextPhase") },
@@ -3591,7 +3590,7 @@
       $("#addSub").addEventListener("keydown", e => {
         if (e.key === "Enter" && e.target.value.trim()) { api.cmd("addSub", e.target.value.trim()); e.target.value = ""; }
       });
-      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ring", "ticks"];
+      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ticks"];
       document.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cmdkOverlay").classList.contains("open") ? closeCmdK() : openCmdK(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key === "1") { e.preventDefault(); switchDashTab("focus"); return; }

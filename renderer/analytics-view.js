@@ -708,7 +708,7 @@
     .av-traj-canvas {
       position: relative;
       flex: 1 1 auto;
-      min-height: 146px;
+      min-height: 162px;
       border-radius: 12px;
       background-color: transparent;
       background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
@@ -721,6 +721,35 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+    .av-traj-vline {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0.1));
+      pointer-events: none;
+      z-index: 2;
+    }
+    .av-traj-pt {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .av-traj-pt.is-cur {
+      width: 8px;
+      height: 8px;
+      background: #38BDF8;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 3px rgba(52, 211, 153, 0.65);
+    }
+    .av-traj-pt.is-cmp {
+      width: 6.5px;
+      height: 6.5px;
+      background: #E5E7EB;
+      border: 1.5px solid #1B1C1E;
     }
     .av-traj-ypills {
       position: absolute;
@@ -781,7 +810,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 2px 6px 0;
+      padding: 2px 21.5% 0 9.5%;
     }
     .av-traj-xpill {
       padding: 2px 4px;
@@ -1933,7 +1962,26 @@
           : { twoHour: [], frictionWindow: null, frictionPauses: 0, frictionDriftSec: 0, idleSubjects: [] };
         const idleMap = new Map(patDiag.idleSubjects.map(s => [s.name, s.idleDays]));
 
-        // Smooth Catmull-Rom cubic Bezier builder clamped cleanly to plot bounds
+        // Horizontal-tangent Sigmoid Bezier builder (razor-clean plateaus & sweeps matching Image 2)
+        const buildSigmoidPath = (pts, closeToY = null) => {
+          if (!pts.length) return "";
+          if (pts.length === 1) {
+            const p = pts[0];
+            return closeToY !== null ? `M ${p.x},${closeToY} L ${p.x},${p.y} Z` : `M ${p.x},${p.y}`;
+          }
+          let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p1 = pts[i], p2 = pts[i + 1];
+            const mx = (p1.x + p2.x) * 0.5;
+            d += ` C ${mx.toFixed(1)},${p1.y.toFixed(1)} ${mx.toFixed(1)},${p2.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+          }
+          if (closeToY !== null) {
+            d += ` L ${pts[pts.length - 1].x.toFixed(1)},${closeToY} L ${pts[0].x.toFixed(1)},${closeToY} Z`;
+          }
+          return d;
+        };
+
+        // Clamped Catmull-Rom spline for cyclical profiles (hourly / weekday)
         const buildSplinePath = (pts, closeToY = null) => {
           if (!pts.length) return "";
           if (pts.length === 1) {
@@ -1949,10 +1997,10 @@
             const c1x = p1.x + (p2.x - p0.x) / 6;
             const segLo = Math.min(p1.y, p2.y), segHi = Math.max(p1.y, p2.y);
             const rawC1y = p1.y + (p2.y - p0.y) / 6;
-            const c1y = Math.max(8, Math.min(closeToY || 140, closeToY !== null || p2.y <= p1.y ? Math.max(segLo, Math.min(segHi, rawC1y)) : rawC1y));
+            const c1y = Math.max(8, Math.min(closeToY || 180, closeToY !== null ? Math.max(segLo, Math.min(segHi, rawC1y)) : rawC1y));
             const c2x = p2.x - (p3.x - p1.x) / 6;
             const rawC2y = p2.y - (p3.y - p1.y) / 6;
-            const c2y = Math.max(8, Math.min(closeToY || 140, closeToY !== null || p2.y <= p1.y ? Math.max(segLo, Math.min(segHi, rawC2y)) : rawC2y));
+            const c2y = Math.max(8, Math.min(closeToY || 180, closeToY !== null ? Math.max(segLo, Math.min(segHi, rawC2y)) : rawC2y));
             d += ` C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
           }
           if (closeToY !== null) {
@@ -2027,8 +2075,10 @@
           trajSub = `${winDays}-day cumulative vs prior ${winDays}d`;
         }
 
-        const svgW = 540, svgH = 148, padL = 56, padR = 128, padT = 16, padB = 14;
-        const maxVal = Math.max(1800, ...seriesCur.map(p => p.val), ...seriesCmp.map(p => p.val));
+        const svgW = 620, svgH = 186, padL = 62, padR = 134, padT = 16, padB = 14;
+        const maxSeriesVal = Math.max(0, ...seriesCur.map(p => p.val), ...seriesCmp.map(p => p.val));
+        const hasTrajData = maxSeriesVal > 0;
+        const maxVal = Math.max(1800, maxSeriesVal);
         const plotW = svgW - padL - padR;
         const baseY = svgH - padB;
         const mapCoords = (arr) => arr.map((p, i) => ({
@@ -2037,12 +2087,16 @@
         }));
         const cCoords = mapCoords(seriesCur);
         const pCoords = mapCoords(seriesCmp);
-        const curLine = buildSplinePath(cCoords);
-        const curArea = buildSplinePath(cCoords, baseY);
-        const cmpLine = buildSplinePath(pCoords);
+        const isCumulativeTraj = ["7d", "14d", "30d"].includes(advTelemetryMode);
+        const pathFn = isCumulativeTraj ? buildSigmoidPath : buildSplinePath;
+        const curLine = pathFn(cCoords);
+        const curArea = pathFn(cCoords, baseY);
+        const cmpLine = pathFn(pCoords);
         const activeIdx = Math.max(0, cCoords.length - 1);
         const axPt = cCoords[activeIdx] || { x: padL, y: baseY };
         const pxPt = pCoords[activeIdx] || { x: padL, y: baseY };
+        const pctX = (x) => ((x / svgW) * 100).toFixed(3) + "%";
+        const pctY = (y) => ((y / svgH) * 100).toFixed(3) + "%";
         const yTicks = [maxVal, Math.round(maxVal * 0.66), Math.round(maxVal * 0.33), 0].map(v => v >= 3600 ? `${(v / 3600).toFixed(1)}h` : `${Math.round(v / 60)}m`);
         const xStep = Math.max(1, Math.floor((seriesCur.length - 1) / 5));
         const xPillIndices = Array.from(new Set(seriesCur.map((_, i) => i).filter(i => i === 0 || i === seriesCur.length - 1 || i % xStep === 0))).slice(0, 6);
@@ -2274,6 +2328,11 @@
                     <span class="av-traj-callout-v"><i class="av-traj-dot-cmp"></i><span id="avCalloutCmpVal">${fmtDur(seriesCmp[activeIdx]?.val || 0)}</span></span>
                   </div>
                 </div>
+                ${hasTrajData ? `
+                  <div class="av-traj-vline" id="avCrossHair" style="left:${pctX(axPt.x)}"></div>
+                  <span class="av-traj-pt is-cmp" id="avCrossCmp" style="left:${pctX(pxPt.x)};top:${pctY(pxPt.y)}"></span>
+                  <span class="av-traj-pt is-cur" id="avCrossCur" style="left:${pctX(axPt.x)};top:${pctY(axPt.y)}"></span>
+                ` : ""}
                 <svg class="av-traj-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="avSplineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -2283,21 +2342,22 @@
                     </linearGradient>
                     <linearGradient id="avHatchFadeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
                     </linearGradient>
                     <mask id="avHatchMask">
                       <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="url(#avHatchFadeGrad)"/>
                     </mask>
-                    <pattern id="avHatch" width="8" height="8" patternTransform="rotate(42 0 0)" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+                    <pattern id="avHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.085)" stroke-width="1.4"/>
                     </pattern>
                   </defs>
-                  <path d="${curArea}" fill="url(#avHatch)" mask="url(#avHatchMask)"/>
-                  <path d="${cmpLine}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="${curLine}" fill="none" stroke="url(#avSplineGrad)" stroke-width="2.2" stroke-linecap="round"/>
-                  <line id="avCrossHair" x1="${axPt.x.toFixed(1)}" y1="${padT}" x2="${axPt.x.toFixed(1)}" y2="${baseY}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
-                  <circle id="avCrossCmp" cx="${pxPt.x.toFixed(1)}" cy="${pxPt.y.toFixed(1)}" r="3.2" fill="#E5E7EB" stroke="#1B1C1E" stroke-width="1.5"/>
-                  <circle id="avCrossCur" cx="${axPt.x.toFixed(1)}" cy="${axPt.y.toFixed(1)}" r="4.2" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                  ${hasTrajData ? `
+                    <path d="${curArea}" fill="url(#avHatch)" mask="url(#avHatchMask)"/>
+                    <path d="${cmpLine}" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                    <path d="${curLine}" fill="none" stroke="url(#avSplineGrad)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                  ` : `
+                    <line x1="${padL}" y1="${baseY}" x2="${svgW - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+                  `}
                 </svg>
               </div>
               <div class="av-traj-xpills">${xPillIndices.map((idx, i) => `<button class="av-traj-xpill${i === xPillIndices.length - 1 ? " on" : ""}" data-jump="${esc(seriesCur[idx]?.dk || "")}">${esc(seriesCur[idx]?.lbl || "")}</button>`).join("")}</div>
@@ -2323,7 +2383,7 @@
               <svg viewBox="0 0 280 80" preserveAspectRatio="none">
                 ${intelPeakBand ? `<rect x="${intelPeakBand.x.toFixed(1)}" y="6" width="${intelPeakBand.w}" height="72" rx="4" fill="rgba(16,17,20,0.09)"/>` : ""}
                 <path d="${intelAreaPath}" fill="rgba(59, 77, 107, 0.18)"/>
-                <path d="${intelLinePath}" fill="none" stroke="#3B4D6B" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="${intelLinePath}" fill="none" stroke="#3B4D6B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
               </svg>
               <div class="av-intel-axis">${intelAxis.map(t => `<span>${esc(t)}</span>`).join("")}</div>
             </div>
@@ -2405,7 +2465,7 @@
           });
         }
         const trajBox = advanceWrap.querySelector("#avTrajCanvas");
-        if (trajBox && cCoords.length) {
+        if (trajBox && cCoords.length && hasTrajData) {
           trajBox.addEventListener("mousemove", (ev) => {
             const rect = trajBox.getBoundingClientRect();
             const relX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * svgW;
@@ -2415,9 +2475,9 @@
             const ch = advanceWrap.querySelector("#avCrossHair");
             const cc = advanceWrap.querySelector("#avCrossCur");
             const cp = advanceWrap.querySelector("#avCrossCmp");
-            if (ch) { ch.setAttribute("x1", cPt.x.toFixed(1)); ch.setAttribute("x2", cPt.x.toFixed(1)); }
-            if (cc) { cc.setAttribute("cx", cPt.x.toFixed(1)); cc.setAttribute("cy", cPt.y.toFixed(1)); }
-            if (cp) { cp.setAttribute("cx", pPt.x.toFixed(1)); cp.setAttribute("cy", pPt.y.toFixed(1)); }
+            if (ch) ch.style.left = pctX(cPt.x);
+            if (cc) { cc.style.left = pctX(cPt.x); cc.style.top = pctY(cPt.y); }
+            if (cp) { cp.style.left = pctX(pPt.x); cp.style.top = pctY(pPt.y); }
             const lblCur = advanceWrap.querySelector("#avCalloutCurLbl");
             const valCur = advanceWrap.querySelector("#avCalloutCurVal");
             const valCmp = advanceWrap.querySelector("#avCalloutCmpVal");

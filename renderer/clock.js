@@ -68,33 +68,6 @@ window.DailoClock = (function () {
       return ctx;
     }
 
-    if (style === "ring") {
-      const wrap = el("div", "ring-clock");
-      const svg = document.createElementNS(SVGNS, "svg");
-      svg.setAttribute("viewBox", "0 0 112 112");
-      svg.setAttribute("class", "ring-svg");
-      const track = document.createElementNS(SVGNS, "circle");
-      track.setAttribute("cx", "56"); track.setAttribute("cy", "56"); track.setAttribute("r", "49");
-      track.setAttribute("class", "ring-track");
-      const arc = document.createElementNS(SVGNS, "circle");
-      arc.setAttribute("cx", "56"); arc.setAttribute("cy", "56"); arc.setAttribute("r", "49");
-      arc.setAttribute("class", "ring-arc");
-      const circ = 2 * Math.PI * 49;
-      arc.style.strokeDasharray = circ.toFixed(2);
-      arc.style.strokeDashoffset = "0";
-      svg.appendChild(track);
-      svg.appendChild(arc);
-
-      const timeEl = el("div", "ring-time", "25:00");
-      wrap.appendChild(svg);
-      wrap.appendChild(timeEl);
-      host.appendChild(wrap);
-      ctx.ringArc = arc;
-      ctx.ringCirc = circ;
-      ctx.ringTime = timeEl;
-      return ctx;
-    }
-
     if (style === "ticks") {
       const card = el("div", "ticks-card");
       const head = el("div", "ticks-head");
@@ -271,14 +244,6 @@ window.DailoClock = (function () {
       ctx.monoUnitL.textContent = isHm ? "HR" : "MIN";
       ctx.monoUnitR.textContent = isHm ? "MIN" : "SEC";
       if (ctx.colon) ctx.colon.classList.toggle("run", !!running);
-      return;
-    }
-    if (ctx.style === "ring") {
-      ctx.ringTime.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
-      ctx.host.classList.toggle("run", !!running);
-      const frac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : 1;
-      const offset = ctx.ringCirc * (1 - frac);
-      ctx.ringArc.style.strokeDashoffset = offset.toFixed(2);
       return;
     }
     if (ctx.style === "ticks") {
