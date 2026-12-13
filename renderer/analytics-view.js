@@ -560,14 +560,14 @@
     }
 
     /* =====================================================================
-       TAB 2: ADVANCE VIEW (Minimal Dailo Bento — Smooth, Actionable, Calm)
+       TAB 2: ADVANCE VIEW (Editorial Dailo Bento — Summary DNA, Zero Clutter)
        ===================================================================== */
     .av-adv-shell {
       flex: 1 1 auto;
-      min-height: 490px;
+      min-height: 485px;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: minmax(255px, 1.05fr) minmax(245px, 1fr);
+      grid-template-rows: minmax(252px, 1.04fr) minmax(242px, 1fr);
       gap: 11px;
       align-items: stretch;
       animation: avFadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -591,14 +591,13 @@
     }
 
     .av-c-traj { grid-column: 1 / 8; grid-row: 1; }
-    .av-c-pat  { grid-column: 8 / 13; grid-row: 1; background: linear-gradient(160deg, #1D212B 0%, #171920 100%); border-color: rgba(199, 215, 238, 0.16); }
-    .av-c-cons { grid-column: 1 / 5; grid-row: 2; }
-    .av-c-brk  { grid-column: 5 / 9; grid-row: 2; }
-    .av-c-tl   { grid-column: 9 / 13; grid-row: 2; }
+    .av-c-cons { grid-column: 1 / 4; grid-row: 2; }
+    .av-c-brk  { grid-column: 4 / 8; grid-row: 2; }
+    .av-c-tl   { grid-column: 8 / 13; grid-row: 2; }
 
     .av-a-card {
       border-radius: 18px;
-      padding: 17px 20px;
+      padding: 18px 21px;
       background: var(--av-s-dark);
       border: 1px solid var(--av-s-border);
       display: flex;
@@ -608,8 +607,15 @@
       position: relative;
       transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease;
     }
-    .av-a-card:hover { border-color: rgba(255, 255, 255, 0.13); }
-    .av-c-pat:hover { border-color: rgba(199, 215, 238, 0.3); }
+    .av-a-card:hover { border-color: rgba(255, 255, 255, 0.12); transform: translateY(-1px); }
+    .av-a-card.av-c-pat {
+      grid-column: 8 / 13;
+      grid-row: 1;
+      background: var(--av-ice);
+      color: var(--av-ice-ink);
+      border-color: transparent;
+    }
+    .av-a-card.av-c-pat:hover { border-color: transparent; }
 
     .av-a-hd {
       display: flex;
@@ -618,62 +624,40 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .av-a-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
     .av-a-title {
-      font-size: 13.5px;
-      font-weight: 550;
-      color: #D2D4DC;
-      letter-spacing: -0.01em;
-    }
-    .av-help-dot {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.04);
-      color: #A6A8B1;
       font-size: 10.5px;
-      font-weight: 700;
-      display: inline-grid;
-      place-items: center;
-      transition: all 0.15s ease;
-      cursor: pointer;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A4A6B0;
     }
-    .av-help-dot:hover, .av-root.av-help-on .av-help-dot {
-      border-color: var(--av-ice);
-      background: rgba(199, 215, 238, 0.16);
-      color: #FFFFFF;
-    }
-    .av-s-ice .av-help-dot, .av-s-pink .av-help-dot {
-      border-color: rgba(16, 17, 20, 0.28);
-      background: rgba(16, 17, 20, 0.06);
-      color: rgba(16, 17, 20, 0.78);
-    }
+    .av-c-pat .av-a-title { color: rgba(16, 17, 20, 0.72); }
 
     .av-a-pills {
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
+      border-radius: 99px;
       padding: 2px;
     }
     .av-a-pill {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 500;
-      color: #A0A2AC;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #9A9CA6;
       transition: background 0.14s ease, color 0.14s ease;
     }
     .av-a-pill:hover { color: #FFFFFF; }
     .av-a-pill.on { background: #2B2E36; color: #FFFFFF; }
+
+    .av-c-pat .av-a-pills { background: rgba(16, 17, 20, 0.06); border-color: rgba(16, 17, 20, 0.12); }
+    .av-c-pat .av-a-pill { color: rgba(16, 17, 20, 0.78); }
+    .av-c-pat .av-a-pill:hover { background: rgba(16, 17, 20, 0.14); color: #101114; }
 
     .av-a-hero {
       display: flex;
@@ -684,55 +668,57 @@
       flex-wrap: wrap;
     }
     .av-a-num {
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
+      font-size: 38px;
+      font-weight: 430;
+      letter-spacing: -0.045em;
+      line-height: 1.03;
       color: #F6F7FA;
       font-variant-numeric: tabular-nums;
     }
     .av-a-sub {
-      font-size: 12px;
-      color: #A6A8B1;
+      font-size: 11.5px;
+      color: #9EA0AA;
       font-weight: 500;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
     .av-a-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 99px;
-      font-size: 11px;
-      font-weight: 550;
-      background: rgba(199, 215, 238, 0.1);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(199, 215, 238, 0.09);
       color: var(--av-ice);
-      border: 1px solid rgba(199, 215, 238, 0.22);
+      border: 1px solid rgba(199, 215, 238, 0.2);
     }
 
-    /* Trajectory Chart Stage + Goal Target Line */
+    /* Trajectory Chart Stage + Dashed Goal Line */
     .av-traj-stage {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 10px;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       flex: 1 1 auto;
-      min-height: 140px;
+      min-height: 150px;
     }
     .av-traj-plot {
       position: relative;
-      height: 128px;
+      height: 148px;
       display: grid;
-      gap: 7px;
+      gap: 8px;
       align-items: end;
     }
     .av-goal-line {
       position: absolute;
       left: 0;
       right: 0;
-      border-top: 1px dashed rgba(199, 215, 238, 0.42);
+      border-top: 1px dashed rgba(199, 215, 238, 0.36);
       pointer-events: none;
       z-index: 2;
       display: flex;
@@ -741,10 +727,12 @@
     .av-goal-line span {
       transform: translateY(-100%);
       padding: 1px 6px 2px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--av-ice);
-      background: rgba(27, 28, 30, 0.85);
+      background: rgba(27, 28, 30, 0.88);
       border-radius: 4px;
     }
     .av-traj-col {
@@ -758,27 +746,25 @@
       z-index: 3;
     }
     .av-traj-bar {
-      width: 100%;
-      max-width: 24px;
+      width: min(14px, 78%);
       border-radius: 99px;
-      background: #313540;
-      min-height: 5px;
+      background: #2F333E;
+      min-height: 6px;
       transition: height 0.34s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, transform 0.14s ease;
     }
     .av-traj-bar.met { background: var(--av-ice); }
-    .av-traj-bar.peak { background: #8BB2EC; }
-    .av-traj-bar.empty { width: 8px; height: 5px !important; background: #262932; }
+    .av-traj-bar.peak { background: #FFFFFF; }
+    .av-traj-bar.empty { width: 7px; height: 7px !important; background: #262932; }
     .av-traj-col:hover .av-traj-bar { transform: scaleY(1.04); filter: brightness(1.12); }
 
     .av-hr-stack {
-      width: 100%;
-      max-width: 22px;
-      border-radius: 6px;
+      width: min(14px, 80%);
+      border-radius: 99px;
       overflow: hidden;
       display: flex;
       flex-direction: column-reverse;
       background: #262932;
-      min-height: 5px;
+      min-height: 6px;
       transition: transform 0.14s ease;
     }
     .av-traj-col:hover .av-hr-stack { transform: scaleY(1.04); }
@@ -789,119 +775,118 @@
 
     .av-traj-axis {
       display: grid;
-      gap: 7px;
-      margin-top: 7px;
-      font-size: 10.5px;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 10px;
       font-weight: 500;
       color: #8E919B;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Patterns & Weaknesses Diagnostic Card */
+    /* Editorial Ice Blue Diagnostic Card */
     .av-pat-verdict {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: #FFFFFF;
-      margin-top: 10px;
-      line-height: 1.25;
+      font-size: 28px;
+      font-weight: 430;
+      letter-spacing: -0.04em;
+      color: #101114;
+      margin-top: 8px;
+      line-height: 1.08;
     }
     .av-pat-lead {
-      font-size: 12.5px;
-      color: #B4B8C4;
+      font-size: 12px;
+      color: rgba(16, 17, 20, 0.72);
       line-height: 1.45;
       margin-top: 4px;
     }
     .av-pat-list {
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex: 1 1 auto;
     }
     .av-pat-item {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 12px;
-      line-height: 1.4;
-      color: #E5E7EF;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 0;
+      border-top: 1px solid rgba(16, 17, 20, 0.11);
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: #101114;
     }
-    .av-pat-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      margin-top: 5px;
+    .av-pat-k {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(16, 17, 20, 0.65);
+      min-width: 78px;
       flex: 0 0 auto;
     }
-    .av-pat-dot.ice { background: var(--av-ice); }
-    .av-pat-dot.amber { background: #F59E0B; }
-    .av-pat-dot.mint { background: #34D399; }
     .av-pat-foot {
-      margin-top: auto;
-      padding-top: 10px;
+      margin-top: 4px;
+      padding-top: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 11.5px;
-      color: #A6A8B1;
+      border-top: 1px solid rgba(16, 17, 20, 0.14);
+      font-size: 11px;
+      color: rgba(16, 17, 20, 0.72);
       font-variant-numeric: tabular-nums;
       flex-wrap: wrap;
     }
-    .av-pat-foot strong { color: #F2F3F7; font-weight: 600; }
+    .av-pat-foot strong { color: #101114; font-weight: 650; }
 
-    /* Consistency Matrix + Goal Stepper */
+    /* Compact Precision Heatmap (~35% Smaller) + Goal Stepper */
     .av-stepper {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 2px 6px;
-      border-radius: 7px;
-      font-size: 11px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 600;
       color: #EAEAE4;
       font-variant-numeric: tabular-nums;
     }
-    .av-stepper button { width: 16px; height: 16px; font-weight: 700; color: #A6A8B1; border-radius: 4px; }
+    .av-stepper button { width: 15px; height: 15px; font-weight: 700; color: #A6A8B1; border-radius: 50%; }
     .av-stepper button:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
     .av-hm-cols {
       margin-top: auto;
       padding-top: 12px;
+      width: 100%;
+      max-width: 248px;
       display: grid;
       grid-template-columns: repeat(14, minmax(0, 1fr));
-      gap: 4px;
+      gap: 3.5px;
     }
-    .av-hm-col { display: flex; flex-direction: column; gap: 4px; }
+    .av-hm-col { display: flex; flex-direction: column; gap: 3.5px; }
     .av-hm-c {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 3.5px;
+      border-radius: 2.5px;
       background: #23252C;
       cursor: pointer;
       transition: transform 0.12s ease;
     }
-    .av-hm-c:hover { transform: scale(1.16); }
+    .av-hm-c:hover { transform: scale(1.2); }
     .av-hm-c.lv1 { background: #36455E; }
     .av-hm-c.lv2 { background: #526B94; }
     .av-hm-c.lv3 { background: #8AA8D6; }
     .av-hm-c.lv4 { background: var(--av-ice); }
     .av-hm-c.sel { outline: 1.5px solid #FFFFFF; outline-offset: 1px; }
-    .av-hm-c.future { opacity: 0.16; pointer-events: none; }
+    .av-hm-c.future { opacity: 0.14; pointer-events: none; }
 
-    /* Breakdown Rows */
+    /* Clean Hairline Time Allocation Rows (Matching Summary) */
     .av-brk-list {
       margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 11px;
       flex: 1 1 auto;
       overflow-y: auto;
       overflow-x: hidden;
@@ -911,50 +896,58 @@
     .av-brk-row {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
-      padding: 5px 7px;
+      padding: 2px 0;
       margin: 0;
-      border-radius: 8px;
-      transition: background 0.13s ease;
+      transition: opacity 0.13s ease;
     }
-    .av-brk-row:hover { background: rgba(255, 255, 255, 0.04); }
-    .av-brk-row.is-sel { background: rgba(199, 215, 238, 0.1); }
+    .av-brk-row:hover { opacity: 0.88; }
+    .av-brk-row.is-sel .av-brk-lbl { color: var(--av-ice); }
     .av-brk-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 12.5px;
+      font-weight: 500;
       color: #EAEAE4;
     }
     .av-brk-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 6px; }
-    .av-idle-tag { font-size: 10px; padding: 1px 6px; border-radius: 99px; background: rgba(245, 158, 11, 0.14); color: #FBBF24; font-weight: 600; flex: 0 0 auto; }
-    .av-brk-val { font-variant-numeric: tabular-nums; color: #C2C5CE; font-size: 12px; flex: 0 0 auto; }
-    .av-brk-bar { height: 2px; width: 100%; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
-    .av-brk-bar > i { display: block; height: 100%; background: var(--av-ice); border-radius: 99px; transition: width 0.3s ease; }
+    .av-idle-tag { font-size: 9.5px; padding: 1px 6px; border-radius: 99px; background: rgba(245, 158, 11, 0.14); color: #FBBF24; font-weight: 600; flex: 0 0 auto; }
+    .av-brk-val { font-variant-numeric: tabular-nums; color: #D4D6DE; font-size: 12px; flex: 0 0 auto; }
+    .av-brk-bar { height: 1.5px; width: 100%; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .av-brk-bar > i { display: block; height: 100%; background: var(--av-ice); border-radius: 99px; transition: width 0.32s ease; }
 
-    /* Timeline + Session Audit Card */
+    /* 24-Hour Day Timeline + Minimalist Session Log */
     .av-tl-bar {
       position: relative;
-      height: 28px;
+      height: 24px;
       background: #131417;
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 8px;
+      border-radius: 99px;
       margin-top: 10px;
       overflow: hidden;
       flex: 0 0 auto;
+    }
+    .av-tl-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
     }
     .av-tl-blk {
       position: absolute;
       top: 4px;
       bottom: 4px;
-      border-radius: 4px;
+      border-radius: 99px;
       background: #9AA0AE;
       cursor: pointer;
       transition: transform 0.12s ease, filter 0.12s ease;
     }
-    .av-tl-blk:hover { filter: brightness(1.14); transform: scaleY(1.06); }
+    .av-tl-blk:hover { filter: brightness(1.14); transform: scaleY(1.1); }
     .av-tl-blk.r-deep { background: var(--av-ice); }
     .av-tl-blk.r-good { background: #9AA0AE; }
     .av-tl-blk.r-distracted { background: #F59E0B; }
@@ -962,9 +955,10 @@
     .av-tl-axis {
       display: flex;
       justify-content: space-between;
-      font-size: 10px;
+      font-size: 9.5px;
+      font-variant-numeric: tabular-nums;
       color: #8E919B;
-      margin-top: 4px;
+      margin-top: 5px;
       flex: 0 0 auto;
     }
     .av-log-bar {
@@ -978,24 +972,23 @@
     }
     .av-log-search {
       height: 24px;
-      width: 120px;
-      padding: 0 8px;
-      border-radius: 7px;
+      width: 112px;
+      padding: 0 9px;
+      border-radius: 99px;
       background: #131417;
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #EAEAE4;
       font-size: 11px;
     }
     .av-log-search::placeholder { color: #7C808B; }
     .av-log-list {
       margin-top: 8px;
-      flex: 1 1 110px;
-      min-height: 90px;
-      max-height: 170px;
+      flex: 1 1 100px;
+      min-height: 86px;
+      max-height: 158px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
     }
     .av-log-list::-webkit-scrollbar { width: 3px; }
     .av-log-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 99px; }
@@ -1004,60 +997,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 6px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
       font-size: 12px;
       color: #EAEAE4;
     }
+    .av-log-row:last-child { border-bottom: none; }
     .av-log-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
-    .av-log-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
-    .av-log-meta { font-size: 10.5px; color: #9699A4; }
+    .av-log-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+    .av-log-meta { font-size: 10px; color: #9699A4; }
     .av-log-acts { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; }
     .av-rate-btn {
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 9.5px;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #A6A8B1;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9EA0AA;
       transition: all 0.12s ease;
     }
-    .av-rate-btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.28); }
+    .av-rate-btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25); }
     .av-rate-btn.on-deep { background: var(--av-ice); color: #101114; border-color: var(--av-ice); }
     .av-rate-btn.on-good { background: #4B5563; color: #FFFFFF; border-color: #4B5563; }
     .av-rate-btn.on-distracted { background: #D97706; color: #FFFFFF; border-color: #D97706; }
     .av-log-del {
-      width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center;
+      width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
       color: #7C808B; font-size: 13px; margin-left: 2px;
     }
     .av-log-del:hover { background: rgba(239, 68, 68, 0.16); color: #F87171; }
-
-    /* Non-Blocking Contextual Help Popover */
-    .av-help-pop {
-      position: fixed;
-      z-index: 9800;
-      width: 290px;
-      padding: 13px 15px;
-      border-radius: 13px;
-      background: rgba(22, 24, 29, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(199, 215, 238, 0.28);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-      color: #F4F4F1;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      animation: avFadeUp 0.16s ease;
-    }
-    .av-help-pop.open { display: flex; }
-    .av-help-pop-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .av-help-pop-hd strong { font-size: 12.5px; color: var(--av-ice); font-weight: 600; }
-    .av-help-pop-hd button { font-size: 14px; color: #9699A4; padding: 0 4px; }
-    .av-help-pop-hd button:hover { color: #FFFFFF; }
-    .av-help-pop p { font-size: 11.5px; color: #D4D6DE; line-height: 1.45; margin: 0; }
-    .av-help-pop small { font-size: 11px; color: #A6A8B1; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 6px; }
 
     /* Tooltip & Compact Modal */
     .av-tip {
@@ -1324,19 +1292,10 @@
       let allocMode = "subjects"; // "subjects" | "tasks" | "est" | "modes"
       let advTelemetryMode = "14d"; // "7d" | "14d" | "30d" | "12w" | "weekday" | "hourly"
       let consMode = "heatmap"; // "heatmap" | "apps"
-      let helpMode = false;
       let logFilter = "all";
       let logSearch = "";
       let logLimit = 30;
       let lastRenderKey = "";
-
-      const HELP_COPY = {
-        traj: ["Focus trajectory", "Tracks daily, 12-week, Mon–Sun, and 2-hour Deep/Drift distribution against your dashed daily goal line.", "Bars hitting the dashed line light up Ice Blue. Switch to Hourly to spot peak vs drift hours."],
-        pat: ["Patterns & weaknesses", "Auto-detects your highest-yield hour vs friction/drift window, break ratio, estimate accuracy, and neglected subjects.", "Fix drift windows by shortening Pomodoro rounds (e.g. 25m) during afternoon dips."],
-        cons: ["Consistency & apps", "Shows 14-week streak density alongside your daily study goal stepper and foreground apps active while focusing.", "Click any square to jump to that day. Streak counts days with >=20m or 1 session (1-day grace)."],
-        brk: ["Breakdown & est pace", "Ranks Subjects, individual Tasks, Timer Modes, or actual-vs-estimate calibration ratios (~2, ~45m).", "Click any Subject row to cross-filter every card. Amber tags flag subjects idle 3+ days."],
-        tl: ["Day timeline & session audit", "Plots your chronological day (6a–10p) directly above filterable, searchable block history.", "Click any block on the timeline or row pill to rate Deep/Good/Drift, or × to remove test entries."]
-      };
 
       container.innerHTML = `
         <div class="av-root">
@@ -1377,7 +1336,6 @@
             <div class="av-ctrl-right">
               <select class="av-select" id="avSessionSel" title="Filter workspace"></select>
               <button class="av-pill-btn" data-act="openManual" id="avManualBtn" title="Log missed or offline focus session">+ Log</button>
-              <button class="av-pill-btn" data-act="toggleHelp" id="avHelpBtn" title="Explain stats inline on hover/click">? Explain</button>
               <button class="av-pill-btn" data-act="export" title="Export analytics CSV">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
@@ -1393,11 +1351,6 @@
           <div class="av-adv-shell" id="avAdvanceWrap" style="display:none;"></div>
         </div>
         <div class="av-tip" id="avTip"></div>
-        <div class="av-help-pop" id="avHelpPop" role="dialog" aria-label="Metric explanation">
-          <div class="av-help-pop-hd"><strong id="avHelpTitle"></strong><button id="avCloseHelp" title="Dismiss">×</button></div>
-          <p id="avHelpBody"></p>
-          <small id="avHelpTip"></small>
-        </div>
         <div class="av-modal-bg" id="avConfirmBg">
           <div class="av-modal">
             <h3>Reset all focus analytics?</h3>
@@ -1447,30 +1400,7 @@
       const rootEl = container.querySelector(".av-root");
       const tipEl = container.querySelector("#avTip");
       const confirmBg = container.querySelector("#avConfirmBg");
-      const helpPop = container.querySelector("#avHelpPop");
-      const helpBtn = container.querySelector("#avHelpBtn");
       const manualBg = container.querySelector("#avManualBg");
-
-      function openHelpPop(key, anchorEl) {
-        const entry = HELP_COPY[key];
-        if (!entry) return;
-        container.querySelector("#avHelpTitle").textContent = entry[0];
-        container.querySelector("#avHelpBody").textContent = entry[1];
-        container.querySelector("#avHelpTip").textContent = entry[2];
-        helpPop.classList.add("open");
-        const rect = anchorEl.getBoundingClientRect();
-        const popW = 290;
-        const left = Math.min(window.innerWidth - popW - 14, Math.max(12, rect.left - popW / 2 + rect.width / 2));
-        const top = Math.min(window.innerHeight - 170, Math.max(12, rect.bottom + 8));
-        helpPop.style.left = `${left}px`;
-        helpPop.style.top = `${top}px`;
-      }
-      function closeHelpPop() {
-        helpPop.classList.remove("open");
-        helpMode = false;
-        rootEl.classList.remove("av-help-on");
-        helpBtn?.classList.remove("active");
-      }
       const datePick = container.querySelector("#avDatePick");
       const dateTxt = container.querySelector("#avDateTxt");
       const subjChip = container.querySelector("#avSubjChip");
@@ -2056,22 +1986,22 @@
           : (agg.sec > 0 ? `${Math.round((agg.sec / Math.max(1, goalTargetSec)) * 100)}% of ${fmtHoursCompact(goalTargetSec)}h goal` : "Ready to start focusing");
         const patCallouts = [
           {
-            dot: patDiag.frictionPauses > 0 || patDiag.frictionDriftSec > 0 ? "amber" : "ice",
+            key: "PEAK & DRIFT",
             text: patDiag.frictionWindow && (patDiag.frictionPauses > 0 || patDiag.frictionDriftSec > 0)
-              ? `Peak window ${m.primeWindow}; pauses/drift cluster around ${patDiag.frictionWindow} (${patDiag.frictionPauses} ${patDiag.frictionPauses === 1 ? "pause" : "pauses"}).`
-              : `Peak focus window is ${m.primeWindow} with ${unbrokenVal}% unbroken execution (${m.totalPauses || 0} ${(m.totalPauses || 0) === 1 ? "pause" : "pauses"}).`
+              ? `Peak ${m.primeWindow} · Drift & pauses cluster ${patDiag.frictionWindow} (${patDiag.frictionPauses} ${patDiag.frictionPauses === 1 ? "pause" : "pauses"}).`
+              : `Peak ${m.primeWindow} · ${unbrokenVal}% unbroken execution (${m.totalPauses || 0} ${(m.totalPauses || 0) === 1 ? "pause" : "pauses"}).`
           },
           {
-            dot: "mint",
+            key: exam ? "DEADLINE" : "EXECUTION",
             text: exam
-              ? `Deadline (${exam.label}): ${exam.daysLeft}d left · need ${exam.reqDaily.toFixed(1)}h/d (${Math.round(exam.progressPct || 0)}% done).`
-              : `${deepShare !== null ? `${deepShare}% Deep Focus` : `${compCount}/${Math.max(compCount, totalBlockCount)} finished`} · Avg block ${avgBlockSec > 0 ? fmtDur(avgBlockSec) : "0m"}${breakSec > 0 && m.focusBreakRatio ? ` · ${m.focusBreakRatio}:1 rest ratio` : ""}.`
+              ? `${exam.label}: ${exam.daysLeft}d left · Need ${exam.reqDaily.toFixed(1)}h/d (${Math.round(exam.progressPct || 0)}% done).`
+              : `${deepShare !== null ? `${deepShare}% Deep` : `${compCount}/${Math.max(compCount, totalBlockCount)} finished`} · Avg ${avgBlockSec > 0 ? fmtDur(avgBlockSec) : "0m"}${breakSec > 0 && m.focusBreakRatio ? ` · ${m.focusBreakRatio}:1 rest` : ""}.`
           },
           {
-            dot: patDiag.idleSubjects.length ? "amber" : "ice",
+            key: patDiag.idleSubjects.length ? "NEGLECTED" : (cal ? "CALIBRATION" : "RHYTHM"),
             text: patDiag.idleSubjects.length
-              ? `Neglected: ${patDiag.idleSubjects.slice(0, 2).map(s => `${s.name} (${s.idleDays}d idle)`).join(", ")}${cal ? ` · Est ${cal.ratio}×` : ""}.`
-              : (cal ? `Estimate accuracy (${cal.count} tasks): ${cal.ratio}× (${cal.avgActMin}m actual vs ${cal.avgEstMin}m est).` : `Best study day: ${bestWd ? `${bestWd.full} (${fmtDur(bestWd.avgSec)}/d avg)` : "log more days"}.`)
+              ? `${patDiag.idleSubjects.slice(0, 2).map(s => `${s.name} (${s.idleDays}d idle)`).join(", ")}${cal ? ` · Est ${cal.ratio}×` : ""}.`
+              : (cal ? `Estimate accuracy (${cal.count}): ${cal.ratio}× (${cal.avgActMin}m actual vs ${cal.avgEstMin}m est).` : `Strongest day: ${bestWd ? `${bestWd.full} (${fmtDur(bestWd.avgSec)}/d avg)` : "log more days"}.`)
           }
         ];
 
@@ -2153,23 +2083,22 @@
           }).join("") || `<span class="av-a-sub">No focus blocks logged in this period.</span>`;
         }
 
-        // 5. Chronological Day Timeline + Searchable Session Audit
+        // 5. Full 24-Hour Day Timeline (00:00 - 24:00) + Searchable Session Audit
         let tlDk = dayKey(anchorDate);
         let tlLogs = filteredLogs.filter(l => l && l.dayKey === tlDk);
         if (!tlLogs.length && filteredLogs.length) {
           const latest = filteredLogs.filter(l => !allowedSet || allowedSet.has(l.dayKey)).sort((a, b) => (b.tsEnd || 0) - (a.tsEnd || 0))[0];
           if (latest && latest.dayKey) { tlDk = latest.dayKey; tlLogs = filteredLogs.filter(l => l && l.dayKey === tlDk); }
         }
-        const tl = engine && engine.buildDayTimelineBlocks ? engine.buildDayTimelineBlocks(tlLogs, tlDk, 4) : null;
+        const tl = engine && engine.buildDayTimelineBlocks ? engine.buildDayTimelineBlocks(tlLogs, tlDk, 4, true) : null;
         const blks = tl ? tl.mergedBlocks : [];
-        const tlBarHtml = blks.length
-          ? `<div class="av-tl-bar">${blks.map(b => {
-              const cls = b.completed === false ? "is-part" : (b.rating ? `r-${b.rating}` : "");
-              const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus";
-              const clickId = (b.ids && b.ids[0]) || b.id || "";
-              return `<div class="av-tl-blk ${cls}" style="left:${b.leftPct.toFixed(2)}%;width:${b.widthPct.toFixed(2)}%" data-tl-id="${esc(clickId)}" data-tip-main="${esc(lbl)} · ${fmtDur(b.durSec)}" data-tip-sub="Click to cycle rating"></div>`;
-            }).join("")}</div><div class="av-tl-axis"><span>${tl.startHour}:00</span><span>${tlDk === dayKey(today) ? "Today" : tlDk} · Click block to rate</span><span>${tl.endHour}:00</span></div>`
-          : `<div class="av-tl-bar"></div><div class="av-tl-axis"><span>6:00</span><span>No timed blocks on ${tlDk === dayKey(today) ? "today" : esc(tlDk)}</span><span>22:00</span></div>`;
+        const tlTicksHtml = [25, 50, 75].map(p => `<i class="av-tl-tick" style="left:${p}%"></i>`).join("");
+        const tlBarHtml = `<div class="av-tl-bar">${tlTicksHtml}${blks.map(b => {
+            const cls = b.completed === false ? "is-part" : (b.rating ? `r-${b.rating}` : "");
+            const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus";
+            const clickId = (b.ids && b.ids[0]) || b.id || "";
+            return `<div class="av-tl-blk ${cls}" style="left:${b.leftPct.toFixed(2)}%;width:${b.widthPct.toFixed(2)}%" data-tl-id="${esc(clickId)}" data-tip-main="${esc(lbl)} · ${fmtDur(b.durSec)}" data-tip-sub="Click block to cycle rating"></div>`;
+          }).join("")}</div><div class="av-tl-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>`;
 
         const renderLogRows = (logsList, flt, qStr) => {
           const q = String(qStr || "").trim().toLowerCase();
@@ -2210,10 +2139,7 @@
         advanceWrap.innerHTML = `
           <section class="av-a-card av-c-traj">
             <div class="av-a-hd">
-              <div class="av-a-title-wrap">
-                <span class="av-a-title">Focus trajectory</span>
-                <button class="av-help-dot" data-help="traj" title="What this shows">?</button>
-              </div>
+              <span class="av-a-title">FOCUS TRAJECTORY</span>
               <div class="av-a-pills">
                 ${["14d", "7d", "30d", "12w", "weekday", "hourly"].map(k => `<button class="av-a-pill${advTelemetryMode === k ? " on" : ""}" data-advtele="${k}">${k === "weekday" ? "Mon–Sun" : k === "hourly" ? "Hourly" : k.toUpperCase()}</button>`).join("")}
               </div>
@@ -2233,10 +2159,7 @@
 
           <section class="av-a-card av-c-pat">
             <div class="av-a-hd">
-              <div class="av-a-title-wrap">
-                <span class="av-a-title">Patterns &amp; weaknesses</span>
-                <button class="av-help-dot" data-help="pat" title="How patterns work">?</button>
-              </div>
+              <span class="av-a-title">FOCUS DIAGNOSTIC</span>
               <div class="av-a-pills">
                 <button class="av-a-pill" data-act="copyBrief">Copy Brief</button>
                 <button class="av-a-pill" data-act="copyAiPrompt">AI Prompt</button>
@@ -2245,24 +2168,21 @@
             <div class="av-pat-verdict">${esc(patVerdict)}</div>
             <div class="av-pat-lead">${esc(brief.headline)}</div>
             <div class="av-pat-list">
-              ${patCallouts.map(c => `<div class="av-pat-item"><span class="av-pat-dot ${c.dot}"></span><span>${esc(c.text)}</span></div>`).join("")}
+              ${patCallouts.map(c => `<div class="av-pat-item"><span class="av-pat-k">${c.key}</span><span>${esc(c.text)}</span></div>`).join("")}
             </div>
             <div class="av-pat-foot">
-              <span>Goal met: <strong>${goalMetDays}/${evalCount}d</strong></span>
-              <span>Avg active: <strong>${avgActiveDaySec > 0 ? fmtDur(avgActiveDaySec) : "0m"}/d</strong></span>
-              <span>Lifetime: <strong>${(lifeSec / 3600).toFixed(1)}h</strong></span>
+              <span>GOAL MET <strong>${goalMetDays}/${evalCount}D</strong></span>
+              <span>AVG ACTIVE <strong>${avgActiveDaySec > 0 ? fmtDur(avgActiveDaySec).toUpperCase() : "0M"}/D</strong></span>
+              <span>LIFETIME <strong>${(lifeSec / 3600).toFixed(1)}H</strong></span>
             </div>
           </section>
 
           <section class="av-a-card av-c-cons">
             <div class="av-a-hd">
-              <div class="av-a-title-wrap">
-                <span class="av-a-title">Consistency</span>
-                <button class="av-help-dot" data-help="cons" title="Consistency & apps">?</button>
-              </div>
+              <span class="av-a-title">CONSISTENCY &amp; APPS</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <div class="av-a-pills">
-                  <button class="av-a-pill${consMode === "heatmap" ? " on" : ""}" data-cons="heatmap">Heatmap</button>
+                  <button class="av-a-pill${consMode === "heatmap" ? " on" : ""}" data-cons="heatmap">Matrix</button>
                   <button class="av-a-pill${consMode === "apps" ? " on" : ""}" data-cons="apps">Apps</button>
                 </div>
                 <div class="av-stepper" title="Adjust daily study goal">
@@ -2274,8 +2194,8 @@
             </div>
             <div class="av-a-hero">
               <div>
-                <div class="av-a-num">${streak}d streak</div>
-                <div class="av-a-sub">Best ${bestStreak}d · ${Math.round((agg.sec / Math.max(1, goalTargetSec)) * 100)}% of ${fmtHoursCompact(goalTargetSec)}h</div>
+                <div class="av-a-num">${streak}d</div>
+                <div class="av-a-sub">Best ${bestStreak}d streak · ${Math.round((agg.sec / Math.max(1, goalTargetSec)) * 100)}% of ${fmtHoursCompact(goalTargetSec)}h</div>
               </div>
             </div>
             ${consStageHtml}
@@ -2283,10 +2203,7 @@
 
           <section class="av-a-card av-c-brk">
             <div class="av-a-hd">
-              <div class="av-a-title-wrap">
-                <span class="av-a-title">Breakdown</span>
-                <button class="av-help-dot" data-help="brk" title="Breakdown & estimates">?</button>
-              </div>
+              <span class="av-a-title">TIME ALLOCATION</span>
               <div class="av-a-pills">
                 <button class="av-a-pill${allocMode === "subjects" ? " on" : ""}" data-alloc="subjects">Subj</button>
                 <button class="av-a-pill${allocMode === "tasks" ? " on" : ""}" data-alloc="tasks">Task</button>
@@ -2305,10 +2222,7 @@
 
           <section class="av-a-card av-c-tl">
             <div class="av-a-hd">
-              <div class="av-a-title-wrap">
-                <span class="av-a-title">Day timeline &amp; audit</span>
-                <button class="av-help-dot" data-help="tl" title="Timeline & ratings">?</button>
-              </div>
+              <span class="av-a-title">24H TIMELINE &amp; SESSIONS</span>
               <span class="av-a-sub">${periodLogs.length} blocks · ${m.unbrokenPct ?? 100}% unbroken</span>
             </div>
             ${tlBarHtml}
@@ -2320,7 +2234,7 @@
                 <button class="av-a-pill${logFilter === "distracted" ? " on" : ""}" data-lf="distracted">Drift</button>
                 <button class="av-a-pill${logFilter === "paused" ? " on" : ""}" data-lf="paused">Paused</button>
               </div>
-              <input type="text" class="av-log-search" id="avAuditSearch" placeholder="Search tasks..." value="${esc(logSearch)}" />
+              <input type="text" class="av-log-search" id="avAuditSearch" placeholder="Search..." value="${esc(logSearch)}" />
             </div>
             <div class="av-log-list" id="avStoneList">${logRowsHtml}</div>
           </section>
@@ -2399,15 +2313,6 @@
         }
         const rangeBtn = e.target.closest("#avRangeSeg button");
         if (rangeBtn) { range = rangeBtn.dataset.range; render(true); return; }
-
-        const helpBtnEl = e.target.closest("[data-help]");
-        if (helpBtnEl && helpBtnEl.dataset.help) {
-          openHelpPop(helpBtnEl.dataset.help, helpBtnEl);
-          return;
-        }
-        if (helpPop.classList.contains("open") && !e.target.closest("#avHelpPop") && !e.target.closest("#avHelpBtn")) {
-          closeHelpPop();
-        }
 
         const consBtn = e.target.closest("[data-cons]");
         if (consBtn && consBtn.dataset.cons) { consMode = consBtn.dataset.cons; render(true); return; }
@@ -2494,21 +2399,6 @@
               setTimeout(() => { actEl.textContent = orig; }, 1400);
             }).catch(() => { });
           }
-        } else if (act === "toggleHelp") {
-          helpMode = !helpMode;
-          rootEl.classList.toggle("av-help-on", helpMode);
-          helpBtn?.classList.toggle("active", helpMode);
-          if (helpMode) {
-            if (depthMode !== "advance") {
-              depthMode = "advance";
-              try { localStorage.setItem("dailo.avDepth", "advance"); } catch (_) { }
-              render(true);
-            }
-            const firstDot = advanceWrap.querySelector("[data-help='traj']") || helpBtn;
-            openHelpPop("traj", firstDot);
-          } else {
-            closeHelpPop();
-          }
         } else if (act === "openManual") {
           const st = effectiveState();
           const now = new Date();
@@ -2584,8 +2474,6 @@
         render(true);
       });
 
-      container.querySelector("#avCloseHelp").addEventListener("click", closeHelpPop);
-
       container.querySelector("#avCancelManual").addEventListener("click", () => manualBg.classList.remove("open"));
       manualBg.addEventListener("click", (e) => { if (e.target === manualBg) manualBg.classList.remove("open"); });
       container.querySelector("#avManualForm").addEventListener("submit", (e) => {
@@ -2610,7 +2498,6 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        closeHelpPop();
         manualBg.classList.remove("open");
         confirmBg.classList.remove("open");
       });
@@ -2630,11 +2517,10 @@
         stepDate,
         closeConfirm() {
           confirmBg.classList.remove("open");
-          closeHelpPop();
           manualBg.classList.remove("open");
         },
         isConfirmOpen() {
-          return confirmBg.classList.contains("open") || helpPop.classList.contains("open") || manualBg.classList.contains("open");
+          return confirmBg.classList.contains("open") || manualBg.classList.contains("open");
         }
       };
     }

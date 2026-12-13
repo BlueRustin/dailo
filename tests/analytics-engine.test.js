@@ -493,4 +493,11 @@ test("computePatternDiagnostics detects friction hours and neglected subjects cl
   assert.equal(diag.idleSubjects.length, 1);
   assert.equal(diag.idleSubjects[0].name, "Chemistry");
   assert.equal(diag.idleSubjects[0].idleDays, 5);
+
+  const tl24 = buildDayTimelineBlocks([
+    { id: "n", dayKey: "2026-12-13", tsStart: new Date(2026, 11, 13, 12, 0).getTime(), durSec: 3600, subject: "Math", completed: true }
+  ], "2026-12-13", 4, true);
+  assert.equal(tl24.startHour, 0);
+  assert.equal(tl24.endHour, 24);
+  assert.equal(Math.round(tl24.mergedBlocks[0].leftPct), 50);
 });
