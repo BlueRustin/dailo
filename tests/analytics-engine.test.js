@@ -19,7 +19,8 @@ const {
   computeMilestonesSummary,
   isBacklogTask,
   computeEarnedBreakSec,
-  buildDayTimelineBlocks
+  buildDayTimelineBlocks,
+  buildAnalyticsBriefing
 } = require("../lib/analytics-engine");
 
 function makeBaseState(now = new Date(2026, 11, 11, 14, 30, 0)) {
@@ -369,4 +370,43 @@ test("buildDayTimelineBlocks computes chronological positions, span hours, and l
   assert.ok(tl.endHour >= 22);
   assert.ok(tl.blocks[0].leftPct < tl.blocks[1].leftPct);
   assert.ok(tl.blocks[1].widthPct > tl.blocks[0].widthPct);
+  assert.equal(tl.mergedBlocks.length, 2);
+});
+
+test("buildDayTimelineBlocks merges rapid adjacent same-subject bursts cleanly", () => {
+  const day = "2026-12-13";
+  const base = new Date(2026, 11, 13, 0, 0, 0, 0).getTime();
+  const logs = [
+    { id: "1", dayKey: day, tsStart: base + 90 * 60000, tsEnd: base + 93 * 60000, durSec: 180, subject: "General", rating: "good", completed: true },
+    { id: "2", dayKey: day, tsStart: base + 94 * 60000, tsEnd: base + 99 * 60000, durSec: 300, subject: "General", rating: "deep", completed: true },
+    { id: "3", dayKey: day, tsStart: base + 120 * 60000, tsEnd: base + 145 * 60000, durSec: 1500, subject: "Math", rating: "deep", completed: true }
+  ];
+  const tl = buildDayTimelineBlocks(logs, day, 4);
+  assert.equal(tl.blocks.length, 3);
+  assert.equal(tl.mergedBlocks.length, 2);
+  assert.equal(tl.mergedBlocks[0].blockCount, 2);
+  assert.equal(tl.mergedBlocks[0].durSec, 480);
+  assert.equal(tl.mergedBlocks[0].rating, "deep");
+});
+
+test("buildAnalyticsBriefing generates plain-English verdicts and AI review prompt cleanly", () => {
+  const res = buildAnalyticsBriefing({
+    agg: { sec: 7200, sessions: 3, tasks: { Physics: 5400, Math: 1800 }, hourly: { 9: 5400, 14: 1800 }, activeDays: 1 },
+    prevAgg: { sec: 5400, sessions: 2 },
+    logs: [
+      { id: "l1", dayKey: "2026-12-13", tsStart: new Date(2026, 11, 13, 9, 0).getTime(), durSec: 3600, subject: "Physics", rating: "deep", completed: true }
+    ],
+    history: { "2026-12-13": { sec: 7200, sessions: 3, hourly: { 9: 5400, 14: 1800 } } },
+    goalHours: 4,
+    streakData: { streak: 4, bestStreak: 7 },
+    range: "today",
+    rangeLabel: "Today",
+    workspaceLabel: "JEE Prep"
+  });
+  assert.match(res.headline, /2h/);
+  assert.match(res.headline, /33% ahead/);
+  assert.ok(res.bullets.length >= 2);
+  assert.equal(res.metrics.primeWindow, "9 AM–11 AM");
+  assert.equal(res.metrics.deepPct, 100);
+  assert.match(res.aiPromptText, /# Dailo Focus Brief/);
 });

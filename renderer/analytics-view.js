@@ -434,7 +434,36 @@
     .av-stack-seg:last-child { border-radius: 0 99px 99px 0; }
     .av-stack-seg:only-child { border-radius: 99px; }
     .av-stack-seg:hover { filter: brightness(1.14); }
-    .av-alloc-list { display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; justify-content: center; }
+    .av-alloc-list { display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto; }
+    .av-alloc-tasks {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--av-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .av-alloc-t-lbl {
+      font-family: var(--av-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--av-ink3);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .av-alloc-t-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--av-ink2);
+    }
+    .av-alloc-t-row span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .av-alloc-t-row span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--av-ink); flex: 0 0 auto; }
     .av-alloc-row {
       display: flex;
       flex-direction: column;
@@ -716,11 +745,10 @@
     }
     .av-hm-months {
       display: grid;
-      gap: 3.5px;
+      gap: 4px;
       padding-left: 28px;
-      margin: 0 auto 6px;
+      margin: 0 0 6px;
       width: 100%;
-      max-width: 510px;
       font-family: var(--av-mono);
       font-size: 9.5px;
       font-weight: 600;
@@ -733,8 +761,7 @@
       gap: 6px;
       align-items: stretch;
       width: 100%;
-      max-width: 510px;
-      margin: 0 auto;
+      margin: 0;
     }
     .av-hm-days {
       display: grid;
@@ -918,24 +945,166 @@
     .av-rate-btn.on-good { background: rgba(59, 130, 246, 0.22); color: #60A5FA; }
     .av-rate-btn.on-distracted { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
 
+    /* Summary Mode (Beginner-Friendly 5-Second Overview) + Hybrid Timeline Agenda */
+    .av-summary-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .av-brief {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--av-surface2) 55%, var(--av-surface)), var(--av-surface));
+      border: 1px solid var(--av-border);
+      border-radius: var(--av-radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .av-brief-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .av-brief-eyebrow {
+      font-family: var(--av-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--av-ink3);
+    }
+    .av-brief-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .av-brief-headline {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.32;
+      color: var(--av-ink);
+    }
+    .av-brief-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .av-brief-bullets li {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--av-ink2);
+      padding-left: 12px;
+      position: relative;
+    }
+    .av-brief-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--av-accent);
+    }
+    .av-brief-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+    @media (max-width: 780px) {
+      .av-brief-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .av-sum-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+      gap: 11px;
+      flex: 1 1 240px;
+      min-height: 230px;
+    }
+    @media (max-width: 900px) {
+      .av-sum-grid { grid-template-columns: 1fr; }
+    }
+    .av-sum-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--av-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .av-link-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--av-accent);
+      cursor: pointer;
+    }
+    .av-link-btn:hover { text-decoration: underline; }
+
     /* Day Timeline + Session Log Filter Pills */
     .av-tl-wrap {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 14px;
-      padding: 6px 2px;
-      min-height: 150px;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 2px 0 0;
+      min-height: 0;
     }
     .av-tl-track {
       position: relative;
-      height: 54px;
-      border-radius: 10px;
+      height: 38px;
+      border-radius: 9px;
       background: color-mix(in srgb, var(--av-surface2) 72%, transparent);
       border: 1px solid var(--av-border);
       overflow: hidden;
+      flex: 0 0 auto;
     }
+    .av-tl-agenda {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 155px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--av-border);
+    }
+    .av-tl-agenda::-webkit-scrollbar { width: 4px; }
+    .av-tl-agenda::-webkit-scrollbar-thumb { background: var(--av-border2); border-radius: 99px; }
+    .av-tl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--av-surface2) 45%, transparent);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .av-tl-row:hover { background: var(--av-surface2); }
+    .av-tl-row-l { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .av-tl-time {
+      font-family: var(--av-mono);
+      font-size: 10px;
+      color: var(--av-ink3);
+      flex: 0 0 auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .av-tl-dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; background: #9CA3B0; }
+    .av-tl-dot.r-deep { background: #34D399; }
+    .av-tl-dot.r-good { background: #60A5FA; }
+    .av-tl-dot.r-distracted { background: #F59E0B; }
+    .av-tl-name { color: var(--av-ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .av-tl-row-r { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; font-size: 10.5px; color: var(--av-ink2); font-variant-numeric: tabular-nums; }
     .av-tl-tickline {
       position: absolute;
       top: 0;
@@ -1289,6 +1458,8 @@
       let rawState = null;
       let sampleMode = false;
       let sampleData = null;
+      let depthMode = "summary";
+      try { if (localStorage.getItem("dailo.avDepth") === "deep") depthMode = "deep"; } catch (_) { }
       let range = "today"; // "today" | "week" | "month" | "all"
       let anchorDate = startOfDay(new Date());
       let sessionFilter = "active"; // "active" | "all" | <sessionId>
@@ -1297,6 +1468,7 @@
       let allocMode = "subjects"; // "subjects" | "tasks" | "modes"
       let flowMode = "trajectory"; // "trajectory" | "timeline" | "hourly" | "apps"
       let auditMode = "heatmap"; // "heatmap" | "ledger"
+      let hmWeeksMode = "auto"; // "auto" | "12" | "22"
       let logFilter = "all"; // "all" | "deep" | "good" | "distracted" | "partial"
       let logLimit = 40;
       let lastRenderKey = "";
@@ -1306,6 +1478,10 @@
         <div class="av-root">
           <div class="av-ctrl">
             <div class="av-ctrl-left">
+              <div class="av-seg" id="avDepthSeg" title="Switch between quick executive Summary and full Deep Dive charts">
+                <button data-depth="summary" class="${depthMode === "summary" ? "active" : ""}">Summary</button>
+                <button data-depth="deep" class="${depthMode === "deep" ? "active" : ""}">Deep Dive</button>
+              </div>
               <div class="av-nav-grp">
                 <button class="av-icon-btn" data-act="prev" title="Previous period">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -1347,7 +1523,15 @@
             </div>
           </div>
 
-          <div class="av-bento">
+          <div class="av-summary-wrap" id="avSummaryWrap" style="display:none;">
+            <section class="av-brief" id="avBriefCard"></section>
+            <div class="av-sum-grid">
+              <section class="av-card av-blush" id="avSumTargetCard"></section>
+              <section class="av-card" id="avSumMixCard"></section>
+            </div>
+          </div>
+
+          <div class="av-bento" id="avBentoWrap">
             <div class="av-tier1">
               <section class="av-card av-ice" id="avHeroCard"></section>
               <section class="av-card" id="avAllocCard"></section>
@@ -1387,6 +1571,11 @@
       const targetCard = container.querySelector("#avTargetCard");
       const flowCard = container.querySelector("#avFlowCard");
       const auditCard = container.querySelector("#avAuditCard");
+      const summaryWrap = container.querySelector("#avSummaryWrap");
+      const bentoWrap = container.querySelector("#avBentoWrap");
+      const briefCard = container.querySelector("#avBriefCard");
+      const sumTargetCard = container.querySelector("#avSumTargetCard");
+      const sumMixCard = container.querySelector("#avSumMixCard");
 
       // Redraw editorial SVG 1:1 on resize so lines and square nodes never stretch
       if (typeof ResizeObserver !== "undefined") {
@@ -1584,6 +1773,9 @@
         const btnPrev = container.querySelector("[data-act='prev']");
         if (btnPrev) btnPrev.disabled = range === "all";
 
+        container.querySelectorAll("#avDepthSeg button").forEach(b => {
+          b.classList.toggle("active", b.dataset.depth === depthMode);
+        });
         container.querySelectorAll("#avRangeSeg button").forEach(b => {
           b.classList.toggle("active", b.dataset.range === range);
         });
@@ -1808,10 +2000,19 @@
               </div>`;
           }).join("") + `</div>`;
           const cal = computeCalibrationForState(st, dates);
+          let extraTasksHtml = "";
+          if (allocMode === "subjects" && top.length <= 3) {
+            const topTaskRows = Object.entries(agg.items || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            if (topTaskRows.length) {
+              extraTasksHtml = `<div class="av-alloc-tasks"><div class="av-alloc-t-lbl">Top Tasks in Range</div>` +
+                topTaskRows.map(([tName, tSec]) => `<div class="av-alloc-t-row"><span title="${esc(tName)}">${esc(tName)}</span><span>${fmtDur(tSec)}</span></div>`).join("") +
+                `</div>`;
+            }
+          }
           const calHtml = cal
             ? `<div class="av-alloc-foot"><span>EST. CALIBRATION (${cal.count} TASKS)</span><strong>${cal.ratio}× (${cal.avgActMin}m vs ${cal.avgEstMin}m)</strong></div>`
             : "";
-          bodyHtml = stackHtml + listHtml + calHtml;
+          bodyHtml = stackHtml + listHtml + extraTasksHtml + calHtml;
         }
 
         allocCard.innerHTML = `
@@ -1827,7 +2028,8 @@
         `;
       }
 
-      function renderTarget(st, hist, agg, dates) {
+      function renderTargetInto(targetEl, st, hist, agg, dates) {
+        if (!targetEl) return;
         const goalHours = Math.max(0.5, Number(st.goal || 4));
         const dayGoalSec = goalHours * 3600;
         const periodDays = range === "all" ? Math.max(1, agg.activeDays || 1) : (dates ? dates.length : 1);
@@ -1886,7 +2088,7 @@
             : "";
         }
 
-        targetCard.innerHTML = `
+        targetEl.innerHTML = `
           <div class="av-card-hd">
             <div class="av-card-title-grp"><span class="av-eyebrow">Target & streak</span></div>
             <div class="av-stepper" title="Adjust daily focus goal">
@@ -1901,6 +2103,136 @@
           </div>
           <div class="av-blush-sub">${fmtHoursCompact(agg.sec)} of ${fmtHoursCompact(targetSec)} goal${esc(examSub)}</div>
           <div class="av-week-strip">${capsHtml}</div>
+        `;
+      }
+
+      function renderTarget(st, hist, agg, dates) {
+        renderTargetInto(targetCard, st, hist, agg, dates);
+      }
+
+      let lastComputedBrief = null;
+      function renderSummaryMode(st, rawHist, hist, rawAgg, agg, prevAgg, dates) {
+        const filteredLogs = getFilteredLogs(st);
+        const allowedSet = dates ? new Set(dates.map(dayKey)) : null;
+        const cal = computeCalibrationForState(st, dates);
+        const sessions = Array.isArray(st.sessions) ? st.sessions : [];
+        const wsName = sessionFilter === "all"
+          ? "All Workspaces"
+          : (sessions.find(s => s.id === (sessionFilter === "active" ? st.activeSession : sessionFilter))?.name || "Workspace");
+        const rLabel = dateTxt ? dateTxt.textContent : "Today";
+
+        const engine = window.DailoEngine;
+        const brief = engine && engine.buildAnalyticsBriefing
+          ? engine.buildAnalyticsBriefing({
+              agg,
+              prevAgg,
+              logs: filteredLogs,
+              history: hist,
+              allowedDayKeys: allowedSet,
+              goalHours: st.goal || 4,
+              streakData: st.streakData || {},
+              milestoneSummary: st.milestoneSummary || null,
+              calibration: cal,
+              range,
+              rangeLabel: rLabel,
+              workspaceLabel: wsName
+            })
+          : { headline: `${fmtDur(agg.sec)} logged`, bullets: [], markdownSummary: "", aiPromptText: "", metrics: { totalSec: agg.sec, goalPct: 0, deltaPct: null, primeWindow: "—", deepPct: null, longestSec: 0 } };
+        lastComputedBrief = brief;
+
+        const m = brief.metrics;
+        const deltaStr = m.deltaPct !== null ? `${m.deltaPct >= 0 ? "+" : ""}${m.deltaPct}% vs prev` : `${agg.sessions} sessions`;
+        briefCard.innerHTML = `
+          <div class="av-brief-top">
+            <span class="av-brief-eyebrow">At a glance · ${esc(rLabel)} · ${esc(wsName)}</span>
+            <div class="av-brief-acts">
+              <button class="av-pill-btn" data-act="copyBrief" title="Copy concise Markdown digest">Copy Brief</button>
+              <button class="av-pill-btn" data-act="copyAiPrompt" title="Copy structured telemetry prompt to paste into any AI chat">Copy AI Prompt</button>
+              <button class="av-pill-btn active" data-act="switchToDeep" title="Open full graphs, trajectory & heatmap">Deep Dive →</button>
+            </div>
+          </div>
+          <div class="av-brief-headline">${esc(brief.headline)}</div>
+          ${brief.bullets.length ? `<ul class="av-brief-bullets">${brief.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+          <div class="av-brief-stats">
+            <div class="av-stat-box"><span class="av-stat-k">Focused (${esc(deltaStr)})</span><span class="av-stat-v">${fmtDur(m.totalSec)}</span></div>
+            <div class="av-stat-box"><span class="av-stat-k">Prime Window</span><span class="av-stat-v">${esc(m.primeWindow)}</span></div>
+            <div class="av-stat-box"><span class="av-stat-k">Deep Quality</span><span class="av-stat-v">${m.deepPct !== null ? `${m.deepPct}%` : "Unrated"}</span></div>
+            <div class="av-stat-box"><span class="av-stat-k">Longest Block</span><span class="av-stat-v">${m.longestSec > 0 ? fmtDur(m.longestSec) : "—"}</span></div>
+          </div>
+        `;
+
+        renderTargetInto(sumTargetCard, st, hist, agg, dates);
+
+        // Right balanced card: Subject Allocation + Recent Sessions
+        const subEntries = Object.entries(rawAgg.tasks || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        const sumSub = subEntries.reduce((a, [, v]) => a + v, 0);
+        const topSub = subEntries.slice(0, 3);
+        let allocHtml = "";
+        if (topSub.length && sumSub > 0) {
+          allocHtml = `<div class="av-stack-bar">` + topSub.map(([name, sec], idx) => {
+            const pct = Math.max(2, (sec / sumSub) * 100);
+            const col = PALETTE[idx % PALETTE.length];
+            return `<div class="av-stack-seg" style="flex:${pct} 0 0;background:${col}" data-subj="${esc(name)}" data-tip-main="${esc(name)} · ${fmtDur(sec)}"></div>`;
+          }).join("") + `</div><div class="av-alloc-list">` + topSub.map(([name, sec], idx) => {
+            const pct = Math.round((sec / sumSub) * 100);
+            const col = PALETTE[idx % PALETTE.length];
+            const isSel = subjectFilter === name;
+            return `
+              <div class="av-alloc-row${isSel ? " is-filter" : ""}" data-subj="${esc(name)}">
+                <div class="av-alloc-top">
+                  <div class="av-alloc-name"><span class="av-dot" style="background:${col}"></span><span>${esc(name)}</span></div>
+                  <div class="av-alloc-val">${fmtDur(sec)}<span class="av-alloc-pct">${pct}%</span></div>
+                </div>
+                <div class="av-hair-track"><div class="av-hair-fill" style="width:${pct}%;background:${col}"></div></div>
+              </div>`;
+          }).join("") + `</div>`;
+        } else {
+          allocHtml = `<div class="av-empty" style="flex:0 0 auto;padding:12px 0;"><strong>No subject activity in this period</strong><span>Focus sessions appear automatically broken down here.</span></div>`;
+        }
+
+        const recentLogs = filteredLogs
+          .filter(l => !allowedSet || allowedSet.has(l.dayKey))
+          .slice()
+          .sort((a, b) => (b.tsStart || 0) - (a.tsStart || 0))
+          .slice(0, 4);
+
+        const recentHtml = recentLogs.length
+          ? `<div class="av-alloc-tasks"><div class="av-alloc-t-lbl">Recent Focus Blocks</div>` +
+            recentLogs.map(l => {
+              const lbl = [l.subject, l.taskTitle].filter(Boolean).join(" · ") || "Focus Block";
+              const r = l.rating || "";
+              return `
+                <div class="av-log-row" style="padding:5px 7px;">
+                  <div class="av-log-main">
+                    <span class="av-log-dot ${l.completed === false ? "part" : "ok"}"></span>
+                    <div class="av-log-txt">
+                      <div class="av-log-title" title="${esc(lbl)}">${esc(lbl)}</div>
+                      <div class="av-log-meta">${esc(fmtTimeRange(l.tsStart, l.tsEnd) || l.mode || "Focus")}</div>
+                    </div>
+                  </div>
+                  <div class="av-log-right">
+                    <span class="av-log-dur">${fmtDur(l.durSec)}</span>
+                    <div class="av-rate-grp" data-log-id="${esc(l.id)}">
+                      <button class="av-rate-btn${r === "deep" ? " on-deep" : ""}" data-rate="deep">Deep</button>
+                      <button class="av-rate-btn${r === "good" ? " on-good" : ""}" data-rate="good">Good</button>
+                      <button class="av-rate-btn${r === "distracted" ? " on-distracted" : ""}" data-rate="distracted">Drift</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join("") + `</div>`
+          : "";
+
+        sumMixCard.innerHTML = `
+          <div class="av-card-hd">
+            <div class="av-card-title-grp"><div class="av-card-h">Focus breakdown &amp; recent sessions</div></div>
+            ${cal ? `<span class="settings-pill" style="font-size:10px;padding:2px 8px;">${cal.ratio}× est</span>` : ""}
+          </div>
+          ${allocHtml}
+          ${recentHtml}
+          <div class="av-sum-foot">
+            <span class="av-card-sub">Click any subject to filter · Rate blocks to train insights</span>
+            <button type="button" class="av-link-btn" data-act="goDeepTimeline">View Day Timeline →</button>
+          </div>
         `;
       }
 
@@ -1928,25 +2260,15 @@
             }
           }
           const tlDate = parseDayKey(targetDk);
-          const dayStartMs = tlDate ? new Date(tlDate.getFullYear(), tlDate.getMonth(), tlDate.getDate()).getTime() : 0;
-          const blocks = dayLogs.map(l => {
-            const durSec = Math.max(60, l.durSec || 0);
-            const tsEnd = l.tsEnd || ((l.tsStart || dayStartMs + 3600000) + durSec * 1000);
-            const tsStart = l.tsStart || (tsEnd - durSec * 1000);
-            const sMin = Math.max(0, Math.min(1439, Math.floor((tsStart - dayStartMs) / 60000)));
-            const eMin = Math.max(sMin + 2, Math.min(1440, Math.ceil((tsEnd - dayStartMs) / 60000)));
-            return { ...l, durSec, sMin, eMin };
-          }).sort((a, b) => a.sMin - b.sMin);
-
-          let minHr = 8, maxHr = 22, totalSec = 0, longestSec = 0;
-          for (const b of blocks) {
-            minHr = Math.min(minHr, Math.floor(b.sMin / 60));
-            maxHr = Math.max(maxHr, Math.ceil(b.eMin / 60));
-            totalSec += b.durSec;
-            if (b.durSec > longestSec) longestSec = b.durSec;
-          }
-          const startHr = Math.max(0, Math.floor(minHr / 2) * 2);
-          const endHr = Math.min(24, Math.max(startHr + 6, Math.ceil(maxHr / 2) * 2));
+          const engineTl = window.DailoEngine && window.DailoEngine.buildDayTimelineBlocks
+            ? window.DailoEngine.buildDayTimelineBlocks(dayLogs, targetDk, 4)
+            : null;
+          const blocks = engineTl ? engineTl.mergedBlocks : [];
+          const rawBlocks = engineTl ? engineTl.blocks : [];
+          const startHr = engineTl ? engineTl.startHour : 6;
+          const endHr = engineTl ? engineTl.endHour : 24;
+          const totalSec = engineTl ? engineTl.totalSec : 0;
+          const longestSec = engineTl ? engineTl.longestSec : 0;
           const spanMin = Math.max(60, (endHr - startHr) * 60);
           const fmtMin = (m) => `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`;
 
@@ -1966,12 +2288,30 @@
             const tickLinesHtml = ticks.slice(1, -1).map(t => `<span class="av-tl-tickline" style="left:${t.left.toFixed(2)}%"></span>`).join("");
             const axisHtml = ticks.map(t => `<span style="left:${t.left.toFixed(2)}%">${t.h === 24 ? "24h" : fmtHourShort(t.h)}</span>`).join("");
             const blocksHtml = blocks.map(b => {
-              const left = Math.max(0, Math.min(99.2, ((b.sMin - startHr * 60) / spanMin) * 100));
-              const w = Math.max(1.0, Math.min(100 - left, ((b.eMin - b.sMin) / spanMin) * 100));
               const cls = b.completed === false ? "is-part" : (b.rating ? `r-${b.rating}` : "");
               const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus";
               const rateTxt = b.completed === false ? "Partial" : (b.rating ? b.rating[0].toUpperCase() + b.rating.slice(1) : "Unrated");
-              return `<div class="av-tl-block ${cls}" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%" data-tl-id="${esc(b.id || "")}" data-tip-main="${esc(fmtMin(b.sMin))}–${esc(fmtMin(b.eMin))} · ${esc(fmtDur(b.durSec))}" data-tip-sub="${esc(lbl)} (${esc(rateTxt)} · Click to cycle tag)"></div>`;
+              const clickId = (b.ids && b.ids[0]) || b.id || "";
+              const groupInfo = b.blockCount > 1 ? ` · ${b.blockCount} blocks` : "";
+              return `<div class="av-tl-block ${cls}" style="left:${b.leftPct.toFixed(2)}%;width:${b.widthPct.toFixed(2)}%" data-tl-id="${esc(clickId)}" data-tip-main="${esc(fmtMin(b.startMin))}–${esc(fmtMin(b.endMin))} · ${esc(fmtDur(b.durSec))}" data-tip-sub="${esc(lbl)} (${esc(rateTxt)}${esc(groupInfo)} · Click to cycle)"></div>`;
+            }).join("");
+
+            const agendaRowsHtml = rawBlocks.slice().reverse().map(b => {
+              const cls = b.rating ? `r-${b.rating}` : "";
+              const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus Block";
+              const rateTxt = b.completed === false ? "Partial" : (b.rating ? b.rating[0].toUpperCase() + b.rating.slice(1) : "Unrated");
+              return `
+                <div class="av-tl-row" data-tl-id="${esc(b.id || "")}" title="Click to cycle rating (Deep / Good / Drift)">
+                  <div class="av-tl-row-l">
+                    <span class="av-tl-time">${esc(fmtMin(b.startMin))}–${esc(fmtMin(b.endMin))}</span>
+                    <span class="av-tl-dot ${cls}"></span>
+                    <span class="av-tl-name">${esc(lbl)}</span>
+                  </div>
+                  <div class="av-tl-row-r">
+                    <span>${esc(rateTxt)}</span>
+                    <strong>${fmtDur(b.durSec)}</strong>
+                  </div>
+                </div>`;
             }).join("");
 
             tlStage = `
@@ -1985,26 +2325,27 @@
                   <span><i style="background:#9CA3B0"></i>Unrated</span>
                   <span><i style="border:1px dashed #9CA3B0;background:transparent"></i>Partial</span>
                 </div>
+                <div class="av-tl-agenda">${agendaRowsHtml}</div>
               </div>`;
           }
 
           const spanSummary = blocks.length
-            ? `${fmtMin(blocks[0].sMin)} → ${fmtMin(blocks[blocks.length - 1].eMin)} · LONGEST: ${fmtDur(longestSec)}`
+            ? `${fmtMin(blocks[0].startMin)} → ${fmtMin(blocks[blocks.length - 1].endMin)} · LONGEST: ${fmtDur(longestSec)}`
             : "00:00 – 24:00";
           const tlDateLbl = tlDate ? `${DAYS_SHORT[tlDate.getDay()]} ${MONTHS_SHORT[tlDate.getMonth()]} ${tlDate.getDate()}` : targetDk;
 
           flowCard.innerHTML = `
             <div class="av-ed-hd">
               <div>
-                <div class="av-ed-title">CHRONOLOGICAL TIMELINE</div>
-                <div class="av-ed-span">${esc(tlDateLbl.toUpperCase())} · ${blocks.length} BLOCK${blocks.length === 1 ? "" : "S"} · ${fmtDur(totalSec)}</div>
+                <div class="av-ed-title">DAY TIMELINE &amp; BLOCKS</div>
+                <div class="av-ed-span">${esc(tlDateLbl.toUpperCase())} · ${rawBlocks.length} BLOCK${rawBlocks.length === 1 ? "" : "S"} · ${fmtDur(totalSec)}</div>
               </div>
               ${flowToggleHtml}
             </div>
             ${tlStage}
             <div class="av-ed-foot">
               <span>${esc(spanSummary)}</span>
-              <span>CLICK BLOCK TO RATE</span>
+              <span>CLICK BLOCK OR ROW TO RATE</span>
             </div>`;
           return;
         }
@@ -2373,8 +2714,11 @@
           </span>`;
 
         if (auditMode === "heatmap") {
-          const weeks = 22;
           const today = startOfDay(new Date());
+          const histDates = Object.keys(hist || {}).filter(k => (hist[k]?.sec || 0) > 0).map(parseDayKey).filter(Boolean);
+          const earliest = histDates.length ? new Date(Math.min(...histDates.map(d => d.getTime()))) : today;
+          const spanHistoryDays = Math.round((today - earliest) / 86400000);
+          const weeks = hmWeeksMode === "12" ? 12 : hmWeeksMode === "22" ? 22 : (spanHistoryDays > 75 ? 22 : 12);
           const todayMonIdx = (today.getDay() + 6) % 7;
           const endSunday = addDays(today, 6 - todayMonIdx);
           const startMon = addDays(endSunday, -(weeks * 7 - 1));
@@ -2457,6 +2801,10 @@
               </div>
               <div class="av-hm-right">
                 ${streakBadge}
+                <div class="av-mini-seg" data-grp="hmspan" title="Heatmap span">
+                  <button data-val="12" class="${weeks === 12 ? "active" : ""}">12w</button>
+                  <button data-val="22" class="${weeks === 22 ? "active" : ""}">22w</button>
+                </div>
                 <div class="av-mini-seg" data-grp="audit">
                   <button data-val="heatmap" class="active">Heatmap</button>
                   <button data-val="ledger">Log</button>
@@ -2635,7 +2983,7 @@
           st.theme || "dark", st.goal || 4, st.examDate || "", st.examTargetHours || 40, st.examLabel || "",
           JSON.stringify(st.milestones || []), st.milestoneSummary?.combinedReqDaily || 0,
           st.activeSession || "", sampleMode ? "1" : "0",
-          range, dayKey(anchorDate), sessionFilter, subjectFilter || "",
+          range, depthMode, hmWeeksMode, dayKey(anchorDate), sessionFilter, subjectFilter || "",
           heroMode, allocMode, flowMode, auditMode, logFilter, logLimit,
           aggKey, logSig, st.streakData?.streak || 0
         ].join("#");
@@ -2656,6 +3004,16 @@
         const prevDates = previousDatesFor(dates);
         const prevAgg = prevDates ? aggregatePeriod(hist, prevDates) : null;
 
+        if (summaryWrap && bentoWrap) {
+          const isSum = depthMode === "summary";
+          summaryWrap.style.display = isSum ? "flex" : "none";
+          bentoWrap.style.display = isSum ? "none" : "flex";
+        }
+        if (depthMode === "summary") {
+          renderSummaryMode(st, rawHist, hist, rawAgg, agg, prevAgg, dates);
+          return;
+        }
+
         renderHero(agg, prevAgg, dates);
         renderAlloc(rawAgg, st, dates);
         renderTarget(st, hist, agg, dates);
@@ -2673,6 +3031,13 @@
           render(true);
           return;
         }
+        const depthBtn = e.target.closest("#avDepthSeg button");
+        if (depthBtn && depthBtn.dataset.depth) {
+          depthMode = depthBtn.dataset.depth === "deep" ? "deep" : "summary";
+          try { localStorage.setItem("dailo.avDepth", depthMode); } catch (_) { }
+          render(true);
+          return;
+        }
         const rangeBtn = e.target.closest("#avRangeSeg button");
         if (rangeBtn) { range = rangeBtn.dataset.range; render(true); return; }
         const miniBtn = e.target.closest(".av-mini-seg button");
@@ -2683,6 +3048,7 @@
           else if (grp === "alloc") allocMode = val;
           else if (grp === "flow") flowMode = val;
           else if (grp === "audit") auditMode = val;
+          else if (grp === "hmspan") hmWeeksMode = val;
           render(true);
           return;
         }
@@ -2716,7 +3082,7 @@
           render(true);
           return;
         }
-        const tlBlk = e.target.closest(".av-tl-block");
+        const tlBlk = e.target.closest("[data-tl-id]");
         if (tlBlk && tlBlk.dataset.tlId) {
           const order = ["", "deep", "good", "distracted"];
           const id = tlBlk.dataset.tlId;
@@ -2740,6 +3106,25 @@
         if (act === "prev") stepDate(-1);
         else if (act === "next") stepDate(1);
         else if (act === "moreLogs") { logLimit += 40; render(true); }
+        else if (act === "switchToDeep") {
+          depthMode = "deep";
+          try { localStorage.setItem("dailo.avDepth", "deep"); } catch (_) { }
+          render(true);
+        } else if (act === "goDeepTimeline") {
+          depthMode = "deep";
+          flowMode = "timeline";
+          try { localStorage.setItem("dailo.avDepth", "deep"); } catch (_) { }
+          render(true);
+        } else if (act === "copyBrief" || act === "copyAiPrompt") {
+          const txt = lastComputedBrief ? (act === "copyAiPrompt" ? lastComputedBrief.aiPromptText : lastComputedBrief.markdownSummary) : "";
+          if (txt && navigator.clipboard) {
+            navigator.clipboard.writeText(txt).then(() => {
+              const orig = actEl.textContent;
+              actEl.textContent = "Copied ✓";
+              setTimeout(() => { actEl.textContent = orig; }, 1600);
+            }).catch(() => { });
+          }
+        }
         else if (act === "sample") { sampleMode = !sampleMode; render(true); }
         else if (act === "reset") { confirmBg.classList.add("open"); }
         else if (act === "goalUp" || act === "goalDown") {
