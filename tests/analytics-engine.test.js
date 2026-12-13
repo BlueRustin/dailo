@@ -19,6 +19,7 @@ const {
   computePlanningCalibration,
   computeWeekdayBreakdown,
   computeWeeklyTrend,
+  computePatternDiagnostics,
   computeCognitiveInsights,
   computeExamPace,
   computeMilestonesSummary,
@@ -473,4 +474,23 @@ test("addManualSessionLog, deleteSessionLog, and computeWeeklyTrend stay consist
   assert.equal(st.stats.focusSecToday, 0);
   assert.equal(st.history["2026-12-13"].sec, 0);
   assert.equal(st.sessions[0].history["2026-12-13"].sec, 0);
+});
+
+test("computePatternDiagnostics detects friction hours and neglected subjects cleanly", () => {
+  const now = new Date(2026, 11, 13, 18, 0, 0);
+  const hist = {
+    "2026-12-08": { sec: 3600, tasks: { Chemistry: 3600 }, hourly: { 15: 3600 } },
+    "2026-12-13": { sec: 2700, tasks: { Physics: 2700 }, hourly: { 9: 2700 } }
+  };
+  const logs = [
+    { id: "a", dayKey: "2026-12-13", tsStart: new Date(2026, 11, 13, 9, 0).getTime(), durSec: 2700, rating: "deep", pauseCount: 0 },
+    { id: "b", dayKey: "2026-12-08", tsStart: new Date(2026, 11, 8, 15, 0).getTime(), durSec: 1800, rating: "distracted", pauseCount: 2 }
+  ];
+  const diag = computePatternDiagnostics({ hist, logs, now });
+  assert.equal(diag.twoHour.length, 12);
+  assert.equal(diag.frictionWindow, "2 PM–4 PM");
+  assert.equal(diag.frictionPauses, 2);
+  assert.equal(diag.idleSubjects.length, 1);
+  assert.equal(diag.idleSubjects[0].name, "Chemistry");
+  assert.equal(diag.idleSubjects[0].idleDays, 5);
 });
