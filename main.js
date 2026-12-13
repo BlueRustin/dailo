@@ -1953,9 +1953,13 @@ function updateTray() {
   } catch (e) { /* tray gone */ }
 }
 function getWindowIconPath() {
-  const ico = path.join(__dirname, "build", "icon.ico");
+  const icoBuild = path.join(__dirname, "build", "icon.ico");
+  const icoAsset = path.join(__dirname, "renderer", "assets", "icon.ico");
   const png = path.join(__dirname, "renderer", "assets", "icon.png");
-  if (process.platform === "win32" && fs.existsSync(ico)) return ico;
+  if (process.platform === "win32") {
+    if (fs.existsSync(icoBuild)) return icoBuild;
+    if (fs.existsSync(icoAsset)) return icoAsset;
+  }
   if (fs.existsSync(png)) return png;
   return undefined;
 }

@@ -4,9 +4,17 @@ A calm, keyboard-first desktop focus OS and floating Pomodoro companion for stud
 
 ## Install (Windows)
 
-1. Download the latest release from [GitHub Releases](https://github.com/BlueRustin/dailo/releases):
-   - **Recommended:** `Dailo-Setup-<version>.exe` — fast per-user installer with automatic in-app updates (**Stable** & **Beta** channels).
-   - **No-install:** `Dailo-Portable-<version>.exe` — single standalone executable.
+**Option A — One-line PowerShell quick install** (downloads & launches the latest signed installer automatically):
+
+```powershell
+irm https://raw.githubusercontent.com/BlueRustin/dailo/main/scripts/install.ps1 | iex
+```
+
+**Option B — Direct `.exe` download**:
+
+1. Download the latest release from [GitHub Releases](https://github.com/BlueRustin/dailo/releases/latest):
+   - **Recommended:** `Dailo-Setup-<version>.exe` — fast per-user installer with Desktop/Start Menu shortcuts and automatic in-app updates (**Stable** & **Beta** channels).
+   - **No-install Portable:** `Dailo-Portable-<version>.exe` — single standalone executable you can run anywhere with zero install.
 2. All tasks, analytics history, milestones, notes, and custom audio live safely inside `%APPDATA%\rudi` — **updates never overwrite your data**, and Dailo creates automatic pre-update snapshots before restarting.
 
 ## Highlights

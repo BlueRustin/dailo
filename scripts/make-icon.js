@@ -208,7 +208,9 @@ const pngs = sizes.map(size => ({ size, data: encodePng(size, renderDailoIconRgb
 fs.mkdirSync(path.join(ROOT, "build"), { recursive: true });
 fs.mkdirSync(path.join(ROOT, "renderer", "assets"), { recursive: true });
 
-fs.writeFileSync(path.join(ROOT, "build", "icon.ico"), buildIco(pngs));
+const icoBuf = buildIco(pngs);
+fs.writeFileSync(path.join(ROOT, "build", "icon.ico"), icoBuf);
+fs.writeFileSync(path.join(ROOT, "renderer", "assets", "icon.ico"), icoBuf);
 fs.writeFileSync(path.join(ROOT, "build", "icon.png"), pngs[pngs.length - 1].data);
 fs.writeFileSync(path.join(ROOT, "renderer", "assets", "icon.png"), pngs[pngs.length - 1].data);
-console.log("Generated build/icon.ico, build/icon.png, and renderer/assets/icon.png");
+console.log("Generated build/icon.ico, renderer/assets/icon.ico, build/icon.png, and renderer/assets/icon.png");
