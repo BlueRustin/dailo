@@ -12,7 +12,7 @@ const {
   recordSessionCompleted: engineRecordSessionCompleted,
   appendSessionLog: engineAppendSessionLog,
   tagSessionLog: engineTagSessionLog,
-  calculateXP: engineCalculateXP,
+  calculateFocusSummary: engineCalculateFocusSummary,
   parseTaskInput,
   formatDailyFocusMarkdown,
   reorderListItem,
@@ -220,6 +220,7 @@ const {
   broadcast: () => broadcast(),
   logLife,
   today,
+  isFocusing: () => Boolean(state.running && (state.mode !== "pomodoro" || state.phase === "focus")),
   onAppUsageTick: () => {
     if (dashWin && !dashWin.isDestroyed() && dashWin.isVisible()) {
       dashWin.webContents.send("state", buildBroadcastPayload());
@@ -292,7 +293,7 @@ function statePayload() {
     widgetSize,
     dock: { docked: dock.docked, y: dock.y, freeSize: dock.freeSize },
     sessionLogs: state.sessionLogs || [],
-    levelData: calculateXP()
+    streakData: getFocusSummary()
   });
 }
 
@@ -1801,7 +1802,7 @@ function buildBroadcastPayload() {
     storageStatus,
     updateInfo: updateManager.getState(),
     milestoneSummary: buildMilestonesView(),
-    levelData: calculateXP(),
+    streakData: getFocusSummary(),
     musicDir: MUSIC_DIR,
     coversDir: COVERS_DIR
   };
@@ -2214,8 +2215,8 @@ function openAnalytics() {
   }, 160);
 }
 
-function calculateXP() {
-  return engineCalculateXP(state, new Date());
+function getFocusSummary() {
+  return engineCalculateFocusSummary(state, new Date());
 }
 
 function toggleWidget() {

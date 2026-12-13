@@ -9,7 +9,7 @@ const {
   appendSessionLog,
   tagSessionLog,
   computeStreakFromHistory,
-  calculateXP,
+  calculateFocusSummary,
   parseTaskInput,
   formatDailyFocusMarkdown,
   reorderListItem,
@@ -144,7 +144,7 @@ test("computeStreakFromHistory enforces 20m/1-session threshold and 1-day grace 
   assert.equal(trivial.streak, 0);
 });
 
-test("calculateXP computes XP, level progression, and streak multipliers", () => {
+test("calculateFocusSummary computes streak, grace, and lifetime totals accurately", () => {
   const now = new Date(2026, 11, 11, 15, 0, 0);
   const st = makeBaseState(now);
   st.history = {
@@ -156,15 +156,14 @@ test("calculateXP computes XP, level progression, and streak multipliers", () =>
   };
   st.stats = { day: "2026-12-11", sessionsToday: 2, focusSecToday: 3600 };
 
-  const xpData = calculateXP(st, now);
-  assert.equal(xpData.xp, 500);
-  assert.equal(xpData.streak, 5);
-  assert.equal(xpData.mult, 3.0);
-  assert.equal(xpData.level, 2);
-  assert.equal(xpData.prevLvlXp, 300);
-  assert.equal(xpData.nextLvlXp, 900);
-  assert.equal(xpData.totalFocusSec, 18000);
-  assert.equal(xpData.totalSessions, 10);
+  const sum = calculateFocusSummary(st, now);
+  assert.equal(sum.streak, 5);
+  assert.equal(sum.bestStreak, 5);
+  assert.equal(sum.graceActive, false);
+  assert.equal(sum.totalFocusSec, 18000);
+  assert.equal(sum.totalSessions, 10);
+  assert.equal(sum.focusSecToday, 3600);
+  assert.equal(sum.sessionsToday, 2);
 });
 
 test("appendSessionLog ignores short blocks (<60s), records attribution, and caps at 2000 entries", () => {

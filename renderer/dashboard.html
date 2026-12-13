@@ -187,7 +187,7 @@
                   <path d="M12 5v14M5 12h14" />
                 </svg></button>
               <span class="rsep"></span>
-              <button class="mini" id="btnGear" title="Timer settings"><svg viewBox="0 0 24 24" fill="none"
+              <button class="mini" id="btnGear" title="Settings (Ctrl+3)"><svg viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3.2" />
                   <path
@@ -200,33 +200,6 @@
                 <span id="startLbl">Start</span>
               </button>
               <button class="dash-next-btn" id="btnDashNext" title="End session" style="display:none;">End</button>
-
-              <div class="pop" id="pop">
-                <h4>QUICK TIMER — MINUTES</h4>
-                <div class="pop-presets" id="popPresets">
-                  <button class="pop-preset-btn" data-p="25,5,15">25 / 5</button>
-                  <button class="pop-preset-btn" data-p="50,10,20">50 / 10</button>
-                  <button class="pop-preset-btn" data-p="90,20,30">90 / 20</button>
-                </div>
-                <div class="prow"><span>Focus</span><span class="step" data-k="focus"><button
-                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="prow"><span>Short break</span><span class="step" data-k="short"><button
-                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="prow"><span>Long break</span><span class="step" data-k="long"><button
-                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="prow"><span>Countdown</span><span class="step" data-k="countdown"><button
-                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="prow"><span>Clock</span><span class="csrow" id="csRow"><button
-                      data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button
-                      data-cs="text">Type</button><button data-cs="seg">LCD</button><button
-                      data-cs="mono">Chrono</button><button data-cs="ring">Dial</button></span></div>
-                <div class="prow"><span>Notifications</span><span class="tgl" id="tglNotify"></span></div>
-                <div class="prow"><span>Sound alerts</span><span class="tgl" id="tglSound"></span></div>
-                <button class="pop-more-btn" id="btnOpenFullSettings" type="button">
-                  <span>All Settings, Audio &amp; Backups</span>
-                  <span>→</span>
-                </button>
-              </div>
             </div>
           </div><!-- /workbox -->
 
@@ -452,6 +425,7 @@
                 <div class="set-row"><span>Focus duration</span><span class="step" data-k="focus"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
                 <div class="set-row"><span>Short break</span><span class="step" data-k="short"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
                 <div class="set-row"><span>Long break</span><span class="step" data-k="long"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="set-row"><span>Countdown</span><span class="step" data-k="countdown"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
                 <div class="set-row"><span>Long break after</span><span class="step"><button id="loopMinus">−</button><span class="v" style="min-width:70px" id="loopVal">4 Rounds</span><button id="loopPlus">+</button></span></div>
                 <div class="set-row" title="Daily target hours used for Analytics progress ring &amp; week bars"><span>Daily focus goal</span><span class="step"><button id="goalMinus">−</button><span class="v" style="min-width:56px" id="goalVal">4h / d</span><button id="goalPlus">+</button></span></div>
                 <div class="set-row" id="rowCurrentSess">
@@ -1087,7 +1061,7 @@
         const tk = dayKey(new Date());
         const th = h[tk];
         const msKey = JSON.stringify((s.milestoneSummary && s.milestoneSummary.nearest) || null);
-        const key = `${tk}|${sid}|${Object.keys(h).length}|${th ? th.sec + ":" + th.sessions : "0"}|${msKey}|${s.goal || 4}|${s.levelData ? s.levelData.streak : 0}`;
+        const key = `${tk}|${sid}|${Object.keys(h).length}|${th ? th.sec + ":" + th.sessions : "0"}|${msKey}|${s.goal || 4}|${s.streakData ? s.streakData.streak : 0}`;
         if (key === lastHistKey) return;
         lastHistKey = key;
         let sec = 0, sess = 0;
@@ -1232,7 +1206,6 @@
         const mpKey = `${s.mode}|${s.phase}|${s.clockStyle || "dots"}`;
         if (mpKey !== lastModePhaseKey) {
           lastModePhaseKey = mpKey;
-          $$("#csRow button").forEach(b => b.classList.toggle("sel", b.dataset.cs === (s.clockStyle || "dots")));
           $$("#setCsRow button").forEach(b => b.classList.toggle("sel", b.dataset.cs === (s.clockStyle || "dots")));
           $$("#modeTabs button").forEach(b => b.classList.toggle("on", b.dataset.m === s.mode));
           $$("#phaseTabs button").forEach(b => b.classList.toggle("on", b.dataset.p === s.phase));
@@ -1313,9 +1286,7 @@
         renderNotes(s);
         const isNotifyOn = !s.settings || s.settings.notify !== false;
         const isSoundOn = !s.settings || s.settings.sound !== false;
-        $("#tglNotify").classList.toggle("on", isNotifyOn);
         $("#setTglNotify")?.classList.toggle("on", isNotifyOn);
-        $("#tglSound").classList.toggle("on", isSoundOn);
         $("#setTglSound")?.classList.toggle("on", isSoundOn);
         if (typeof syncSettingsInputs === "function") syncSettingsInputs(s);
         const focusProf = s.settings?.soundProfileFocus || s.settings?.soundProfile || "zen";
@@ -1358,7 +1329,7 @@
         }
         if ($("#btnClearObsidian")) $("#btnClearObsidian").style.display = obsDir ? "" : "none";
         const curFocusM = Math.round((s.durations?.focus || 1500) / 60), curShortM = Math.round((s.durations?.short || 300) / 60);
-        $$("#popPresets .pop-preset-btn, #setPresets .pop-preset-btn").forEach(b => {
+        $$("#setPresets .pop-preset-btn").forEach(b => {
           const [pf, ps] = b.dataset.p.split(",").map(Number);
           b.classList.toggle("on", pf === curFocusM && ps === curShortM);
         });
@@ -1655,7 +1626,7 @@
         return cb;
       }
 
-      /* ---- settings popover ---- */
+      /* ---- settings controls ---- */
       function syncSteps(s) {
         $$(".step").forEach(st => {
           if (st.dataset.k && s.durations[st.dataset.k]) {
@@ -1665,16 +1636,9 @@
         if ($("#loopVal")) $("#loopVal").textContent = (s.loops || 4) + " Sessions";
         if ($("#popCurrentSess")) $("#popCurrentSess").textContent = `${s.session || 1} / ${s.loops || 4}`;
       }
-      $("#btnGear").addEventListener("click", (e) => { e.stopPropagation(); $("#pop").classList.toggle("open"); });
-      $("#csRow").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) api.cmd("setClockStyle", b.dataset.cs); });
+      $("#btnGear").addEventListener("click", (e) => { e.stopPropagation(); switchDashTab("settings"); });
       $("#setCsRow")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) api.cmd("setClockStyle", b.dataset.cs); });
       $("#btnTestQuickNote")?.addEventListener("click", () => api.ui("openQuickNote"));
-      $("#btnOpenFullSettings")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        $("#pop")?.classList.remove("open");
-        switchDashTab("settings");
-      });
-      document.addEventListener("click", (e) => { if (!e.target.closest("#pop") && !e.target.closest("#btnGear")) $("#pop").classList.remove("open"); });
       $$(".step button").forEach(b => b.addEventListener("click", () => {
         if (!cur) return;
         const st = b.closest(".step");
@@ -1721,10 +1685,6 @@
         e.stopPropagation();
         api.cmd("setSettings", { obsidianDir: "" });
       });
-      $$("#popPresets .pop-preset-btn").forEach(b => b.addEventListener("click", () => {
-        const [focus, short, long] = b.dataset.p.split(",").map(Number);
-        api.cmd("setDurations", { focus, short, long });
-      }));
 
       /* ---- direct edit ---- */
       let editingTime = false;
@@ -1784,9 +1744,7 @@
       });
       const toggleNotifySetting = () => api.cmd("setSettings", { notify: !(cur?.settings?.notify !== false) });
       const toggleSoundSetting = () => api.cmd("setSettings", { sound: !(cur?.settings?.sound !== false) });
-      $("#tglNotify").addEventListener("click", toggleNotifySetting);
       $("#setTglNotify")?.addEventListener("click", toggleNotifySetting);
-      $("#tglSound").addEventListener("click", toggleSoundSetting);
       $("#setTglSound")?.addEventListener("click", toggleSoundSetting);
 
       let lastSettingsSyncKey = "";
@@ -1983,7 +1941,7 @@
         const lines = [
           `## Dailo Daily Summary — ${tk}`,
           `- Focus time: **${hrs}h** (${mins}m across ${sess} session${sess === 1 ? "" : "s"})`,
-          `- Streak: ${cur.levelData?.streak || 0}d · Daily goal: ${cur.goal || 4}h`
+          `- Streak: ${cur.streakData?.streak || 0}d · Daily goal: ${cur.goal || 4}h`
         ];
         if (logsToday.length) {
           lines.push("- Sessions:");
@@ -2477,7 +2435,6 @@
       }
       function switchDashTab(tab) {
         const next = (tab === "analytics" || tab === "settings") ? tab : "focus";
-        $("#pop")?.classList.remove("open");
         $("#tmenu")?.classList.remove("open");
         if (next === dashTab && $(next === "focus" ? "#focusContent" : (next === "analytics" ? "#analyticsView" : "#settingsView"))?.classList.contains("active")) return;
         dashTab = next;
@@ -3350,7 +3307,7 @@
         if (e.key === "Escape" && $("#noteOverlay")?.classList.contains("open")) { closeNoteEditor(); e.preventDefault(); return; }
         if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         if (e.key === "Escape") {
-          $("#pop").classList.remove("open"); closeModal(); closeEditSessionModal(); closeDeleteSessionModal();
+          closeModal(); closeEditSessionModal(); closeDeleteSessionModal();
           $("#shortcutsOverlay")?.classList.remove("open");
           if (analyticsController && analyticsController.isConfirmOpen()) analyticsController.closeConfirm();
           $("#cmenu").classList.remove("open"); $("#tmenu").classList.remove("open");

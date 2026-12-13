@@ -1157,7 +1157,7 @@
       history,
       sessionLogs,
       appUsage,
-      levelData: { streak: 12, bestStreak: 26, graceActive: false }
+      streakData: { streak: 12, bestStreak: 26, graceActive: false }
     };
   }
 
@@ -1300,7 +1300,7 @@
           if (rawState && rawState.theme) sampleData.theme = rawState.theme;
           return sampleData;
         }
-        return rawState || { history: {}, sessionLogs: [], sessions: [], goal: 4, theme: "dark", levelData: { streak: 0, bestStreak: 0 } };
+        return rawState || { history: {}, sessionLogs: [], sessions: [], goal: 4, theme: "dark", streakData: { streak: 0, bestStreak: 0 } };
       }
 
       function getHistoryMap(st) {
@@ -1695,7 +1695,7 @@
         const targetSec = dayGoalSec * periodDays;
         const pct = targetSec > 0 ? Math.round((agg.sec / targetSec) * 100) : 0;
 
-        const lvl = st.levelData || {};
+        const lvl = st.streakData || {};
         const streak = lvl.streak || 0;
         const bestStreak = Math.max(streak, lvl.bestStreak || 0);
 
@@ -2134,7 +2134,7 @@
       }
 
       function renderAudit(st, hist, agg, dates) {
-        const lvl = st.levelData || {};
+        const lvl = st.streakData || {};
         const streak = lvl.streak || 0;
         const bestStreak = Math.max(streak, lvl.bestStreak || 0);
         const streakBadge = `
@@ -2391,7 +2391,7 @@
           st.activeSession || "", sampleMode ? "1" : "0",
           range, dayKey(anchorDate), sessionFilter, subjectFilter || "",
           heroMode, allocMode, flowMode, auditMode,
-          aggKey, logSig, st.levelData?.streak || 0
+          aggKey, logSig, st.streakData?.streak || 0
         ].join("#");
       }
 
