@@ -696,24 +696,23 @@
       border: 1px solid rgba(199, 215, 238, 0.2);
     }
 
-    /* Smooth Dual-Spline Area Trajectory Card (Image 1 Exact Twin) */
+    /* Smooth Dual-Spline Area Trajectory Card (Seamless Card Match — No Black Box) */
     .av-traj-wrap {
-      margin-top: 10px;
+      margin-top: 8px;
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-height: 170px;
     }
     .av-traj-canvas {
       position: relative;
       flex: 1 1 auto;
       min-height: 146px;
-      border-radius: 16px;
-      background-color: #111215;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      border-radius: 12px;
+      background-color: transparent;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
       background-size: 16px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.075);
       overflow: hidden;
     }
     .av-traj-svg {
@@ -725,9 +724,9 @@
     }
     .av-traj-ypills {
       position: absolute;
-      left: 10px;
-      top: 10px;
-      bottom: 10px;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -737,39 +736,44 @@
     .av-traj-ypill {
       padding: 2px 8px;
       border-radius: 99px;
-      background: rgba(29, 31, 37, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      font-size: 9.5px;
       font-weight: 600;
-      color: #C4C7D2;
+      color: #9DA2B0;
       font-variant-numeric: tabular-nums;
       width: fit-content;
     }
+    .av-traj-ypill.is-base {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.34);
+      color: #A7F3D0;
+    }
     .av-traj-float {
       position: absolute;
-      right: 12px;
-      top: 12px;
-      bottom: 12px;
+      right: 8px;
+      top: 10px;
+      bottom: 10px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
       z-index: 4;
     }
     .av-traj-callout {
       padding: 5px 11px;
       border-radius: 99px;
-      background: rgba(34, 37, 45, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(34, 36, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       display: flex;
       flex-direction: column;
       gap: 1px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
     .av-traj-callout small { font-size: 9px; font-weight: 600; color: #9DA1AE; letter-spacing: 0.03em; }
-    .av-traj-callout-v { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
+    .av-traj-callout-v { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
     .av-traj-dot-cur { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
     .av-traj-dot-cmp { width: 7px; height: 7px; border-radius: 50%; background: #E5E7EB; }
     .av-traj-xpills {
@@ -777,20 +781,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 0 4px;
+      padding: 2px 6px 0;
     }
     .av-traj-xpill {
-      padding: 3px 10px;
-      border-radius: 99px;
-      background: #141519;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 10px;
-      font-weight: 550;
-      color: #9A9DA8;
+      padding: 2px 4px;
+      border: 0;
+      background: transparent;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6F7482;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.13s ease;
+      transition: color 0.13s ease;
     }
-    .av-traj-xpill:hover, .av-traj-xpill.on { background: #262932; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.14); }
+    .av-traj-xpill:hover { color: #D4D7E0; }
+    .av-traj-xpill.on { color: #F4F5F8; }
 
     /* Focus Intelligence Ice Blue Card (Image 2 Exact Twin) */
     .av-intel-seg {
@@ -930,13 +937,14 @@
     .av-brk-bar { height: 1.5px; width: 100%; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
     .av-brk-bar > i { display: block; height: 100%; background: var(--av-ice); border-radius: 99px; transition: width 0.32s ease; }
 
-    /* 24-Hour Day Timeline + Minimalist Session Log */
+    /* 24-Hour Day Timeline + Precision Segment Rail */
     .av-tl-bar {
       position: relative;
-      height: 24px;
-      background: #131417;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 99px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.024);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      border-radius: 9px;
       margin-top: 10px;
       overflow: hidden;
       flex: 0 0 auto;
@@ -949,26 +957,59 @@
       background: rgba(255, 255, 255, 0.06);
       pointer-events: none;
     }
+    .av-tl-tick.minor {
+      top: auto;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .av-tl-now {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 1.5px;
+      background: rgba(199, 215, 238, 0.48);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .av-tl-now::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1.75px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #C7D7EE;
+    }
     .av-tl-blk {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      border-radius: 99px;
-      background: #9AA0AE;
+      top: 5px;
+      bottom: 5px;
+      min-width: 5px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #647084, #4E586B);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 3px rgba(0, 0, 0, 0.35);
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      z-index: 1;
     }
-    .av-tl-blk:hover { filter: brightness(1.14); transform: scaleY(1.1); }
-    .av-tl-blk.r-deep { background: var(--av-ice); }
-    .av-tl-blk.r-good { background: #9AA0AE; }
-    .av-tl-blk.r-distracted { background: #F59E0B; }
-    .av-tl-blk.is-part { background: repeating-linear-gradient(135deg, #526B94 0 3px, #25272D 3px 6px); }
+    .av-tl-blk:hover { filter: brightness(1.16); transform: scaleY(1.1); }
+    .av-tl-blk.r-deep { background: linear-gradient(180deg, #E2EEFC, #B5CBE9); }
+    .av-tl-blk.r-good { background: linear-gradient(180deg, #B2B8C4, #878E9C); }
+    .av-tl-blk.r-distracted { background: linear-gradient(180deg, #FBBF24, #D97706); }
+    .av-tl-blk.is-part {
+      background: rgba(148, 163, 184, 0.2);
+      border: 1px dashed rgba(199, 215, 238, 0.45);
+      box-shadow: none;
+    }
     .av-tl-axis {
       display: flex;
       justify-content: space-between;
       font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       font-variant-numeric: tabular-nums;
-      color: #8E919B;
+      color: #777B87;
       margin-top: 5px;
       flex: 0 0 auto;
     }
@@ -1906,9 +1947,12 @@
             const p2 = pts[i + 1];
             const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
             const c1x = p1.x + (p2.x - p0.x) / 6;
-            const c1y = Math.max(8, Math.min(closeToY || 140, p1.y + (p2.y - p0.y) / 6));
+            const segLo = Math.min(p1.y, p2.y), segHi = Math.max(p1.y, p2.y);
+            const rawC1y = p1.y + (p2.y - p0.y) / 6;
+            const c1y = Math.max(8, Math.min(closeToY || 140, closeToY !== null || p2.y <= p1.y ? Math.max(segLo, Math.min(segHi, rawC1y)) : rawC1y));
             const c2x = p2.x - (p3.x - p1.x) / 6;
-            const c2y = Math.max(8, Math.min(closeToY || 140, p2.y - (p3.y - p1.y) / 6));
+            const rawC2y = p2.y - (p3.y - p1.y) / 6;
+            const c2y = Math.max(8, Math.min(closeToY || 140, closeToY !== null || p2.y <= p1.y ? Math.max(segLo, Math.min(segHi, rawC2y)) : rawC2y));
             d += ` C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
           }
           if (closeToY !== null) {
@@ -1924,6 +1968,7 @@
         let cmpLabel = "Prior";
         let trajNum = `${(agg.sec / 3600).toFixed(1)}h`;
         let trajSub = m.deltaPct !== null ? `${m.deltaPct >= 0 ? "+" : ""}${m.deltaPct}% vs prior` : `${wsName} · ${agg.sessions || compCount} pomos`;
+        let trajDelta = m.deltaPct;
 
         if (advTelemetryMode === "hourly") {
           curLabel = "Deep / Focus";
@@ -1959,7 +2004,9 @@
           const bucketCount = advTelemetryMode === "30d" ? 15 : winDays;
           const curPts = [];
           const cmpPts = [];
-          let winTotal = 0;
+          let winTotal = 0, cmpTotal = 0;
+          curLabel = "Focus Hours";
+          cmpLabel = "Prior Window";
           for (let i = bucketCount - 1; i >= 0; i--) {
             const d = addDays(end, -(i * step));
             const dPrev = addDays(d, -winDays);
@@ -1969,13 +2016,15 @@
               pSec += hist[dayKey(addDays(dPrev, -k))]?.sec || 0;
             }
             winTotal += sec;
-            curPts.push({ lbl: step === 1 && winDays <= 7 ? DAYS_SHORT[d.getDay()] : `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`, val: sec, dk: dayKey(d) });
-            cmpPts.push({ val: pSec });
+            cmpTotal += pSec;
+            curPts.push({ lbl: step === 1 && winDays <= 7 ? DAYS_SHORT[d.getDay()] : `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`, val: winTotal, stepVal: sec, dk: dayKey(d) });
+            cmpPts.push({ val: cmpTotal, stepVal: pSec });
           }
           seriesCur = curPts;
           seriesCmp = cmpPts;
           trajNum = `${(winTotal / 3600).toFixed(1)}h`;
-          trajSub = `${winDays}-day spline vs prior ${winDays}d`;
+          trajDelta = cmpTotal > 0 ? Math.round(((winTotal - cmpTotal) / cmpTotal) * 100) : null;
+          trajSub = `${winDays}-day cumulative vs prior ${winDays}d`;
         }
 
         const svgW = 540, svgH = 148, padL = 56, padR = 128, padT = 16, padB = 14;
@@ -2150,8 +2199,11 @@
         }
         const tl = engine && engine.buildDayTimelineBlocks ? engine.buildDayTimelineBlocks(tlLogs, tlDk, 4, true) : null;
         const blks = tl ? tl.mergedBlocks : [];
-        const tlTicksHtml = [25, 50, 75].map(p => `<i class="av-tl-tick" style="left:${p}%"></i>`).join("");
-        const tlBarHtml = `<div class="av-tl-bar">${tlTicksHtml}${blks.map(b => {
+        const tlTicksHtml = [25, 50, 75].map(p => `<i class="av-tl-tick" style="left:${p}%"></i>`).join("")
+          + [8.33, 16.66, 33.33, 41.66, 58.33, 66.66, 83.33, 91.66].map(p => `<i class="av-tl-tick minor" style="left:${p}%"></i>`).join("");
+        const nowPct = tlDk === dayKey(today) ? ((today.getHours() * 60 + today.getMinutes()) / 1440) * 100 : -1;
+        const tlNowHtml = nowPct >= 0 ? `<i class="av-tl-now" style="left:${nowPct.toFixed(2)}%" title="Current time"></i>` : "";
+        const tlBarHtml = `<div class="av-tl-bar">${tlTicksHtml}${tlNowHtml}${blks.map(b => {
             const cls = b.completed === false ? "is-part" : (b.rating ? `r-${b.rating}` : "");
             const lbl = [b.subject, b.taskTitle].filter(Boolean).join(" · ") || "Focus";
             const clickId = (b.ids && b.ids[0]) || b.id || "";
@@ -2207,11 +2259,11 @@
                 <div class="av-a-num">${esc(trajNum)}</div>
                 <div class="av-a-sub">${esc(trajSub)}</div>
               </div>
-              <span class="av-a-chip">${m.deltaPct !== null ? `${m.deltaPct >= 0 ? "↗ +" : "↘ "}${m.deltaPct}% vs prior` : `Goal ${goalHours}h/d`}</span>
+              <span class="av-a-chip">${trajDelta !== null ? `${trajDelta >= 0 ? "↗ +" : "↘ "}${trajDelta}% vs prior` : `Goal ${goalHours}h/d`}</span>
             </div>
             <div class="av-traj-wrap">
               <div class="av-traj-canvas" id="avTrajCanvas">
-                <div class="av-traj-ypills">${yTicks.map(t => `<span class="av-traj-ypill">${t}</span>`).join("")}</div>
+                <div class="av-traj-ypills">${yTicks.map((t, i) => `<span class="av-traj-ypill${i === yTicks.length - 1 ? " is-base" : ""}">${t}</span>`).join("")}</div>
                 <div class="av-traj-float">
                   <div class="av-traj-callout">
                     <small id="avCalloutCurLbl">${esc(curLabel)}</small>
@@ -2229,16 +2281,23 @@
                       <stop offset="55%" stop-color="#38BDF8"/>
                       <stop offset="100%" stop-color="#60A5FA"/>
                     </linearGradient>
+                    <linearGradient id="avHatchFadeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                    </linearGradient>
+                    <mask id="avHatchMask">
+                      <rect x="0" y="0" width="${svgW}" height="${svgH}" fill="url(#avHatchFadeGrad)"/>
+                    </mask>
                     <pattern id="avHatch" width="8" height="8" patternTransform="rotate(42 0 0)" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.085)" stroke-width="2.2"/>
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
                     </pattern>
                   </defs>
-                  <path d="${curArea}" fill="url(#avHatch)"/>
-                  <path d="${cmpLine}" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round"/>
-                  <path d="${curLine}" fill="none" stroke="url(#avSplineGrad)" stroke-width="2.8" stroke-linecap="round"/>
-                  <line id="avCrossHair" x1="${axPt.x.toFixed(1)}" y1="${padT}" x2="${axPt.x.toFixed(1)}" y2="${baseY}" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                  <circle id="avCrossCmp" cx="${pxPt.x.toFixed(1)}" cy="${pxPt.y.toFixed(1)}" r="3.5" fill="#E5E7EB" stroke="#111215" stroke-width="1.5"/>
-                  <circle id="avCrossCur" cx="${axPt.x.toFixed(1)}" cy="${axPt.y.toFixed(1)}" r="4.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <path d="${curArea}" fill="url(#avHatch)" mask="url(#avHatchMask)"/>
+                  <path d="${cmpLine}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="${curLine}" fill="none" stroke="url(#avSplineGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <line id="avCrossHair" x1="${axPt.x.toFixed(1)}" y1="${padT}" x2="${axPt.x.toFixed(1)}" y2="${baseY}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                  <circle id="avCrossCmp" cx="${pxPt.x.toFixed(1)}" cy="${pxPt.y.toFixed(1)}" r="3.2" fill="#E5E7EB" stroke="#1B1C1E" stroke-width="1.5"/>
+                  <circle id="avCrossCur" cx="${axPt.x.toFixed(1)}" cy="${axPt.y.toFixed(1)}" r="4.2" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
                 </svg>
               </div>
               <div class="av-traj-xpills">${xPillIndices.map((idx, i) => `<button class="av-traj-xpill${i === xPillIndices.length - 1 ? " on" : ""}" data-jump="${esc(seriesCur[idx]?.dk || "")}">${esc(seriesCur[idx]?.lbl || "")}</button>`).join("")}</div>

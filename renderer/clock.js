@@ -95,89 +95,95 @@ window.DailoClock = (function () {
       return ctx;
     }
 
-    if (style === "split") {
-      const card = el("div", "split-clock");
-      const left = el("div", "split-left");
-      const lbl = el("span", "split-lbl", "Timer");
-      const tm = el("div", "split-time", "25:00");
-      const pill = el("span", "split-pill", "Ready");
-      left.appendChild(lbl); left.appendChild(tm); left.appendChild(pill);
-
-      const right = el("div", "split-right");
-      const svg = document.createElementNS(SVGNS, "svg");
-      svg.setAttribute("viewBox", "0 0 80 80");
-      svg.setAttribute("class", "split-svg");
-      const trk = document.createElementNS(SVGNS, "circle");
-      trk.setAttribute("cx", "40"); trk.setAttribute("cy", "40"); trk.setAttribute("r", "31");
-      trk.setAttribute("class", "split-track");
-      const arc = document.createElementNS(SVGNS, "circle");
-      arc.setAttribute("cx", "40"); arc.setAttribute("cy", "40"); arc.setAttribute("r", "31");
-      arc.setAttribute("class", "split-arc");
-      const circ = 2 * Math.PI * 31;
-      arc.style.strokeDasharray = circ.toFixed(2);
-      arc.style.strokeDashoffset = "0";
-      svg.appendChild(trk); svg.appendChild(arc);
-
-      const glyph = el("div", "split-glyph");
-      glyph.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg>`;
-      right.appendChild(svg);
-      right.appendChild(glyph);
-      card.appendChild(left);
-      card.appendChild(right);
-      host.appendChild(card);
-
-      ctx.splitTime = tm;
-      ctx.splitPill = pill;
-      ctx.splitArc = arc;
-      ctx.splitCirc = circ;
-      ctx.splitGlyph = glyph;
-      return ctx;
-    }
-
-    if (style === "meter") {
-      const card = el("div", "meter-clock");
-      const top = el("div", "meter-top");
-      const pctWrap = el("div", "meter-pct-wrap");
-      pctWrap.innerHTML = `<span class="meter-bolt">⚡</span><span class="meter-pct">100%</span>`;
-      const tm = el("div", "meter-rem", "25:00 left");
-      top.appendChild(pctWrap); top.appendChild(tm);
-
-      const scale = el("div", "meter-scale");
-      scale.innerHTML = `<span>0</span><span>50</span><span>100</span>`;
-      const bar = el("div", "meter-bar");
-      const fill = el("div", "meter-fill");
-      bar.appendChild(fill);
-      card.appendChild(top); card.appendChild(scale); card.appendChild(bar);
-      host.appendChild(card);
-
-      ctx.meterPct = pctWrap.querySelector(".meter-pct");
-      ctx.meterRem = tm;
-      ctx.meterFill = fill;
-      return ctx;
-    }
-
     if (style === "ticks") {
-      const card = el("div", "ticks-clock");
-      const top = el("div", "ticks-top");
-      const tm = el("span", "ticks-time", "25:00");
-      const pill = el("span", "ticks-pill", "100%");
-      const sub = el("span", "ticks-sub", "remaining");
-      top.appendChild(tm); top.appendChild(pill); top.appendChild(sub);
+      const card = el("div", "ticks-card");
+      const head = el("div", "ticks-head");
+      const left = el("div", "ticks-head-l");
+      const pctEl = el("span", "ticks-pct", "0%");
+      const pill = el("span", "ticks-pill");
+      pill.innerHTML = `<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M2 2H8V8" stroke="currentColor" fill="none" stroke-width="1.3"/></svg>`;
+      const remEl = el("span", "ticks-rem", "25:00");
+      pill.appendChild(remEl);
+      left.appendChild(pctEl);
+      left.appendChild(pill);
 
-      const row = el("div", "ticks-bars");
-      const bars = [];
-      for (let i = 0; i < 24; i++) {
-        const b = el("span", "tick-seg");
-        row.appendChild(b);
-        bars.push(b);
+      const sub = el("span", "ticks-sub", "paused");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ticks-replay";
+      btn.title = "Replay animation";
+      btn.setAttribute("aria-label", "Replay progress animation");
+      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1.5 7"/></svg>`;
+
+      head.appendChild(left);
+      head.appendChild(sub);
+      head.appendChild(btn);
+
+      const bar = el("div", "ticks-bar");
+      bar.setAttribute("role", "progressbar");
+      bar.setAttribute("aria-label", "Session progress");
+      const segments = [];
+      for (let i = 0; i < 33; i++) {
+        const seg = document.createElement("i");
+        bar.appendChild(seg);
+        segments.push(seg);
       }
-      card.appendChild(top); card.appendChild(row);
+      card.appendChild(head);
+      card.appendChild(bar);
       host.appendChild(card);
 
-      ctx.ticksTime = tm;
-      ctx.ticksPill = pill;
+      ctx.ticksPct = pctEl;
+      ctx.ticksRem = remEl;
       ctx.ticksSub = sub;
-      ctx.tickBars = bars;
+      ctx.ticksBar = bar;
+      ctx.tickSegments = segments;
+      ctx.tickCur = null;
+      ctx.tickTarget = 0;
+      ctx.tickFrame = null;
+
+      ctx.applyTickLight = (val) => {
+        ctx.tickCur = val;
+        pctEl.textContent = Math.round(val) + "%";
+        const edge = val * segments.length / 100;
+        for (let i = 0; i < segments.length; i++) {
+          const light = Math.min(1, Math.max(0, edge - i));
+          segments[i].style.setProperty("--light", (light * light * (3 - 2 * light)).toFixed(3));
+        }
+      };
+
+      ctx.tweenTick = (toPct, duration = 700, fromOverride = null) => {
+        if (ctx.tickFrame) cancelAnimationFrame(ctx.tickFrame);
+        const target = Math.max(0, Math.min(100, toPct));
+        const from = fromOverride !== null ? fromOverride : (ctx.tickCur ?? 0);
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || !(duration > 0) || Math.abs(from - target) < 0.05) {
+          ctx.applyTickLight(target);
+          return;
+        }
+        let start = null;
+        const step = (now) => {
+          if (start === null) start = now;
+          const t = Math.min(1, (now - start) / duration);
+          const eased = t * t * (3 - 2 * t);
+          ctx.applyTickLight(from + (target - from) * eased);
+          if (t < 1 && !reduced) ctx.tickFrame = requestAnimationFrame(step);
+          else ctx.tickFrame = null;
+        };
+        ctx.tickFrame = requestAnimationFrame(step);
+      };
+
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const tVal = ctx.tickTarget || 0;
+        if (tVal < 3) {
+          ctx.applyTickLight(0);
+          ctx.tweenTick(100, 650, 0);
+          setTimeout(() => { if (ctx.tickTarget < 3) ctx.tweenTick(ctx.tickTarget, 450, 100); }, 700);
+        } else {
+          ctx.applyTickLight(0);
+          ctx.tweenTick(tVal, 1100, 0);
+        }
+      });
       return ctx;
     }
 
@@ -275,34 +281,20 @@ window.DailoClock = (function () {
       ctx.ringArc.style.strokeDashoffset = offset.toFixed(2);
       return;
     }
-    if (ctx.style === "split") {
-      ctx.splitTime.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
-      ctx.splitPill.textContent = running ? "Running" : (isNeg ? "Overtime" : "Paused");
-      ctx.host.classList.toggle("run", !!running);
-      const frac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : 1;
-      ctx.splitArc.style.strokeDashoffset = (ctx.splitCirc * (1 - frac)).toFixed(2);
-      ctx.splitGlyph.innerHTML = running
-        ? `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>`
-        : `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg>`;
-      return;
-    }
-    if (ctx.style === "meter") {
-      const doneFrac = totalSec > 0 ? Math.max(0, Math.min(1, 1 - (sec / totalSec))) : ((sec % 3600) / 3600);
-      const pct = totalSec > 0 ? Math.round(doneFrac * 100) : Math.min(100, Math.round((sec / 3600) * 100));
-      ctx.meterPct.textContent = `${pct}%`;
-      ctx.meterRem.textContent = `${str.slice(0, 2)}:${str.slice(2, 4)} ${totalSec > 0 ? "left" : ""}`.trim();
-      ctx.meterFill.style.width = `${Math.max(4, pct)}%`;
-      ctx.host.classList.toggle("run", !!running);
-      return;
-    }
     if (ctx.style === "ticks") {
-      const remFrac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : ((sec % 3600) / 3600);
-      const pct = Math.round(remFrac * 100);
-      ctx.ticksTime.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
-      ctx.ticksPill.textContent = `${pct}%`;
-      ctx.ticksSub.textContent = running ? "live" : (isNeg ? "overtime" : "paused");
-      const litCount = totalSec > 0 ? Math.round(remFrac * ctx.tickBars.length) : Math.max(1, Math.round(remFrac * ctx.tickBars.length));
-      ctx.tickBars.forEach((b, idx) => b.classList.toggle("on", idx < litCount));
+      const doneFrac = totalSec > 0 ? Math.max(0, Math.min(1, 1 - (sec / totalSec))) : ((sec % 3600) / 3600);
+      const pct = doneFrac * 100;
+      ctx.ticksRem.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
+      ctx.ticksSub.textContent = isNeg ? "overtime" : (running ? "in flow" : (totalSec > 0 ? "remaining" : "elapsed"));
+      ctx.ticksBar.setAttribute("aria-valuenow", String(Math.round(pct)));
+      ctx.tickTarget = pct;
+      if (ctx.tickCur === null) {
+        ctx.tweenTick(pct, pct > 2 ? 950 : 0, 0);
+      } else if (Math.abs(pct - ctx.tickCur) > 6) {
+        ctx.tweenTick(pct, 600);
+      } else if (!ctx.tickFrame) {
+        ctx.applyTickLight(pct);
+      }
       ctx.host.classList.toggle("run", !!running);
       return;
     }

@@ -32,7 +32,7 @@ const USER_DATA_DIR = process.env.DAILO_USER_DATA_DIR
   : path.join(app.getPath("appData"), "rudi");
 app.setPath("userData", USER_DATA_DIR);
 app.name = "Dailo";
-app.setAppUserModelId("Dailo");
+app.setAppUserModelId("com.dailo.app");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 
 const { logCrash, logLife } = initProcessLogging(USER_DATA_DIR);
@@ -335,7 +335,8 @@ function applyRecoveredPayload(rawInput) {
     if (!widgetSize.w || widgetSize.w < 160 || widgetSize.w > 650) widgetSize.w = WIDGET_W;
     if (!widgetSize.h || widgetSize.h < 90 || widgetSize.h > 1000) widgetSize.h = WIDGET_H;
   }
-  if (raw.clockStyle) state.clockStyle = raw.clockStyle;
+  const ALLOWED_CLOCKS = ["dots", "flip", "text", "seg", "mono", "ring", "ticks"];
+  state.clockStyle = (raw.clockStyle && ALLOWED_CLOCKS.includes(raw.clockStyle)) ? raw.clockStyle : "dots";
   if (raw.dock) {
     Object.assign(dock, raw.dock);
     if (dock.freeSize) {
@@ -343,7 +344,10 @@ function applyRecoveredPayload(rawInput) {
       if (!dock.freeSize.h || dock.freeSize.h < 90 || dock.freeSize.h > 1000) dock.freeSize.h = WIDGET_H;
     }
   }
-  if (raw.settings) Object.assign(state.settings, raw.settings);
+  if (raw.settings) {
+    Object.assign(state.settings, raw.settings);
+    delete state.settings.customIcon;
+  }
   if (raw.loops >= 2 && raw.loops <= 8) state.loops = raw.loops;
   if (Array.isArray(raw.notes)) state.notes = raw.notes;
   if (Array.isArray(raw.noteFolders)) state.noteFolders = raw.noteFolders;
@@ -1133,7 +1137,7 @@ const cmds = {
     }
   },
   setTheme() { state.theme = "dark"; },
-  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ring", "split", "meter", "ticks"].includes(v)) state.clockStyle = v; },
+  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ring", "ticks"].includes(v)) state.clockStyle = v; },
   setSettings(o) {
     if (!o) return;
     if (!state.settings) state.settings = {};
@@ -1929,25 +1933,27 @@ function updateTray() {
     const prog = state.running && total ? Math.min(1, 1 - state.remaining / total) : 0;
     if (++trayIconTick % 10 === 0 || lastTrayRunning !== state.running) {
       lastTrayRunning = state.running;
-      if (state.settings && state.settings.customIcon && fs.existsSync(state.settings.customIcon)) {
-        try { tray.setImage(nativeImage.createFromPath(state.settings.customIcon)); } catch (e) { }
-      } else {
-        tray.setImage(nativeImage.createFromBuffer(trayPng(prog)));
-      }
+      tray.setImage(nativeImage.createFromBuffer(trayPng(prog)));
     }
   } catch (e) { /* tray gone */ }
+}
+function getWindowIconPath() {
+  const ico = path.join(__dirname, "build", "icon.ico");
+  const png = path.join(__dirname, "renderer", "assets", "icon.png");
+  if (process.platform === "win32" && fs.existsSync(ico)) return ico;
+  if (fs.existsSync(png)) return png;
+  return undefined;
 }
 function applyAppIcon() {
   logLife("applyAppIcon called");
   try {
-    const customPath = state.settings && state.settings.customIcon;
-    const defaultIcon = path.join(__dirname, "renderer", "assets", "icon.png");
-    const iconPath = (customPath && fs.existsSync(customPath)) ? customPath : (fs.existsSync(defaultIcon) ? defaultIcon : null);
+    const iconPath = getWindowIconPath();
     if (!iconPath) return;
     const img = nativeImage.createFromPath(iconPath);
     if (img.isEmpty()) return;
     if (dashWin && !dashWin.isDestroyed()) dashWin.setIcon(img);
     if (widgetWin && !widgetWin.isDestroyed()) widgetWin.setIcon(img);
+    if (quickNoteWin && !quickNoteWin.isDestroyed()) quickNoteWin.setIcon(img);
     logLife("applyAppIcon completed successfully");
   } catch (e) { logLife("applyAppIcon error: " + e.message); }
 }
@@ -2067,6 +2073,7 @@ function toggleQuickNote() {
   }
   quickNoteWin = new BrowserWindow({
     width: 500, height: 350,
+    icon: getWindowIconPath(),
     frame: false, transparent: true, resizable: false,
     alwaysOnTop: true, skipTaskbar: true, hasShadow: false,
     show: false, center: true,
@@ -2109,6 +2116,7 @@ function createWidget() {
   widgetWin = new BrowserWindow({
     width: initW,
     height: initH,
+    icon: getWindowIconPath(),
     useContentSize: true,
     frame: false,
     transparent: true,
@@ -2237,6 +2245,7 @@ function openDashboard() {
   dashWin = new BrowserWindow({
     width: dw,
     height: dh,
+    icon: getWindowIconPath(),
     minWidth: Math.min(1080, wa.width - 30),
     minHeight: Math.min(680, wa.height - 30),
     frame: false,
