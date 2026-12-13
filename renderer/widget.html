@@ -1,0 +1,1912 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' data: file:; font-src 'self'; connect-src 'none';">
+<title>Dailo</title>
+<link rel="stylesheet" href="clock.css">
+<style>
+/* ================= tokens ================= */
+@font-face{
+  font-family:"InterVar";
+  src:url("assets/fonts/InterVariable.woff2") format("woff2-variations");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+:root{
+  --font:"InterVar","Segoe UI Variable Text","Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  /* aura ring — corner-mapped like the reference:
+     top-right pale yellow-green, top-left light blue, bottom vivid blue */
+  --aura:conic-gradient(from 0deg at 50% 50%,
+    #E7E9D0 0deg,
+    #DDE3BE 42deg,
+    #AFC7BE 76deg,
+    #5E9AE0 118deg,
+    #1660DF 158deg,
+    #0947D8 180deg,
+    #0E51DC 202deg,
+    #2F7BE0 242deg,
+    #6FA6E4 288deg,
+    #A9C8E8 324deg,
+    #E7E9D0 360deg);
+}
+html[data-theme="dark"]{
+  --accent:#1965E0; --panel2:#2C2C30;
+  --card:#1A1A1C; --elev:#242427; --elev2:#2C2C30;
+  --ink:#F4F4F5; --ink2:#A6A7AC; --ink3:#6B6C72;
+  --tile:linear-gradient(180deg,#2B2B2F,#222226); --tile-br:rgba(255,255,255,.14);
+  --tile-inset:0 2px 6px -2px rgba(0,0,0,.5);
+  --screen:#1C1C1F;
+  --screen-sh:inset 0 2px 4px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.03);
+  --dot-on:#FAFAFA; --dot-off:#34353A;
+  --dot-glow:0 0 4px rgba(250,250,252,.45);
+  --btn-bg:#242427; --btn-br:transparent;
+  --chip-br:#3A3B40;
+  --loop-br:#46474D; --loop-ink:#E8E8EA;
+  --ring:rgba(255,255,255,.95); --play:#2A2A2E; --play-ink:#FFFFFF;
+  --play-grad:linear-gradient(180deg,#35353A,#26262A);
+  --play-glow:none;
+  --card-grad:linear-gradient(180deg,#1C1C1F,#18181B);
+  --card-br:rgba(255,255,255,.08);
+  --card-shadow:0 10px 24px -12px rgba(0,0,0,.55), 0 2px 8px -5px rgba(0,0,0,.4);
+  --grain:.05;
+  --flip-line:rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --accent:#1965E0; --panel2:#ECEDEF;
+  --card:#FFFFFF; --elev:#F4F5F7; --elev2:#ECEDEF;
+  --ink:#1B1B18; --ink2:#6E7076; --ink3:#A6A7AC;
+  --tile:linear-gradient(180deg,#FCFCFD,#F2F3F5); --tile-br:#E3E4E8;
+  --tile-inset:0 2px 5px -2px rgba(20,22,30,.12);
+  --screen:#EEEFF2;
+  --screen-sh:inset 0 1.5px 3px rgba(20,22,30,.08);
+  --dot-on:#212227; --dot-off:#D9DBE0;
+  --dot-glow:0 0 2px rgba(27,27,24,.25);
+  --btn-bg:#FBFBFC; --btn-br:#E5E6EA;
+  --chip-br:#DCDDE1;
+  --loop-br:#A9C6F2; --loop-ink:#1965E0;
+  --ring:rgba(23,23,26,.85); --play:#17171A; --play-ink:#FFFFFF;
+  --play-grad:linear-gradient(180deg,#232325,#101012);
+  --play-glow:none;
+  --card-grad:linear-gradient(180deg,#FFFFFF,#FAFAFB);
+  --card-br:#E9EAEC;
+  --card-shadow:0 10px 22px -12px rgba(23,25,35,.3), 0 2px 8px -5px rgba(23,25,35,.14);
+  --grain:.03;
+  --flip-line:rgba(20,22,30,.14);
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent;overflow:hidden}
+body{
+  font-family:var(--font);color:var(--ink);
+  -webkit-font-smoothing:antialiased;letter-spacing:-0.008em;
+  -webkit-user-select:none;user-select:none;cursor:default;
+}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;-webkit-app-region:no-drag;padding:0}
+svg{display:block}
+
+/* ================= shell / aura ================= */
+.shell{padding:24px;width:max-content}
+.aura{
+  position:relative;border-radius:24px;
+  -webkit-app-region:drag;
+}
+.card{
+  width:346px;position:relative;
+  background:var(--card-grad);border-radius:24px;padding:16px 16px 14px;
+  border:1px solid var(--card-br);
+  box-shadow:var(--card-shadow);
+  -webkit-app-region:drag;
+}
+/* Grab the visible card border instead of the transparent window margin */
+.resize-grip{position:absolute;z-index:50;-webkit-app-region:no-drag;touch-action:none}
+.resize-grip.e{right:-10px;top:24px;bottom:24px;width:18px;cursor:ew-resize}
+.resize-grip.s{bottom:-10px;left:24px;right:24px;height:18px;cursor:ns-resize}
+.resize-grip.se{right:-8px;bottom:-8px;width:28px;height:28px;cursor:nwse-resize}
+.resize-grip.se::after{
+  content:"";position:absolute;right:10px;bottom:10px;width:8px;height:8px;
+  border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);
+  border-radius:0 0 3px 0;opacity:.35;transition:opacity .15s, border-color .15s;
+}
+.resize-grip.se:hover::after{opacity:1;border-color:var(--accent)}
+body.docked .resize-grip{display:none}
+
+/* film-grain texture — barely-there, kills the "flat digital" feel */
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>") repeat;
+  opacity:var(--grain);
+}
+
+/* ================= header ================= */
+.head{display:flex;align-items:center;justify-content:space-between;height:22px}
+.title{
+  display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:-.01em;
+  cursor:pointer;-webkit-app-region:no-drag;user-select:none;transition:opacity .15s ease;
+}
+.title:hover{opacity:.75}
+.title .ic{width:16px;height:16px}
+.hbs{display:flex;align-items:center;gap:2px}
+.hb{
+  width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  color:var(--ink3);opacity:.35;transition:opacity .16s,background .14s;
+}
+.card:hover .hb,.hb:hover{opacity:1}
+.hb:hover{background:var(--elev);color:var(--ink2)}
+.hb svg{width:13px;height:13px}
+
+/* ================= task / subject selector ================= */
+/* ================= task / subject selector ================= */
+.task, .task * { -webkit-app-region: no-drag; }
+.task {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
+  color: var(--ink); font-size: 12px; font-weight: 600; position: relative;
+  cursor: pointer; padding: 4.5px 10px;
+  background: var(--elev); border: 1px solid var(--btn-br); border-radius: 9px;
+  transition: background 0.14s ease, border-color 0.14s ease; max-width: 100%;
+}
+.task:hover {
+  background: var(--elev2); border-color: var(--chip-br);
+}
+.task:active { background: var(--elev); }
+.task .tic { width: 13px; height: 13px; color: var(--accent); flex: 0 0 auto; }
+.task span#taskName {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;
+}
+.task .tcount {
+  font-size: 9.5px; font-weight: 600; color: var(--ink3); background: var(--card);
+  padding: 1px 6px; border-radius: 6px; border: 1px solid var(--btn-br);
+  font-variant-numeric: tabular-nums;
+}
+.task .tchev {
+  width: 11px; height: 11px; color: var(--ink3); transition: transform 0.2s ease; flex: 0 0 auto;
+}
+.task.open .tchev {
+  transform: rotate(180deg);
+}
+
+/* ---------- task picker dropdown ---------- */
+.cmenu, .cmenu * { -webkit-app-region: no-drag; }
+.cmenu {
+  position: absolute; top: 76px; left: 16px; background: var(--card);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-br); border-radius: 13px;
+  box-shadow: 0 16px 36px -6px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+  padding: 6px; display: none; z-index: 9999; min-width: 220px; max-width: 314px;
+  max-height: 230px; overflow-y: auto;
+}
+.cmenu.open { display: block; }
+.cmi {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 8px; font-size: 11.5px; cursor: pointer;
+  color: var(--ink2); transition: background 0.12s ease, color 0.12s ease;
+}
+.cmi:hover { background: var(--elev2); color: var(--ink); }
+.cmi.on { color: var(--accent); font-weight: 600; background: rgba(37, 99, 235, 0.08); }
+.cmi.new { border-top: 1px solid var(--card-br); margin-top: 4px; color: var(--accent); font-weight: 600; }
+.cmi input {
+  flex: 1; background: var(--card); border: 1px solid var(--accent); border-radius: 6px;
+  font-family: var(--font); font-size: 11px; color: var(--ink); padding: 3px 8px; outline: none; min-width: 0;
+}
+.tdel { cursor: pointer; color: var(--ink3); padding: 2px 4px; border-radius: 4px; }
+.tdel:hover { color: #E5484D; background: rgba(229,72,77,0.1); }
+
+/* ================= dot matrix ================= */
+.timer, .timer * { -webkit-app-region: no-drag; }
+.timer { display:flex; justify-content:center; align-items:center; padding: 22px 0 10px; position:relative; gap: 6px; }
+.matrix { cursor: pointer; transition: opacity 0.2s; position: relative; -webkit-app-region: no-drag; }
+.matrix.overtime::before {
+  content: "+"; position: absolute; left: -24px; top: 50%; transform: translateY(-50%);
+  font-size: 32px; font-weight: 700; color: var(--ink3);
+}
+.matrix:hover { opacity: 0.9; }
+.mx-edit { 
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--elev); border: 2px solid var(--accent); border-radius: 14px; outline: none; 
+  color: var(--ink); text-align: center; font-size: 52px; font-weight: 700; font-family: var(--font); 
+  letter-spacing: -0.04em; z-index: 20; font-variant-numeric: tabular-nums;
+  width: 140px; height: 72px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  -webkit-app-region: no-drag;
+}
+.skip-btn {
+  background: var(--panel2); color: var(--ink2); border: 1px solid var(--btn-br); border-radius: 8px;
+  font-size: 10px; font-weight: 700; padding: 6px 14px; cursor: pointer;
+  transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 0.05em;
+  margin-right: 4px; display: inline-block; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.skip-btn:hover { background: var(--elev2); color: var(--ink); transform: translateY(-1px); }
+.skip-btn:active { transform: scale(0.94); }
+
+/* entrance — the whole card settles in */
+.card{animation:enter .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* quick note drawer */
+.notewrap{display:none;flex-direction:column;gap:7px;margin-top:12px}
+.notewrap.open{display:flex}
+#noteText{
+  -webkit-app-region:no-drag;
+  background:var(--elev);border:1px solid transparent;border-radius:11px;
+  color:var(--ink);font-family:var(--font);font-size:11.5px;line-height:1.5;
+  padding:10px 12px;resize:none;outline:none;transition:border-color .15s;
+}
+#noteText:focus{border-color:var(--chip-br)}
+#noteText::placeholder{color:var(--ink3)}
+.noterow{display:flex;align-items:center;justify-content:space-between}
+.notehint{font-size:8.5px;color:var(--ink3);letter-spacing:.01em}
+.notesave{
+  -webkit-app-region:no-drag;
+  background:var(--ink);color:var(--card);font-size:10.5px;font-weight:600;
+  padding:6px 15px;border-radius:8px;transition:transform .12s;
+}
+.notesave:hover{transform:translateY(-1px)}
+.notesave:active{transform:scale(.95)}
+
+/* style-change toast */
+.toast{
+  position:absolute;left:50%;bottom:70px;transform:translateX(-50%) translateY(4px);
+  background:var(--elev2);color:var(--ink);font-size:10.5px;font-weight:600;
+  letter-spacing:.02em;padding:6px 12px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.18s ease;z-index:5;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.4);
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+.w-bank{display:none;align-items:center;padding:2.5px 7px;border-radius:7px;font-size:9.5px;font-weight:650;color:#10B981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.30);cursor:pointer;-webkit-app-region:no-drag;transition:background .12s;}
+.w-bank.show{display:inline-flex;}
+.w-bank:hover{background:rgba(16,185,129,.22);}
+.w-checkin{
+  display:none;flex-direction:column;gap:7px;margin-top:11px;padding:10px;
+  border-radius:11px;background:var(--elev);border:1px solid var(--btn-br);
+  -webkit-app-region:no-drag;animation:ckFadeIn .2s cubic-bezier(.16,1,.3,1);
+}
+.w-checkin.show{display:flex;}
+@keyframes ckFadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.w-ck-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.w-ck-lbl{font-size:10.5px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.w-ck-meta{display:flex;align-items:center;gap:4px;flex:0 0 auto;}
+.w-ck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.w-ck-btn{
+  font-size:10.5px;font-weight:600;padding:5px 8px;border-radius:8px;
+  border:1px solid var(--btn-br);color:var(--ink2);background:var(--card);
+  text-align:center;transition:all .14s ease;
+}
+.w-ck-btn:hover{color:var(--ink);border-color:var(--ink3);background:var(--elev2);}
+.w-ck-btn[data-wq="deep"]:hover{color:#10B981;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.10);}
+.w-ck-btn[data-wq="good"]:hover{color:#3B82F6;border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.10);}
+.w-ck-btn[data-wq="distracted"]:hover{color:#F59E0B;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);}
+.w-ck-mini{
+  font-size:10px;font-weight:650;padding:3px 7px;border-radius:6px;
+  border:1px solid var(--btn-br);color:var(--ink2);background:var(--card);transition:all .12s;
+}
+.w-ck-mini.flow{color:var(--accent);border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.08);}
+.w-ck-mini.flow:hover{background:rgba(59,130,246,.18);}
+.w-ck-mini.close{padding:3px 6px;color:var(--ink3);}
+.w-ck-mini.close:hover{color:var(--ink);background:var(--elev2);}
+
+/* ================= meta ================= */
+.meta{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--ink2);padding:0 2px}
+.loop{
+  display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:.07em;
+  color:var(--loop-ink);border:1px solid var(--loop-br);border-radius:7px;padding:2.5px 8px;
+  background:transparent;cursor:pointer;transition:all .15s ease;user-select:none;-webkit-app-region:no-drag;
+}
+.loop:hover{
+  background:color-mix(in srgb,var(--loop-ink) 12%,transparent);
+  border-color:var(--loop-ink);
+  transform:scale(1.04);
+}
+.loop:active{
+  transform:scale(0.96);
+}
+.loop.active{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+  box-shadow:0 0 10px rgba(59,130,246,0.45);
+}
+.sess{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.sess span{color:var(--ink);font-weight:500}
+.sess-quick-reset{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:16px;height:16px;border-radius:4px;border:none;background:transparent;
+  color:var(--ink3);cursor:pointer;padding:0;transition:all .14s ease;
+  opacity:0.65;
+}
+.sess-quick-reset:hover{
+  opacity:1;color:var(--ink);background:var(--panel2);transform:rotate(-45deg);
+}
+.rem{margin-left:auto;color:var(--ink3)}
+
+/* ================= controls ================= */
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:14px}
+.rnd{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--btn-bg);border:1px solid var(--btn-br);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  color:var(--ink);
+  transition:background .15s ease, transform .12s ease;
+}
+.rnd:hover{background:var(--elev2);transform:translateY(-1px)}
+.rnd:active{transform:scale(.94)}
+.rnd svg{width:15px;height:15px}
+.rnd.active{color:#4E96E2}
+.sp{flex:1}
+.playring{border-radius:50%;border:2px solid var(--ring);padding:2.5px;display:inline-grid;transition:transform .12s ease}
+.playring:hover{transform:translateY(-1px)}
+.playring:active{transform:scale(.94)}
+.play{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--play-grad);color:var(--play-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.play svg{width:16px;height:16px}
+
+/* ================= sub bar ================= */
+.subbar{
+  margin-top:13px;width:100%;display:flex;align-items:center;gap:8px;
+  background:var(--elev);border-radius:11px;padding:11px 12px;
+  color:var(--ink2);font-size:11.5px;text-align:left;transition:background .14s;
+}
+.subbar:hover{background:var(--elev2)}
+.subbar svg{width:14px;height:14px;color:var(--ink3)}
+.subbar .chev{margin-left:auto;transition:transform .2s}
+.subbar.open .chev{transform:rotate(180deg)}
+.sublist{
+  display:none;flex-direction:column;gap:5px;margin-top:6px;padding:2px 4px 4px 2px;
+  max-height:230px;overflow-y:auto;overflow-x:hidden;
+  -webkit-app-region:no-drag;
+}
+.sublist.open{display:flex}
+.sublist::-webkit-scrollbar{width:4px}
+.sublist::-webkit-scrollbar-track{background:transparent}
+.sublist::-webkit-scrollbar-thumb{background:var(--elev2);border-radius:4px}
+.sublist::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
+
+.sit-group{display:flex;flex-direction:column;width:100%;-webkit-app-region:no-drag;}
+
+/* Main Task item */
+.sit{
+  display:flex;align-items:center;gap:9px;
+  border-radius:10px;padding:7.5px 10px;font-size:12.5px;font-weight:500;color:var(--ink);
+  position:relative;background:var(--elev);border:1px solid var(--btn-br);
+  transition:all .14s ease;min-height:34px;-webkit-app-region:no-drag;
+}
+.sit:hover{background:var(--elev2);border-color:color-mix(in srgb, var(--accent) 30%, var(--btn-br));}
+.sit.focused{border-color:color-mix(in srgb, var(--accent) 45%, var(--btn-br));background:color-mix(in srgb, var(--accent) 10%, var(--elev));}
+.sit.dragging{opacity:0.42;transform:scale(0.99);}
+.sit-group{transition:box-shadow .12s ease;border-radius:10px;}
+.sit-group.drop-above{box-shadow:inset 0 2px 0 var(--accent);}
+.sit-group.drop-below{box-shadow:inset 0 -2px 0 var(--accent);}
+.sit .pin-btn{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;color:var(--ink3);opacity:0;cursor:pointer;transition:opacity .14s, color .14s, background .14s;flex:0 0 auto;}
+.sit:hover .pin-btn, .sit.focused .pin-btn{opacity:1;}
+.sit .pin-btn:hover, .sit.focused .pin-btn{color:var(--accent);}
+.sit .pin-btn svg{width:11px;height:11px;}
+
+.sit span.sit-lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;font-size:12.5px;letter-spacing:-0.005em;}
+
+/* Priority indicator button & glowing dot */
+.prio{
+  width:18px;height:18px;border-radius:6px;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;flex:0 0 auto;transition:background .15s ease;
+  background:transparent;padding:0;border:none;-webkit-app-region:no-drag;
+}
+.prio:hover{background:var(--elev2);}
+.prio::after{
+  content:"";width:7.5px;height:7.5px;border-radius:50%;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.prio:hover::after{transform:scale(1.25);}
+.prio.p0::after{background:var(--ink3);opacity:.4;}
+.prio.p1::after{background:#3B82F6;box-shadow:0 0 6px rgba(59,130,246,.55);}
+.prio.p2::after{background:#F59E0B;box-shadow:0 0 6px rgba(245,158,11,.55);}
+.prio.p3::after{background:#EF4444;box-shadow:0 0 6px rgba(239,68,68,.6);}
+
+.sit .more {
+  width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center;
+  color: var(--ink3); opacity: 0; cursor: pointer; transition: opacity .14s, color .14s, background .14s;
+  -webkit-app-region: no-drag; flex: 0 0 auto;
+}
+.sit:hover .more, .sit .more.open { opacity: 1; }
+.sit .more:hover { color: var(--ink); background: var(--elev2); }
+.sit .more svg { width: 13px; height: 13px; }
+
+/* Task context menu in widget */
+.taskmenu {
+  position: absolute; background: var(--card); border: 1px solid var(--card-br);
+  border-radius: 12px; box-shadow: 0 12px 28px -6px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06); padding: 5px;
+  display: none; z-index: 9999; min-width: 135px; -webkit-app-region: no-drag;
+}
+.taskmenu.open { display: block; }
+.taskmenu .tmi {
+  padding: 6.5px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 500;
+  cursor: pointer; color: var(--ink2); transition: all .12s;
+}
+.taskmenu .tmi:hover { background: var(--elev2); color: var(--ink); }
+.taskmenu .tmi.danger { color: #E5484D; }
+.taskmenu .tmi.danger:hover { background: rgba(229,72,77,0.14); color: #E5484D; }
+
+.sit .tbadge{
+  font-size:10px;font-weight:600;color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, var(--elev2));
+  border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding:1.5px 6px;border-radius:999px;font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:all .14s ease;
+}
+.sit .tbadge:hover{background:color-mix(in srgb, var(--accent) 22%, var(--elev2));transform:scale(1.04);}
+.sit .est-chip{
+  font-size:9.5px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;
+  padding:1.5px 5.5px;border-radius:6px;background:var(--elev2);flex:0 0 auto;
+}
+.sit .est-chip.over{color:#F59E0B;background:rgba(245,158,11,.14);}
+.sit .foldbtn{
+  width:18px;height:18px;border-radius:4px;display:grid;place-items:center;
+  color:var(--ink3);cursor:pointer;transition:transform .18s, color .14s;flex:0 0 auto;-webkit-app-region:no-drag;
+}
+.sit .foldbtn:hover{color:var(--ink);background:var(--elev2);}
+.sit .foldbtn.collapsed{transform:rotate(-90deg)}
+.sit .foldbtn svg{width:12px;height:12px}
+
+/* delete btn */
+.sit .sdel{
+  width:18px;height:18px;border-radius:5px;display:grid;place-items:center;
+  color:var(--ink3);opacity:0;cursor:pointer;transition:.14s;
+  -webkit-app-region:no-drag;flex:0 0 auto;
+}
+.sit:hover .sdel{opacity:1}
+.sit .sdel:hover{color:#E5484D;background:rgba(229,72,77,.12)}
+.sit .sdel svg{width:11px;height:11px}
+
+.cbox{
+  width:15px;height:15px;border-radius:4.5px;border:1.5px solid var(--ink3);
+  flex:0 0 auto;display:grid;place-items:center;color:transparent;
+  cursor:pointer;transition:all .14s;-webkit-app-region:no-drag;background:transparent;
+}
+.cbox:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent);}
+.cbox.done{background:#1965E0;border-color:#1965E0;color:#fff}
+.cbox svg{width:9px;height:9px}
+.sit.done .sit-lbl{text-decoration:line-through;color:var(--ink3);opacity:.75;}
+
+/* ================= NESTED SUBTASK BRANCHES ================= */
+.sub-branch{
+  --tree-line:color-mix(in srgb, var(--ink) 18%, var(--card));
+  display:flex;flex-direction:column;gap:3px;
+  position:relative;margin-left:17px;padding-left:14px;
+  margin-top:4px;margin-bottom:4px;
+  animation:branchIn .2s cubic-bezier(.16,1,.3,1);
+}
+@keyframes branchIn{
+  from{opacity:0;transform:translateY(-4px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.sub-branch.collapsed{display:none}
+
+.sub-item{
+  display:flex;align-items:center;gap:8px;
+  position:relative;padding:5.5px 8px;border-radius:7px;
+  font-size:11.5px;font-weight:500;color:color-mix(in srgb, var(--ink) 88%, transparent);transition:background .12s;
+  background:color-mix(in srgb, var(--elev) 50%, transparent);min-height:28px;
+}
+.sub-item:hover{background:var(--elev2);color:var(--ink)}
+.sub-item.done .sub-lbl{text-decoration:line-through;color:var(--ink3);opacity:.75;}
+
+/* Smooth curved branch elbow connector */
+.sub-item::after,.sub-add::after{
+  content:"";position:absolute;left:-10px;top:-4px;
+  width:10px;height:calc(50% + 4px);
+  border-left:1.5px solid var(--tree-line);
+  border-bottom:1.5px solid var(--tree-line);
+  border-bottom-left-radius:8px;
+  pointer-events:none;transition:border-color .16s ease;
+}
+.sub-item:not(:last-child)::before,.sub-add:not(:last-child)::before{
+  content:"";position:absolute;left:-10px;top:calc(50% - 8px);bottom:-4px;
+  width:1.5px;background:var(--tree-line);pointer-events:none;
+}
+.sub-item:hover::after,.sub-add:focus-within::after{border-color:var(--accent);}
+
+.sub-item .cbox{width:13px;height:13px;border-radius:3.5px;border-width:1.4px;}
+.sub-item .cbox svg{width:7.5px;height:7.5px}
+.sub-item .sub-lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;font-size:11.5px;}
+
+.sub-item .sub-del{
+  width:16px;height:16px;border-radius:4px;display:grid;place-items:center;
+  color:var(--ink3);cursor:pointer;opacity:0;transition:opacity .12s, color .12s, background .12s;
+  flex:0 0 auto;-webkit-app-region:no-drag;
+}
+.sub-item:hover .sub-del{opacity:1}
+.sub-item .sub-del:hover{color:#E5484D;background:rgba(229,72,77,.12)}
+.sub-item .sub-del svg{width:10px;height:10px}
+
+/* Inline Add Subtask under a main task */
+.sub-add{
+  display:flex;align-items:center;gap:7px;
+  position:relative;padding:5px 8px;border-radius:7px;
+  font-size:11px;color:var(--ink3);background:color-mix(in srgb, var(--elev) 30%, transparent);
+}
+.sub-add svg{width:11px;height:11px;flex:0 0 auto}
+.sub-add input{
+  flex:1;border:none;background:none;outline:none;
+  color:var(--ink);font-size:11.5px;font-weight:500;-webkit-app-region:no-drag;
+}
+.sub-add input::placeholder{color:var(--ink3);opacity:.75}
+
+/* Inline rename input */
+.renInp{
+  background:var(--card);border:1px solid var(--accent);border-radius:6px;
+  font-family:var(--font);font-size:12px;font-weight:500;color:var(--ink);
+  padding:2px 7px;flex:1;outline:none;min-width:0;-webkit-app-region:no-drag;
+}
+
+/* Bottom Add Main Task row */
+.addrow-w{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  color:var(--ink3);position:relative;border-radius:9px;
+  border:1px dashed var(--btn-br);transition:all .14s ease;margin-top:2px;
+}
+.addrow-w:focus-within{border-color:var(--accent);border-style:solid;background:color-mix(in srgb, var(--accent) 5%, transparent);}
+.addrow-w svg{width:13px;height:13px;flex:0 0 auto}
+.addrow-w input{
+  flex:1;border:none;background:none;outline:none;
+  color:var(--ink);font-family:var(--font);font-size:12px;font-weight:500;
+  padding:2px 0;-webkit-app-region:no-drag;
+}
+.addrow-w input::placeholder{color:var(--ink3)}
+
+/* subtask enter animation */
+@keyframes sitIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.sit{animation:sitIn .22s cubic-bezier(.2,.9,.3,1) both}
+
+/* ---------- edge dock — sliver pill + sliding peek ---------- */
+#dock{display:none;position:fixed;inset:0;-webkit-app-region:drag;cursor:grab;overflow:hidden}
+body.docked .shell{display:none}
+body.docked #dock{display:block}
+
+/* the sliver — barely there until you want it */
+.dpill{
+  position:absolute;top:50%;right:0;transform:translateY(-50%);
+  width:14px;height:76px;
+  background:var(--card);border:1px solid var(--card-br);border-right:none;
+  border-radius:8px 0 0 8px;
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .16s ease, transform .22s cubic-bezier(.22,.9,.3,1);
+}
+body.peek .dpill{opacity:0;transform:translateY(-50%) translateX(8px)}
+.dstrip{width:3px;height:34px;border-radius:3px;background:var(--ink3);transition:background .3s}
+body.running .dstrip{background:#E5484D;animation:strippulse 2s ease-in-out infinite}
+@keyframes strippulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* the peek — slides out of the screen edge like it lives there */
+.dpeek{
+  position:absolute;top:50%;right:0;
+  transform:translateY(-50%) translateX(105%);
+  width:150px;padding:11px 14px 10px;
+  background:var(--card-grad);border:1px solid var(--card-br);border-right:none;
+  border-radius:13px 0 0 13px;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;gap:3px;
+  opacity:0;pointer-events:none;
+  transition:transform .22s cubic-bezier(.22,.9,.3,1), opacity .16s ease;
+}
+body.peek .dpeek{transform:translateY(-50%) translateX(0);opacity:1}
+.dtop{display:flex;align-items:center;gap:8px}
+.ddot{width:6px;height:6px;border-radius:50%;background:var(--ink3);flex:0 0 auto;transition:background .3s}
+body.running .ddot{background:#E5484D;animation:strippulse 2s ease-in-out infinite}
+.dtime{font-size:19px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
+.dmeta{display:flex;gap:6px;font-size:9px;color:var(--ink2);font-weight:500;white-space:nowrap;padding-left:14px}
+.dmeta b{color:var(--ink);font-weight:600}
+.dbar{height:2px;border-radius:99px;background:var(--elev);overflow:hidden;margin-top:4px}
+.dbar i{display:block;height:100%;width:0%;background:#E5484D;border-radius:99px;transition:width 1s linear}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div id="dock">
+  <div class="dpill"><span class="dstrip"></span></div>
+  <div class="dpeek">
+    <div class="dtop"><span class="ddot"></span><span class="dtime" id="dockTime">25:00</span></div>
+    <div class="dmeta"><b id="dockPhase">Focus</b><span id="dockSess">1/4 session</span></div>
+    <div class="dbar"><i id="dockFill"></i></div>
+  </div>
+</div>
+<div class="shell" id="shell">
+  <div class="aura">
+    <div class="card" id="card">
+
+      <div class="head">
+        <div class="title" id="titleWrap" title="Switch timer mode">
+          <svg class="ic" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12.5" r="9" fill="currentColor"/>
+            <path d="M12 12.5V8.2M12 12.5l3 2.1" stroke="var(--card)" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M9.5 2.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span id="modeTitle">Pomodoro mode</span>
+        </div>
+        <div class="hbs">
+          <button class="hb" id="btnClock" title="Clock style">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          </button>
+          <button class="hb" id="btnMode" title="Cycle mode (Pomodoro → Tracking → Countdown)">
+            <svg id="modeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2.5h4M12 2.5v2.5"/>
+              <circle cx="12" cy="13.5" r="7.5"/>
+              <path d="M12 9.5V13.5l2.5 1.8"/>
+            </svg>
+          </button>
+          <button class="hb" id="btnDash" title="Open dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+          </button>
+          <button class="hb" id="btnHide" title="Hide — Alt+Shift+D brings it back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="task" id="taskWrap" title="Switch subject / task">
+        <svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" stroke-linecap="round"/></svg>
+        <span id="taskName">Conduct market research analysis</span>
+        <span class="tcount" id="taskCount"></span>
+        <svg class="tchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9.5l6 6 6-6"/></svg>
+      </div>
+      <div class="cmenu" id="tpick"></div>
+
+      <div class="timer" id="timerWrap">
+        <div class="matrix" id="mx" title="Double-click to set custom time"></div>
+        <input type="text" id="mxEdit" class="mx-edit" style="display:none;" />
+      </div>
+
+      <div class="meta">
+        <button class="loop" id="btnLoop" title="Click to focus continuously without breaks (exceeds 50m)">LOOP</button>
+        <span class="sess" id="sessLbl">1<span>/4 Round</span></span>
+        <button class="w-bank" id="btnWBank" title="Use earned Break Bank">+5m Bank</button>
+        <span class="rem" id="remLbl">1 h 40 min</span>
+      </div>
+
+      <div class="ctrl">
+        <button class="rnd" id="btnMusic" title="Ambient sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6.5L19 4.5V16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>
+        </button>
+        <button class="rnd" id="btnStop" title="Reset">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2.6"/></svg>
+        </button>
+        <span class="sp"></span>
+        <button class="skip-btn" id="btnNext" title="Skip to next phase" style="display:none;">Skip</button>
+        <span class="playring">
+          <button class="play" id="btnPlay" title="Start / pause — Space">
+            <svg id="playIco" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="toast" id="toast"></div>
+      <div class="w-checkin" id="wCheckin">
+        <div class="w-ck-head">
+          <span class="w-ck-lbl" id="wCheckLbl">Session logged</span>
+          <div class="w-ck-meta">
+            <button class="w-ck-mini flow" id="btnWFlow" title="Extend unbroken focus by 5 minutes">+5m Flow</button>
+            <button class="w-ck-mini close" id="btnWCheckClose" title="Dismiss">×</button>
+          </div>
+        </div>
+        <div class="w-ck-grid">
+          <button class="w-ck-btn" data-wq="deep">Deep</button>
+          <button class="w-ck-btn" data-wq="good">Good</button>
+          <button class="w-ck-btn" data-wq="distracted">Drift</button>
+        </div>
+      </div>
+      <div class="notewrap" id="notewrap">
+        <textarea id="noteText" placeholder="Quick note — type or paste anything…" rows="3" spellcheck="false"></textarea>
+        <div class="noterow">
+          <span class="notehint">Ctrl+Enter saves · links get their titles fetched</span>
+          <button class="notesave" id="noteSave">Save</button>
+        </div>
+      </div>
+      <button class="subbar" id="subbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/><path d="M3.5 6.5h.01M3.5 12h.01M3.5 17.5h.01" stroke-width="2.4"/></svg>
+        <span id="subCount">Tasks</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9.5l6 6 6-6"/></svg>
+      </button>
+      <div class="sublist" id="sublist"></div>
+
+      <!-- Visible resize grips on the card -->
+      <div class="resize-grip e" data-resize="e" title="Drag to resize"></div>
+      <div class="resize-grip s" data-resize="s" title="Drag to resize"></div>
+      <div class="resize-grip se" data-resize="se" title="Drag to resize"></div>
+    </div>
+  </div>
+  <div class="taskmenu" id="taskmenu">
+    <div class="tmi" id="tmAddSub">+ Add subtask</div>
+    <div class="tmi" id="tmRename">Rename</div>
+    <div class="tmi danger" id="tmDelete">Delete</div>
+  </div>
+</div>
+<audio id="tplayer"></audio>
+
+<script src="synth.js"></script>
+<script src="clock.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+
+/* ---- clock faces (shared engine) ---- */
+let clock = null, curClockStyle = null;
+function ensureClock(style){
+  style = style || "dots";
+  if (curClockStyle === style && clock) return;
+  curClockStyle = style;
+  clock = DailoClock.build($("#mx"), style);
+}
+
+/* ---- api or mock ---- */
+function makeMock(){
+  const s = {
+    theme:"dark", mode:"pomodoro", phase:"focus", running:false,
+    remaining:1500, durations:{focus:1500,short:300,long:900,countdown:600},
+    session:1, loops:4, task:"Conduct market research analysis",
+    subtasks:[
+      {t:"Gather competitor data",done:false},
+      {t:"Analyze industry trends (Linear, Todoist)",done:false},
+      {t:"Summarize key findings (Notion)",done:false}
+    ],
+    stats:{sessionsToday:0,focusSecToday:0}, musicPlaying:false, clockStyle:"dots",
+    settings:{notify:true,sound:true}, notes:[], history:{},
+    player:{tracks:[],idx:0,playing:false,pos:0,dur:0,shuffle:false,repeat:false}
+  };
+  let fn = () => {};
+  setInterval(() => {
+    if (!s.running) return;
+    if (s.mode === "tracking") s.remaining++;
+    else if (--s.remaining <= 0) s.remaining = s.durations[s.phase];
+    fn(s);
+  }, 1000);
+  const cm = {
+    toggle(){ s.running = !s.running; },
+    reset(){ s.running = false; s.remaining = s.mode==="pomodoro"?s.durations[s.phase]:s.mode==="countdown"?s.durations.countdown:0; },
+    toggleSub(p){
+      if (typeof p === "object" && p.parentIndex !== undefined && p.childIndex !== undefined) {
+        const parent = s.subtasks[p.parentIndex];
+        if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+          parent.subtasks[p.childIndex].done = !parent.subtasks[p.childIndex].done;
+        }
+        return;
+      }
+      const i = typeof p === "object" ? p.i : p;
+      if (s.subtasks[i]) s.subtasks[i].done = !s.subtasks[i].done;
+    },
+    addSub(t){
+      if (typeof t === "object" && t !== null && t.parentIndex !== undefined) {
+        const parent = s.subtasks[t.parentIndex];
+        if (parent) {
+          if (!Array.isArray(parent.subtasks)) parent.subtasks = [];
+          parent.subtasks.push({ t: t.t, done: false, priority: t.priority || 0 });
+        }
+        return;
+      }
+      const text = typeof t === "object" ? t.t : t;
+      const priority = typeof t === "object" ? (t.priority || 0) : 0;
+      if (text) s.subtasks.push({t: text, done: false, priority, subtasks: []});
+    },
+    delSub(p){
+      if (typeof p === "object" && p.parentIndex !== undefined && p.childIndex !== undefined) {
+        const parent = s.subtasks[p.parentIndex];
+        if (parent && parent.subtasks) parent.subtasks.splice(p.childIndex, 1);
+        return;
+      }
+      const i = typeof p === "object" ? p.i : p;
+      s.subtasks.splice(i, 1);
+    },
+    setSubPriority(p){
+      if (!p) return;
+      if (p.parentIndex !== undefined && p.childIndex !== undefined) {
+        const parent = s.subtasks[p.parentIndex];
+        if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+          parent.subtasks[p.childIndex].priority = (p.priority || 0) % 4;
+        }
+        return;
+      }
+      if (p && s.subtasks[p.i]) s.subtasks[p.i].priority = (p.priority || 0) % 4;
+    },
+    renameSub(p){
+      if (!p) return;
+      if (p.parentIndex !== undefined && p.childIndex !== undefined) {
+        const parent = s.subtasks[p.parentIndex];
+        if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+          parent.subtasks[p.childIndex].t = p.t;
+        }
+        return;
+      }
+      if (p && s.subtasks[p.i] && p.t) s.subtasks[p.i].t = p.t;
+    },
+    setRemaining(sec){ if (typeof sec === 'number' && sec >= 0) s.remaining = sec; },
+    music(){ s.musicPlaying = !s.musicPlaying; },
+    setTheme(t){ s.theme = t; },
+    setClockStyle(v){ s.clockStyle = v; },
+    setMode(m){
+      s.mode = m; s.running = false; s.phase = "focus";
+      s.remaining = m === "pomodoro" ? s.durations.focus : m === "countdown" ? s.durations.countdown : 0;
+    },
+    nextPhase(){
+      if (s.mode === "tracking") { s.running = false; s.remaining = 0; }
+      else if (s.mode === "pomodoro") { s.running = false; s.phase = s.phase === "focus" ? "short" : "focus"; s.remaining = s.durations[s.phase]; }
+    },
+    resetSessionCount(){ s.session = 1; }
+  };
+  return { cmd:(t,p)=>{ if(cm[t])cm[t](p); fn(s); }, ui:()=>{}, onState:f=>{fn=f;}, onEvt:()=>{}, onView:()=>{}, getState:async()=>s };
+}
+const api = window.dailo || makeMock();
+
+/* ---- audio ---- */
+let actx = null, amb = null;
+function ensureCtx(){
+  if (!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if (actx && actx.state === "suspended") actx.resume();
+}
+function bell(f, t, dur, vol){
+  // two-partial bell with long exponential decay — warm, physical
+  [[1, 1], [2.76, .35]].forEach(([mult, amp]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = f * mult;
+    o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol * amp, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.start(t); o.stop(t + dur + .05);
+  });
+}
+function tickSound(){
+  ensureCtx(); if (!actx) return;
+  const t = actx.currentTime;
+  const o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+  o.type = "square"; o.frequency.value = 2200;
+  f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = 7;
+  o.connect(f); f.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(.016, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .04);
+  o.start(t); o.stop(t + .05);
+}
+let lastTickSec = -1;
+function chime(kind){
+  ensureCtx(); if (!actx) return;
+  const t = actx.currentTime;
+  if (kind === "break"){          // break over — gentle descent, back to it
+    bell(880, t, 1.1, .09); bell(659.25, t + .18, 1.3, .09); bell(523.25, t + .36, 1.9, .1);
+  } else if (kind === "countdown"){
+    bell(740, t, 1.2, .1); bell(740, t + .32, 1.7, .1);
+  } else {                        // focus complete — rising achievement
+    bell(659.25, t, 1.2, .09); bell(783.99, t + .16, 1.4, .09); bell(1046.5, t + .32, 2.3, .11);
+  }
+}
+/* ---- ambient engine: three designed channels, all synthesized ---- */
+const AMB_CHANNELS = ["Deep noise", "Rain", "Wind"];
+let ambIdx = Math.min(2, Math.max(0, +(localStorage.getItem("dailo.amb") || 0)));
+function makeNoiseBuf(color){
+  const len = actx.sampleRate * 4;
+  const buf = actx.createBuffer(1, len, actx.sampleRate);
+  const ch = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++){
+    const w = Math.random()*2-1;
+    if (color === "brown"){ last = (last + .02*w)/1.02; ch[i] = last*3.2; }
+    else ch[i] = w;
+  }
+  return buf;
+}
+function startAmbient(){
+  ensureCtx(); if (!actx || amb) return;
+  const name = AMB_CHANNELS[ambIdx];
+  const extras = [];
+  const g = actx.createGain(); g.gain.value = 0; g.connect(actx.destination);
+  const src = actx.createBufferSource(); src.loop = true;
+  if (name === "Rain"){
+    src.buffer = makeNoiseBuf("white");
+    const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600;
+    src.connect(hp); hp.connect(lp); lp.connect(g);
+    g.gain.linearRampToValueAtTime(.05, actx.currentTime + 1.4);
+  } else if (name === "Wind"){
+    src.buffer = makeNoiseBuf("brown");
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
+    const lfo = actx.createOscillator(); lfo.frequency.value = .13;
+    const lfoG = actx.createGain(); lfoG.gain.value = 260;
+    lfo.connect(lfoG); lfoG.connect(lp.frequency); lfo.start();
+    extras.push(lfo);
+    src.connect(lp); lp.connect(g);
+    g.gain.linearRampToValueAtTime(.12, actx.currentTime + 1.4);
+  } else {
+    src.buffer = makeNoiseBuf("brown");
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 380;
+    src.connect(lp); lp.connect(g);
+    g.gain.linearRampToValueAtTime(.12, actx.currentTime + 1.2);
+  }
+  src.start();
+  amb = { src, g, extras };
+}
+let ambFadeTimer = null;
+function stopAmbient(){
+  if (!amb) return;
+  const { src, g, extras } = amb; amb = null;
+  clearTimeout(ambFadeTimer);
+  try { g.gain.linearRampToValueAtTime(0, actx.currentTime + .5); } catch (e) {}
+  ambFadeTimer = setTimeout(() => {
+    try{ src.stop(); src.disconnect(); }catch(e){}
+    (extras || []).forEach(n => { try{ n.stop(); n.disconnect(); }catch(e){} });
+    try { g.disconnect(); } catch (e) {}
+  }, 550);
+}
+
+/* ---- render ---- */
+let expanded = false;
+let cur = null;
+let lastSubsKey = "";
+let lastWidgetStaticKey = "";
+let lastOverlayKey = "";
+const activeSubAdd = new Set();
+function humanRemaining(s){
+  if (s.mode !== "pomodoro") return "";
+  const left = Math.max(0,(s.loops - s.session)) * s.durations.focus + s.remaining;
+  const totalMin = Math.round(left / 60);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  return h > 0 ? `${h} h ${m} min` : `${m} min`;
+}
+function render(s){
+  cur = s;
+  document.documentElement.setAttribute("data-theme", s.theme);
+  ensureClock(s.clockStyle);
+  const dTotalClock = s.mode === "pomodoro" ? (s.durations?.[s.phase] || 0)
+    : s.mode === "countdown" ? (s.durations?.countdown || 0) : 0;
+  if (!editingTime) DailoClock.paint(clock, s.remaining, s.running, dTotalClock);
+  const staticKey = `${s.mode}|${s.phase}|${s.running}|${s.session}|${s.loops}|${s.clockStyle || "dots"}`;
+  if (staticKey !== lastWidgetStaticKey) {
+    lastWidgetStaticKey = staticKey;
+    const modeIco = $("#modeIco");
+    const btnMode = $("#btnMode");
+    if (modeIco && btnMode) {
+      if (s.mode === "pomodoro") {
+        modeIco.innerHTML = "<path d='M10 2.5h4M12 2.5v2.5'/><circle cx='12' cy='13.5' r='7.5'/><path d='M12 9.5V13.5l2.5 1.8'/>";
+        btnMode.title = "Current: Pomodoro mode (click to switch to Tracking)";
+      } else if (s.mode === "tracking") {
+        modeIco.innerHTML = "<path d='M10 2.5h4M12 2.5v2.5'/><circle cx='12' cy='13.5' r='7.5'/><path d='M10.5 11l4 2.5-4 2.5z' fill='currentColor'/>";
+        btnMode.title = "Current: Tracking mode (click to switch to Countdown)";
+      } else if (s.mode === "countdown") {
+        modeIco.innerHTML = "<path d='M7 3.5h10M7 20.5h10M7.5 3.5v3.5l3 3.2-3 3.3V20.5M16.5 3.5v3.5l-3 3.2 3 3.3V20.5'/>";
+        btnMode.title = "Current: Countdown mode (click to switch to Pomodoro)";
+      }
+    }
+    $("#modeTitle").textContent =
+      s.mode === "pomodoro" ? "Pomodoro mode" :
+      s.mode === "countdown" ? "Countdown mode" : "Tracking mode";
+
+    const btnLoop = $("#btnLoop");
+    if (btnLoop) {
+      const isLoopTracking = s.mode === "tracking";
+      btnLoop.classList.toggle("active", isLoopTracking);
+      btnLoop.title = isLoopTracking
+        ? "Continuous Focus Loop ACTIVE (no breaks) — Click to return to standard Pomodoro"
+        : "Click to focus continuously without breaks (exceeds 50m freely)";
+      btnLoop.innerHTML = isLoopTracking
+        ? `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:3px"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.083-8-12.355-8-5.273 0-5.273 8 0 8 5.272 0 7.26-8 12.355-8z"/></svg>LOOP ∞`
+        : `LOOP`;
+    }
+    const sessLbl = $("#sessLbl");
+    if (sessLbl) {
+      if (s.mode === "pomodoro") {
+        sessLbl.innerHTML = `${s.session}<span>/${s.loops} Round</span>` +
+          `<button class="sess-quick-reset" id="btnSessQuickReset" title="Reset round cycle back to 1">` +
+          `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>` +
+          `</button>`;
+        sessLbl.style.display = "";
+        sessLbl.querySelector("#btnSessQuickReset")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          api.cmd("resetSessionCount");
+        });
+      } else if (s.mode === "tracking") {
+        sessLbl.innerHTML = `<span>Continuous Flow</span>`;
+        sessLbl.style.display = "";
+      } else {
+        sessLbl.style.display = "none";
+      }
+    }
+    $("#playIco").innerHTML = s.running
+      ? "<rect x='7' y='5.5' width='3.6' height='13' rx='1.4'/><rect x='13.4' y='5.5' width='3.6' height='13' rx='1.4'/>"
+      : "<path d='M8.5 5.5v13l10-6.5z'/>";
+  }
+  const wBank = $("#btnWBank");
+  if (wBank) {
+    const bm = Math.floor((s.breakBankSec || 0) / 60);
+    wBank.classList.toggle("show", bm >= 1);
+    if (bm >= 1) wBank.textContent = `+${bm}m Bank`;
+  }
+  const hasPendingCk = !!(s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 60000));
+  if (hasPendingCk) showWidgetCheckin(s.pendingCheckin);
+  else $("#wCheckin")?.classList.remove("show");
+  const ovKey = `${hasPendingCk}`;
+  if (ovKey !== lastOverlayKey) {
+    lastOverlayKey = ovKey;
+    syncHeight();
+  }
+  const mx = $("#mx");
+  if (mx) {
+    mx.title = s.mode === "tracking"
+      ? "Tracking mode — counts up your focus time"
+      : "Double-click to set custom time";
+  }
+  $("#taskName").textContent = s.task || "No task selected";
+  const tc = $("#taskCount");
+  if (tc) {
+    const totalTasks = (s.tasks && s.tasks.length) || 1;
+    tc.textContent = totalTasks > 1 ? `${totalTasks} tasks` : "";
+    tc.style.display = totalTasks > 1 ? "" : "none";
+  }
+  const remLbl = $("#remLbl");
+  if (remLbl) {
+    remLbl.textContent = s.mode === "tracking"
+      ? (s.remaining >= 3600 ? `${Math.floor(s.remaining/3600)} h ${Math.floor((s.remaining%3600)/60)} min` : `${Math.floor(s.remaining/60)} min`)
+      : humanRemaining(s);
+  }
+  const sys = s.systemMedia;
+  const isSysActive = sys && sys.active;
+  const isMusicActive = isSysActive ? (sys.status === "Playing") : (!!s.musicPlaying || !!(s.player && s.player.playing));
+  const btnMusicEl = $("#btnMusic");
+  if (btnMusicEl) {
+    btnMusicEl.classList.toggle("active", isMusicActive);
+    if (isSysActive && sys.title) {
+      btnMusicEl.title = `${sys.status === "Playing" ? "▶ Playing" : "⏸ Paused"}: ${sys.title}${sys.artist ? " — " + sys.artist : ""} (${sys.app || "PC Media"})`;
+    } else {
+      btnMusicEl.title = "Ambient sound / PC Media controller";
+    }
+  }
+  
+  const btnNext = $("#btnNext");
+  if (btnNext) {
+    if (s.mode === "pomodoro") {
+      btnNext.style.display = "inline-block";
+      btnNext.textContent = s.phase === "focus" ? "End" : "Skip";
+      btnNext.title = s.phase === "focus" ? "End focus session" : "Skip break phase";
+    } else if (s.mode === "tracking") {
+      btnNext.style.display = "inline-block";
+      btnNext.textContent = "End";
+      btnNext.title = "End and save focus session";
+    } else {
+      btnNext.style.display = "none";
+    }
+  }
+
+  const cnt = (s.subtasks || []).length;
+  $("#subCount").textContent = `${cnt} ${cnt === 1 ? "task" : "tasks"} included`;
+  // dock peek — live time, phase, progress (cheap text updates)
+  document.body.classList.toggle("running", !!s.running);
+  const remSec = Math.max(0, s.remaining);
+  if (remSec >= 3600) {
+    const dh = Math.floor(remSec / 3600);
+    const dm = Math.floor((remSec % 3600) / 60);
+    $("#dockTime").textContent = `${dh}h ${String(dm).padStart(2, '0')}m`;
+  } else {
+    const dm = Math.floor(remSec / 60);
+    const ds = remSec % 60;
+    $("#dockTime").textContent = dm + ":" + String(ds).padStart(2, "0");
+  }
+  $("#dockPhase").textContent = s.mode !== "pomodoro"
+    ? (s.mode === "countdown" ? "Countdown" : "Tracking")
+    : (s.phase === "focus" ? "Focus" : s.phase === "short" ? "Break" : "Long break");
+  $("#dockSess").textContent = s.mode === "pomodoro" ? `${s.session}/${s.loops} session` : "";
+  const dTotal = s.mode === "pomodoro" ? s.durations[s.phase]
+    : s.mode === "countdown" ? s.durations.countdown : 0;
+  $("#dockFill").style.width = dTotal ? Math.min(100, (1 - s.remaining / dTotal) * 100).toFixed(1) + "%" : "0%";
+  // rebuild the list ONLY when task structure changes — update live focusSec in-place without blinking!
+  const structList = (s.subtasks || []).map(it => ({ ...it, focusSec: 0 }));
+  const subsKey = JSON.stringify(structList) + "|" + (s.activeSubtaskId || "") + "|" + Array.from(activeSubAdd).join(",") + "|" + (!s.settings || s.settings.autoBacklog !== false ? "1" : "0");
+  if (subsKey !== lastSubsKey){
+    lastSubsKey = subsKey;
+    const host = $("#sublist"); host.innerHTML = "";
+    const PRIO_CLASSES = ["p0","p1","p2","p3"];
+    const PRIO_TITLES = ["No priority (click to change)","Low priority","Medium priority","High priority"];
+    let dragSrcIdx = -1;
+    const clearDropMarks = () => host.querySelectorAll(".sit-group.drop-above, .sit-group.drop-below").forEach(el => el.classList.remove("drop-above", "drop-below"));
+    const autoFold = !s.settings || s.settings.autoBacklog !== false;
+    const nowTs = Date.now();
+    s.subtasks.forEach((it, i) => {
+      if (autoFold && !it.done && (!s.activeSubtaskId || it.id !== s.activeSubtaskId) && typeof it.updatedAt === "number" && (nowTs - it.updatedAt) >= 7 * 86400000) {
+        return;
+      }
+      const group = document.createElement("div");
+      group.className = "sit-group";
+
+      // Main task row
+      const isFocusedTask = !!(it.id && s.activeSubtaskId === it.id && !it.done);
+      const row = document.createElement("div");
+      row.className = "sit" + (it.done ? " done" : "") + (isFocusedTask ? " focused" : "");
+      row.style.animationDelay = (i * 0.03) + "s";
+      row.draggable = true;
+      row.addEventListener("dragstart", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.isContentEditable)) { e.preventDefault(); return; }
+        dragSrcIdx = i;
+        row.classList.add("dragging");
+        if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(i)); }
+      });
+      row.addEventListener("dragend", () => {
+        row.classList.remove("dragging");
+        clearDropMarks();
+        dragSrcIdx = -1;
+      });
+      group.addEventListener("dragover", (e) => {
+        if (dragSrcIdx < 0 || dragSrcIdx === i) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+        clearDropMarks();
+        const rect = group.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < rect.height / 2;
+        group.classList.add(before ? "drop-above" : "drop-below");
+      });
+      group.addEventListener("dragleave", (e) => {
+        if (!group.contains(e.relatedTarget)) group.classList.remove("drop-above", "drop-below");
+      });
+      group.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (dragSrcIdx < 0 || dragSrcIdx === i) { clearDropMarks(); return; }
+        const rect = group.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < rect.height / 2;
+        let targetIdx = before ? i : i + 1;
+        if (dragSrcIdx < targetIdx) targetIdx -= 1;
+        clearDropMarks();
+        if (targetIdx !== dragSrcIdx && targetIdx >= 0) {
+          api.cmd("reorderSub", { from: dragSrcIdx, to: targetIdx });
+        }
+        dragSrcIdx = -1;
+      });
+      
+      // checkbox
+      const cb = document.createElement("span");
+      cb.className = "cbox" + (it.done ? " done" : "");
+      cb.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
+      cb.addEventListener("click", () => api.cmd("toggleSub", i));
+
+      // priority dot
+      const prio = document.createElement("span");
+      const pLevel = it.priority || 0;
+      prio.className = "prio " + PRIO_CLASSES[pLevel];
+      prio.title = PRIO_TITLES[pLevel];
+      prio.addEventListener("click", () => {
+        const next = ((it.priority || 0) + 1) % 4;
+        api.cmd("setSubPriority", { i, priority: next });
+      });
+
+      // label
+      const tx = document.createElement("span");
+      tx.className = "sit-lbl";
+      tx.textContent = it.t;
+      tx.title = "Double-click to edit";
+      tx.addEventListener("dblclick", () => {
+        const inp = document.createElement("input");
+        inp.className = "renInp";
+        inp.value = it.t;
+        tx.replaceWith(inp);
+        inp.focus(); inp.select();
+        let doneOnce = false;
+        const done = (save) => {
+          if (doneOnce) return; doneOnce = true;
+          const v = inp.value.trim();
+          lastSubsKey = "";
+          if (save && v && v !== it.t) api.cmd("renameSub", { i, t: v });
+          else syncHeight();
+        };
+        inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") done(true); else if (ev.key === "Escape") done(false); });
+        inp.addEventListener("blur", () => done(true));
+      });
+
+      row.appendChild(cb);
+      row.appendChild(prio);
+      row.appendChild(tx);
+
+      if ((it.focusSec && it.focusSec >= 60) || it.estSec) {
+        const actMin = Math.round((it.focusSec || 0) / 60);
+        const estMin = it.estSec ? Math.round(it.estSec / 60) : 0;
+        const ec = document.createElement("span");
+        ec.className = "est-chip" + (estMin && actMin > estMin ? " over" : "");
+        if (it.id) ec.setAttribute("data-focus-chip-id", it.id);
+        ec.textContent = estMin ? `${actMin}m/${estMin}m` : `${actMin}m`;
+        ec.title = estMin ? `Tracked ${actMin}m of ${estMin}m estimate` : `Tracked ${actMin}m`;
+        row.appendChild(ec);
+      }
+
+      const subList = Array.isArray(it.subtasks) ? it.subtasks : [];
+      const hasBranch = subList.length > 0 || activeSubAdd.has(i);
+
+      let fold = null;
+      if (subList.length > 0) {
+        const doneSubs = subList.filter(c => c.done).length;
+        const badge = document.createElement("span");
+        badge.className = "tbadge";
+        badge.textContent = `${doneSubs}/${subList.length}`;
+        badge.title = "Subtasks progress (click to toggle)";
+        badge.addEventListener("click", (e) => {
+          e.stopPropagation();
+          it.collapsed = !it.collapsed;
+          api.cmd("toggleSubCollapsed", i);
+          if (fold) fold.classList.toggle("collapsed", it.collapsed);
+          const br = group.querySelector(".sub-branch");
+          if (br) br.classList.toggle("collapsed", it.collapsed);
+          syncHeight();
+        });
+        row.appendChild(badge);
+
+        fold = document.createElement("span");
+        fold.className = "foldbtn" + (it.collapsed ? " collapsed" : "");
+        fold.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
+        fold.title = "Toggle subtasks";
+        fold.addEventListener("click", (e) => {
+          e.stopPropagation();
+          it.collapsed = !it.collapsed;
+          api.cmd("toggleSubCollapsed", i);
+          fold.classList.toggle("collapsed", it.collapsed);
+          const br = group.querySelector(".sub-branch");
+          if (br) br.classList.toggle("collapsed", it.collapsed);
+          syncHeight();
+        });
+        row.appendChild(fold);
+      }
+
+      if (!it.done && it.id) {
+        const pin = document.createElement("button");
+        pin.className = "pin-btn";
+        pin.title = isFocusedTask ? "Focusing on this task (click to unpin)" : "Pin as active focus task";
+        pin.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='currentColor'/></svg>";
+        pin.addEventListener("click", (e) => { e.stopPropagation(); api.cmd("setActiveSubtask", it.id); });
+        row.appendChild(pin);
+      }
+
+      // options button (...)
+      const more = document.createElement("button");
+      more.className = "more"; more.title = "Task options";
+      more.innerHTML = "<svg viewBox='0 0 24 24' fill='currentColor'><circle cx='5.5' cy='12' r='1.5'/><circle cx='12' cy='12' r='1.5'/><circle cx='18.5' cy='12' r='1.5'/></svg>";
+      more.addEventListener("click", (e) => { e.stopPropagation(); openWidgetTaskMenu(e, i); });
+      row.appendChild(more);
+
+      group.appendChild(row);
+
+      // Render nested subtasks ONLY if branch exists
+      if (hasBranch) {
+        const branch = document.createElement("div");
+        branch.className = "sub-branch" + (it.collapsed ? " collapsed" : "");
+
+        subList.forEach((sub, j) => {
+          const subItem = document.createElement("div");
+          subItem.className = "sub-item" + (sub.done ? " done" : "");
+
+          const scb = document.createElement("span");
+          scb.className = "cbox" + (sub.done ? " done" : "");
+          scb.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
+          scb.addEventListener("click", () => api.cmd("toggleSub", { parentIndex: i, childIndex: j }));
+
+          const sprio = document.createElement("span");
+          const spLevel = sub.priority || 0;
+          sprio.className = "prio " + PRIO_CLASSES[spLevel];
+          sprio.title = PRIO_TITLES[spLevel];
+          sprio.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = ((sub.priority || 0) + 1) % 4;
+            api.cmd("setSubPriority", { parentIndex: i, childIndex: j, priority: next });
+          });
+
+          const stx = document.createElement("span");
+          stx.className = "sub-lbl";
+          stx.textContent = sub.t;
+          stx.title = "Double-click to edit";
+          stx.addEventListener("dblclick", () => {
+            const inp = document.createElement("input");
+            inp.className = "renInp";
+            inp.value = sub.t;
+            stx.replaceWith(inp);
+            inp.focus(); inp.select();
+            let doneOnce = false;
+            const done = (save) => {
+              if (doneOnce) return; doneOnce = true;
+              const v = inp.value.trim();
+              lastSubsKey = "";
+              if (save && v && v !== sub.t) api.cmd("renameSub", { parentIndex: i, childIndex: j, t: v });
+              else syncHeight();
+            };
+            inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") done(true); else if (ev.key === "Escape") done(false); });
+            inp.addEventListener("blur", () => done(true));
+          });
+
+          const sdel = document.createElement("span");
+          sdel.className = "sub-del";
+          sdel.title = "Remove subtask";
+          sdel.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 6l12 12M18 6 6 18'/></svg>";
+          sdel.addEventListener("click", (e) => {
+            e.stopPropagation();
+            api.cmd("delSub", { parentIndex: i, childIndex: j });
+          });
+
+          subItem.appendChild(scb);
+          subItem.appendChild(sprio);
+          subItem.appendChild(stx);
+          subItem.appendChild(sdel);
+          branch.appendChild(subItem);
+        });
+
+        // Inline Add Subtask input row under this task - ONLY if activeSubAdd.has(i)
+        if (activeSubAdd.has(i)) {
+          const addSubRow = document.createElement("div");
+          addSubRow.className = "sub-add";
+          addSubRow.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M12 5v14M5 12h14'/></svg>";
+          const addSubInp = document.createElement("input");
+          addSubInp.placeholder = "Add sub task...";
+          addSubInp.maxLength = 120;
+          addSubInp.spellcheck = false;
+          addSubInp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && addSubInp.value.trim()){
+              api.cmd("addSub", { parentIndex: i, t: addSubInp.value.trim() });
+              addSubInp.value = "";
+            } else if (e.key === "Escape") {
+              activeSubAdd.delete(i);
+              lastSubsKey = "";
+              render(s);
+              syncHeight();
+            }
+          });
+          addSubInp.addEventListener("blur", () => {
+            if (!addSubInp.value.trim()) {
+              activeSubAdd.delete(i);
+              lastSubsKey = "";
+              render(s);
+              syncHeight();
+            }
+          });
+          addSubInp.addEventListener("click", (e) => e.stopPropagation());
+          addSubRow.appendChild(addSubInp);
+          branch.appendChild(addSubRow);
+          setTimeout(() => addSubInp.focus(), 30);
+        }
+
+        group.appendChild(branch);
+      }
+
+      host.appendChild(group);
+    });
+
+    // Add Main Task input row at the bottom of the list
+    const addRow = document.createElement("div");
+    addRow.className = "addrow-w";
+    addRow.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M12 5v14M5 12h14'/></svg>";
+    const addInp = document.createElement("input");
+    addInp.placeholder = "Add task (e.g. Ship API ~2)";
+    addInp.maxLength = 120;
+    addInp.spellcheck = false;
+    addInp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && addInp.value.trim()){
+        api.cmd("addSub", addInp.value.trim());
+        addInp.value = "";
+      }
+    });
+    addInp.addEventListener("click", (e) => e.stopPropagation());
+    addRow.appendChild(addInp);
+    host.appendChild(addRow);
+    syncHeight();
+  } else {
+    // Update live focus duration badges in-place on 1s ticks without flickering tasks
+    (s.subtasks || []).forEach(it => {
+      if (!it || !it.id) return;
+      const chip = document.querySelector(`#sublist [data-focus-chip-id="${it.id}"]`);
+      if (chip) {
+        const actMin = Math.round((it.focusSec || 0) / 60);
+        const estMin = it.estSec ? Math.round(it.estSec / 60) : 0;
+        chip.textContent = estMin ? `${actMin}m/${estMin}m` : `${actMin}m`;
+        chip.classList.toggle("over", !!(estMin && actMin > estMin));
+      }
+    });
+  }
+  if (s.musicPlaying && !amb) startAmbient();
+  if (!s.musicPlaying && amb) stopAmbient();
+  syncPlayer(s);
+  // optional metronome tick while focusing
+  if (s.running && s.mode === "pomodoro" && s.phase === "focus" &&
+      s.settings && s.settings.tick && s.remaining !== lastTickSec &&
+      s.settings.sound !== false){
+    lastTickSec = s.remaining;
+    tickSound();
+  }
+}
+
+/* ---- track player engine (widget hosts the audio, dashboard remote-controls it) ---- */
+const tp = $("#tplayer");
+tp.volume = .85;
+let loadedIdx = -1, lastSeekN = 0;
+function syncPlayer(s){
+  const pl = s.player;
+  if (!pl || !pl.tracks || !pl.tracks.length) return;
+  if (typeof pl.vol === "number") tp.volume = pl.vol;
+  if (loadedIdx !== pl.idx){
+    loadedIdx = pl.idx;
+    const encTrack = encodeURIComponent(pl.tracks[pl.idx].file);
+    const safeDir = (cur.musicDir || "").replace(/\\/g, '/');
+    tp.src = safeDir ? `file:///${encodeURI(safeDir)}/${encTrack}` : `assets/music/${encTrack}`;
+  }
+  if ((pl.seekN | 0) !== lastSeekN){
+    lastSeekN = pl.seekN | 0;
+    try { tp.currentTime = pl.seekPos || 0; } catch (e) { /* not loaded yet */ }
+  }
+  if (pl.playing && tp.paused) tp.play().catch(() => {});
+  else if (!pl.playing && !tp.paused) tp.pause();
+}
+setInterval(() => {
+  if (!cur || !cur.player || !cur.player.playing || tp.paused) return;
+  api.cmd("playerPos", { pos: tp.currentTime | 0, dur: (tp.duration | 0) || 0 });
+}, 1000);
+tp.addEventListener("ended", () => {
+  if (cur && cur.player && cur.player.repeat){ tp.currentTime = 0; tp.play().catch(() => {}); }
+  else api.cmd("playerCtl", { action: "next" });
+});
+tp.addEventListener("loadedmetadata", () => {
+  api.cmd("playerPos", { pos: tp.currentTime | 0, dur: (tp.duration | 0) || 0 });
+});
+/* ================= widget responsive scaling ================= */
+const BASE_W = 394;
+let zoom = +(localStorage.getItem("dailo.zoom") || 1);
+let sizeTimer = 0;
+
+function syncSize(withW){
+  if (document.body.classList.contains("docked")) return;
+  requestAnimationFrame(() => {
+    const r = $("#shell").getBoundingClientRect();
+    let extra = 0;
+    const m = $("#tpick");
+    if (m && m.classList.contains("open")) {
+       const mRect = m.getBoundingClientRect();
+       if (mRect.bottom > r.bottom) extra = mRect.bottom - r.bottom;
+    }
+    const p = { h: Math.ceil(r.height + extra) };
+    if (withW) p.w = Math.ceil(r.width);
+    if (Math.abs(p.h - window.innerHeight) <= 1 &&
+        (!withW || Math.abs(p.w - window.innerWidth) <= 1)) return;
+    api.ui("resize", p);
+  });
+}
+const syncHeight = () => syncSize(false);
+
+function applyZoom(save){
+  document.body.style.zoom = zoom;
+  if (save) localStorage.setItem("dailo.zoom", zoom);
+  syncSize(true);
+}
+function setZoom(z){
+  const nz = Math.min(1.3, Math.max(0.5, Math.round(z * 100) / 100));
+  if (nz === zoom) return;
+  zoom = nz;
+  applyZoom(true);
+}
+
+/* ---- Card resize grips drag engine ---- */
+let edgeResize = null;
+function initResizeGrips() {
+  document.querySelectorAll("[data-resize]").forEach(grip => {
+    grip.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || document.body.classList.contains("docked")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = $("#card").getBoundingClientRect();
+      edgeResize = {
+        id: e.pointerId,
+        x: e.screenX,
+        y: e.screenY,
+        zoom,
+        width: rect.width,
+        height: rect.height,
+        direction: grip.dataset.resize
+      };
+      grip.setPointerCapture(e.pointerId);
+    });
+    
+    grip.addEventListener("pointermove", e => {
+      if (!edgeResize || edgeResize.id !== e.pointerId) return;
+      if (document.body.classList.contains("docked")) { edgeResize = null; return; }
+      const dx = (e.screenX - edgeResize.x) / edgeResize.width;
+      const dy = (e.screenY - edgeResize.y) / edgeResize.height;
+      const delta = edgeResize.direction === "e" ? dx : edgeResize.direction === "s" ? dy
+        : (Math.abs(dx) > Math.abs(dy) ? dx : dy);
+      setZoom(edgeResize.zoom * (1 + delta));
+    });
+    
+    const finish = e => {
+      if (!edgeResize || edgeResize.id !== e.pointerId) return;
+      edgeResize = null;
+      if (grip.hasPointerCapture(e.pointerId)) {
+        try { grip.releasePointerCapture(e.pointerId); } catch(err){}
+      }
+    };
+    
+    grip.addEventListener("pointerup", finish);
+    grip.addEventListener("pointercancel", finish);
+    grip.addEventListener("lostpointercapture", finish);
+  });
+}
+
+/* native edge-drag: width drives the scale, height follows content */
+window.addEventListener("resize", () => {
+  if (document.body.classList.contains("docked") || window.innerWidth <= 168) return;
+  const z = Math.min(1.3, Math.max(0.5, window.innerWidth / BASE_W));
+  if (Math.abs(z - zoom) > 0.008){
+    zoom = Math.round(z * 1000) / 1000;
+    document.body.style.zoom = zoom;
+    localStorage.setItem("dailo.zoom", zoom);
+  }
+  clearTimeout(sizeTimer);
+  sizeTimer = setTimeout(() => syncSize(true), 120);
+});
+
+/* ---- editable task on widget ---- */
+function openTpick() {
+  buildTpick();
+  const m = $("#tpick");
+  if (m) m.classList.add("open");
+  const tw = $("#taskWrap");
+  if (tw) tw.classList.add("open");
+}
+
+function closeTpick() {
+  const m = $("#tpick");
+  if (m) m.classList.remove("open");
+  const tw = $("#taskWrap");
+  if (tw) tw.classList.remove("open");
+}
+
+function buildTpick(){
+  const m = $("#tpick");
+  m.innerHTML = "";
+  m.onclick = (e) => e.stopPropagation();
+  m.onmousedown = (e) => e.stopPropagation();
+
+  const tasks = (cur && cur.tasks) || [];
+  tasks.forEach(t => {
+    const it = document.createElement("div");
+    const isActive = t.id === cur.activeTask;
+    it.className = "cmi" + (isActive ? " on" : "");
+    const subs = t.subtasks || [];
+    const done = subs.filter(x => x.done).length;
+    const checkIco = isActive
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" style="margin-right:6px;flex:0 0 auto;color:var(--accent);"><path d="M20 6L9 17l-5-5"/></svg>`
+      : `<span style="width:12px;margin-right:6px;flex:0 0 auto;"></span>`;
+    it.innerHTML = checkIco;
+    const nameSpan = document.createElement("span");
+    nameSpan.style.cssText = "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;";
+    nameSpan.textContent = t.name || "General";
+    const countSpan = document.createElement("span");
+    countSpan.style.cssText = "font-size:9.5px;color:var(--ink3);font-variant-numeric:tabular-nums;margin-left:8px;flex:0 0 auto;";
+    countSpan.textContent = `${done}/${subs.length}`;
+    it.appendChild(nameSpan);
+    it.appendChild(countSpan);
+    
+    if (tasks.length > 1){
+      const dx = document.createElement("span");
+      dx.className = "tdel"; dx.title = "Delete subject";
+      dx.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' width='11' height='11'><path d='M6 6l12 12M18 6 6 18'/></svg>";
+      dx.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        api.cmd("delTask", t.id);
+        setTimeout(buildTpick, 60);
+      });
+      it.appendChild(dx);
+    }
+    
+    it.addEventListener("click", (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      api.cmd("switchTask", t.id);
+      closeTpick();
+    });
+    m.appendChild(it);
+  });
+
+  const nw = document.createElement("div");
+  nw.className = "cmi new";
+  nw.textContent = "+ New subject…";
+  nw.addEventListener("click", (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const inp = document.createElement("input");
+    inp.className = "renInp"; inp.placeholder = "Subject name…";
+    inp.style.margin = "4px"; inp.style.display = "block"; inp.style.width = "calc(100% - 8px)";
+    nw.replaceWith(inp);
+    inp.focus();
+    inp.addEventListener("click", (ev) => ev.stopPropagation());
+    inp.addEventListener("keydown", (ev) => {
+      ev.stopPropagation();
+      if (ev.key === "Enter" && inp.value.trim()){
+        api.cmd("addTask", inp.value.trim());
+        closeTpick();
+      } else if (ev.key === "Escape") {
+        closeTpick();
+      }
+    });
+  });
+  m.appendChild(nw);
+}
+
+$("#taskWrap").addEventListener("click", (e) => {
+  if (document.body.classList.contains("docked")) return;
+  e.stopPropagation();
+  const m = $("#tpick");
+  if (m.classList.contains("open")) {
+    closeTpick();
+  } else {
+    openTpick();
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#tpick") && !e.target.closest("#taskWrap")){
+    closeTpick();
+  }
+});
+
+/* ---- wiring ---- */
+$("#btnLoop")?.addEventListener("click", () => api.cmd("toggleLoopFocus"));
+$("#btnPlay").addEventListener("click", () => { ensureCtx(); api.cmd("toggle"); });
+$("#btnStop").addEventListener("click", () => api.cmd("reset"));
+$("#btnMusic").addEventListener("click", () => {
+  ensureCtx();
+  if (cur && cur.systemMedia && cur.systemMedia.active) {
+    api.cmd("mediaToggle");
+  } else if (cur && cur.player && cur.player.tracks.length) {
+    api.cmd("playerCtl", { action: "toggle" });
+  } else {
+    api.cmd("music");
+  }
+});
+let ambRestartTimer = null;
+$("#btnMusic").addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  ambIdx = (ambIdx + 1) % AMB_CHANNELS.length;
+  localStorage.setItem("dailo.amb", ambIdx);
+  toast("♪ " + AMB_CHANNELS[ambIdx]);
+  if (amb){
+    clearTimeout(ambRestartTimer);
+    stopAmbient();
+    ambRestartTimer = setTimeout(startAmbient, 600);
+  }
+});
+$("#btnWBank")?.addEventListener("click", () => api.cmd("useEarnedBreak"));
+let wCheckTimer = null, wCheckLogId = null;
+function showWidgetCheckin(v) {
+  const box = $("#wCheckin");
+  if (!box || !v) return;
+  if (wCheckLogId === v.logId && box.classList.contains("show")) return;
+  wCheckLogId = v.logId || null;
+  const mins = Math.max(1, Math.round((v.durSec || 60) / 60));
+  const title = v.taskTitle || v.subject || "Focus";
+  const lbl = $("#wCheckLbl");
+  if (lbl) lbl.textContent = `${mins}m logged · ${title}`;
+  box.classList.add("show");
+  clearTimeout(wCheckTimer);
+  wCheckTimer = setTimeout(() => {
+    box.classList.remove("show");
+    syncHeight();
+  }, 45000);
+  syncHeight();
+}
+document.querySelectorAll("#wCheckin [data-wq]").forEach(b => b.addEventListener("click", () => {
+  if (wCheckLogId) api.cmd("tagLastSession", { id: wCheckLogId, rating: b.dataset.wq });
+  $("#wCheckin").classList.remove("show");
+  clearTimeout(wCheckTimer);
+  syncHeight();
+}));
+$("#btnWFlow")?.addEventListener("click", () => {
+  api.cmd("extendFlow", 5);
+  $("#wCheckin").classList.remove("show");
+  clearTimeout(wCheckTimer);
+  syncHeight();
+});
+$("#btnWCheckClose")?.addEventListener("click", () => {
+  api.cmd("dismissCheckin");
+  $("#wCheckin").classList.remove("show");
+  clearTimeout(wCheckTimer);
+  syncHeight();
+});
+$("#btnHide").addEventListener("click", () => api.ui("hide"));
+$("#btnDash").addEventListener("click", () => api.ui("openDashboard"));
+const MODES = ["pomodoro", "tracking", "countdown"];
+const MODENAMES = { pomodoro: "Pomodoro mode", tracking: "Tracking mode", countdown: "Countdown mode" };
+function cycleMode() {
+  const curM = (cur && cur.mode) || "pomodoro";
+  const next = MODES[(MODES.indexOf(curM) + 1) % MODES.length];
+  api.cmd("setMode", next);
+  toast(MODENAMES[next]);
+}
+$("#btnMode").addEventListener("click", cycleMode);
+$("#titleWrap").addEventListener("click", cycleMode);
+$("#btnNext").addEventListener("click", () => {
+  if (cur && cur.mode === "tracking" && cur.remaining <= 0 && !cur.running) {
+    toast("Start tracking first");
+    return;
+  }
+  api.cmd("nextPhase");
+});
+
+/* ---- direct time edit ---- */
+let editingTime = false;
+function openTimeEdit() {
+  if (!cur || (cur.mode !== "pomodoro" && cur.mode !== "countdown")) return;
+  editingTime = true;
+  $("#mx").style.opacity = "0";
+  const edit = $("#mxEdit");
+  edit.style.display = "block";
+  const rem = Math.max(0, cur.remaining || 0);
+  const m = Math.floor(rem / 60);
+  const s = rem % 60;
+  edit.value = s > 0 ? `${m}:${String(s).padStart(2, "0")}` : String(m || (cur.mode === "countdown" ? 10 : 25));
+  edit.focus();
+  edit.select();
+}
+$("#timerWrap").addEventListener("dblclick", (e) => {
+  if (e.target.closest(".mx-edit")) return;
+  openTimeEdit();
+});
+function commitTimeEdit() {
+  if (!editingTime) return;
+  editingTime = false;
+  $("#mx").style.opacity = "";
+  const edit = $("#mxEdit");
+  edit.style.display = "none";
+  let val = edit.value.trim();
+  if (!val) return;
+  let sec = 0;
+  if (val.includes(":")) {
+    const p = val.split(":");
+    sec = (parseInt(p[0])||0)*60 + (parseInt(p[1])||0);
+  } else {
+    sec = (parseInt(val)||0)*60;
+  }
+  if (sec > 0) {
+    api.cmd("setRemaining", sec);
+    toast(`Set to ${Math.floor(sec/60)}m${sec%60 ? " " + (sec%60) + "s" : ""}`);
+  }
+}
+$("#mxEdit").addEventListener("blur", commitTimeEdit);
+$("#mxEdit").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") commitTimeEdit();
+  if (e.key === "Escape") { editingTime = false; $("#mx").style.opacity = ""; $("#mxEdit").style.display = "none"; }
+});
+
+/* ---- widget task context menu ---- */
+let wtmIdx = -1;
+function openWidgetTaskMenu(e, i) {
+  wtmIdx = i;
+  const m = $("#taskmenu");
+  m.classList.add("open");
+  const btn = (e.currentTarget || e.target.closest("button") || e.target);
+  const shell = $("#shell");
+  const sRect = shell ? shell.getBoundingClientRect() : { left: 0, top: 0 };
+  const btnRect = btn.getBoundingClientRect();
+  const currentScale = zoom || 1.0;
+  
+  // Coordinates relative to #shell
+  const btnLeft = (btnRect.left - sRect.left) / currentScale;
+  const btnRight = (btnRect.right - sRect.left) / currentScale;
+  const btnBottom = (btnRect.bottom - sRect.top) / currentScale;
+  
+  const menuW = (m.offsetWidth || 135);
+  let left = btnRight - menuW;
+  if (left < 10) left = 10;
+  let top = btnBottom + 4;
+  
+  m.style.left = Math.round(left) + "px";
+  m.style.top = Math.round(top) + "px";
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#taskmenu") && !e.target.closest(".more")) {
+    $("#taskmenu").classList.remove("open");
+  }
+});
+$("#tmAddSub").addEventListener("click", () => {
+  $("#taskmenu").classList.remove("open");
+  const i = wtmIdx;
+  if (i < 0) return;
+  activeSubAdd.add(i);
+  if (cur && cur.subtasks && cur.subtasks[i]) cur.subtasks[i].collapsed = false;
+  lastSubsKey = "";
+  if (cur) render(cur);
+  syncHeight();
+});
+$("#tmRename").addEventListener("click", () => {
+  $("#taskmenu").classList.remove("open");
+  const i = wtmIdx;
+  if (i < 0) return;
+  const groups = document.querySelectorAll("#sublist .sit-group");
+  if (groups[i]) {
+    const lbl = groups[i].querySelector(".sit-lbl");
+    if (lbl) lbl.dispatchEvent(new MouseEvent("dblclick"));
+  }
+});
+$("#tmDelete").addEventListener("click", () => {
+  $("#taskmenu").classList.remove("open");
+  const i = wtmIdx;
+  if (i >= 0) api.cmd("delSub", i);
+});
+
+const STYLES = ["dots", "flip", "text", "seg", "mono", "ring"];
+const STYLENAME = { dots:"Dot matrix", flip:"Flip clock", text:"Type", seg:"LCD", mono:"Chrono", ring:"Dial" };
+let toastT = 0;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 950);
+}
+$("#btnClock").addEventListener("click", () => {
+  const next = STYLES[(STYLES.indexOf(curClockStyle || "dots") + 1) % STYLES.length];
+  api.cmd("setClockStyle", next);
+  toast(STYLENAME[next]);
+});
+$("#subbar").addEventListener("click", () => {
+  expanded = !expanded;
+  $("#subbar").classList.toggle("open", expanded);
+  $("#sublist").classList.toggle("open", expanded);
+  syncHeight();
+});
+
+/* ---- quick note ---- */
+function toggleNote(open){
+  const w = $("#notewrap");
+  const on = open != null ? open : !w.classList.contains("open");
+  w.classList.toggle("open", on);
+  if (on) setTimeout(() => $("#noteText").focus(), 30);
+  syncHeight();
+}
+function saveNote(){
+  const t = $("#noteText").value.trim();
+  if (!t){ toggleNote(false); return; }
+  api.cmd("addNote", t);
+  $("#noteText").value = "";
+  toggleNote(false);
+  toast("Note saved ✓");
+}
+$("#btnNote")?.addEventListener("click", () => toggleNote());
+$("#noteSave").addEventListener("click", saveNote);
+$("#noteText").addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); saveNote(); }
+  else if (e.key === "Escape"){ e.preventDefault(); toggleNote(false); }
+});
+document.addEventListener("keydown", (e) => {
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if ((e.ctrlKey || e.metaKey) && (e.key === "=" || e.key === "+")){ e.preventDefault(); setZoom(zoom + .05); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key === "-"){ e.preventDefault(); setZoom(zoom - .05); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl+R etc. must never hit single-key shortcuts
+  if (e.key === " "){ e.preventDefault(); ensureCtx(); api.cmd("toggle"); }
+  else if (e.key === "Escape") api.ui("hide");
+  else if (e.key.toLowerCase() === "r") api.cmd("reset");
+  else if (e.key.toLowerCase() === "n"){ e.preventDefault(); toggleNote(true); }
+});
+document.addEventListener("wheel", (e) => {
+  if (!e.ctrlKey || document.body.classList.contains("docked")) return;
+  e.preventDefault();
+  setZoom(zoom + (e.deltaY < 0 ? 0.05 : -0.05));
+}, { passive:false });
+api.onEvt(v => {
+  if (v && v.type === "sessionCompletedCheckin") showWidgetCheckin(v);
+  if (v.type === "sound" && cur && cur.settings && cur.settings.sound !== false) {
+    const isBreak = v.event === "break_end";
+    const profile = isBreak
+      ? (cur.settings.soundProfileBreak || "chime")
+      : (cur.settings.soundProfileFocus || cur.settings.soundProfile || "zen");
+    if (window.dailoSynth) window.dailoSynth.play(profile, v.event, cur.settings.customSounds);
+  }
+  if (v && v.type === "chime" && !(cur && cur.settings && cur.settings.sound === false)) chime(v.kind);
+});
+if (api.onView) api.onView((v) => {
+  document.body.classList.toggle("docked", !!v.docked);
+  document.body.classList.toggle("peek", !!v.peek);
+  document.body.style.zoom = v.docked ? 1 : zoom;
+  if (!v.docked) syncSize(true);
+});
+
+(async () => {
+  initResizeGrips();
+  applyZoom(true);
+  const s = await api.getState();
+  render(s);
+  api.onState(render);
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,3384 @@
+<!doctype html>
+<html data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https://i.ytimg.com; media-src 'self' data: file:; font-src 'self'; connect-src 'none';">
+  <title>Dailo — Focus Session</title>
+  <link rel="stylesheet" href="clock.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+
+<body>
+  <div class="win">
+
+    <nav class="rail">
+      <div class="logo" title="Dailo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35" />
+          <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" />
+          <path d="M12 8v4l2.8 1.8" />
+        </svg>
+      </div>
+      <button class="ri on" id="railFocus" data-view="focus" title="Focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a9 9 0 0 0 9 9 9 9 0 0 0-9 9 9 9 0 0 0-9-9 9 9 0 0 0 9-9Z" />
+        </svg></button>
+      <button class="ri" id="railAnalytics" title="Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg></button>
+      <span class="grow"></span>
+      <button class="ri" id="railSettings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1.03 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg></button>
+    </nav>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="crumb">
+          <span class="muted">Workspace</span>
+          <span class="muted">/</span>
+          <span class="crumbbtn" id="crumbSess">Default</span>
+          <svg class="crumbbtn" id="crumbChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M6.5 9.5 12 15l5.5-5.5" />
+          </svg>
+          <div class="cmenu" id="cmenu"></div>
+        </div>
+        <div class="tbs">
+          <button class="tb-upd" id="btnUpdatePill" title="Software Update"><span class="upd-dot"></span><span id="txtUpdatePill">Update</span></button>
+          <button class="tb" id="btnCmdK" title="Command Palette (Ctrl+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <button class="tb" id="btnTopNote" title="Quick Note (N · Ctrl+Alt+N)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </button>
+          <button class="tb" id="btnTopWidget" title="Toggle Floating Widget (W · Alt+Shift+D)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <rect x="11" y="9" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.22" />
+            </svg>
+          </button>
+          <button class="tb" id="btnHelp" title="Keyboard Shortcuts (?)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.2a2.5 2.5 0 0 1 4.7 1.1c0 1.6-2.2 2-2.2 3.4" />
+              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+            </svg>
+          </button>
+          <span class="volwrap">
+            <button class="tb" id="btnMore" title="More"><svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="5.5" cy="12" r="1.5" />
+                <circle cx="12" cy="12" r="1.5" />
+                <circle cx="18.5" cy="12" r="1.5" />
+              </svg></button>
+            <div class="tmenu" id="tmenu">
+              <div class="cmi" id="tmCmdK">Command palette (Ctrl+K)</div>
+              <div class="cmi" id="tmWidget">Show widget</div>
+              <div class="cmi" id="tmNewSess">New workspace</div>
+              <div class="cmi" id="tmShortcuts">Keyboard shortcuts (?)</div>
+              <div class="cmi" id="tmRescan">Rescan music library</div>
+              <div class="cmi" id="tmExport">Export data (JSON)</div>
+              <div class="cmi" id="tmImport">Restore backup (JSON)…</div>
+              <div class="cmi" id="tmSettings">Settings…</div>
+              <div class="cmi" id="tmQuit">Quit Dailo</div>
+            </div>
+          </span>
+          <span class="wsep"></span>
+          <button class="tb" id="btnMin" title="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <path d="M5 12h14" />
+            </svg></button>
+          <button class="tb" id="btnMax" title="Maximize">
+            <svg class="ico-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5.5" y="5.5" width="13" height="13" rx="2.5" />
+            </svg>
+            <svg class="ico-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              style="display:none">
+              <rect x="7.5" y="4.5" width="12" height="12" rx="2" />
+              <path d="M4.5 8.5v10a2 2 0 0 0 2 2h10" />
+            </svg>
+          </button>
+          <button class="tb close" id="btnClose" title="Close"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg></button>
+        </div>
+      </div>
+
+      <div class="view-stage">
+        <div class="storage-banner" id="storageBanner" style="display:none;">
+          <span id="storageBannerText"></span>
+          <div class="sb-acts">
+            <button type="button" class="set-btn" id="btnBannerDiag">Copy Diagnostics</button>
+            <button type="button" class="set-btn" id="btnBannerDismiss">Dismiss</button>
+          </div>
+        </div>
+        <div class="content view-pane active" id="focusContent">
+        <div class="center">
+
+          <div class="tabs" id="modeTabs">
+            <button data-m="pomodoro" class="on">Pomodoro</button>
+            <button data-m="countdown">Countdown</button>
+            <button data-m="tracking">Tracking</button>
+          </div>
+
+          <div class="workbox">
+            <div class="taskchip" id="taskChip" title="Switch or manage subjects">
+              <svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="5" y="3" width="14" height="18" rx="3" />
+                <path d="M9 8.5h6M9 12.5h6M9 16.5h3.5" stroke-linecap="round" />
+              </svg>
+              <span class="subj-label" id="taskLabel">General</span>
+              <span class="tcount" id="taskCount"></span>
+              <button class="x" id="taskDrop" title="Switch or add subject"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 9.5l6 6 6-6" />
+                </svg></button>
+              <div class="cmenu tpick" id="tpick"></div>
+            </div>
+
+            <div class="aurawrap">
+              <div class="aura">
+                <div class="tcard">
+                  <div class="ptabs" id="phaseTabs">
+                    <button data-p="focus" class="on">Focus</button>
+                    <button data-p="short">Short break</button>
+                    <button data-p="long">Long break</button>
+                  </div>
+                  <div class="matrix-wrap" id="mxWrap">
+                    <div class="matrix" id="mx" title="Double-click to set custom time"></div>
+                    <input type="text" id="mxEdit" class="mx-edit" style="display:none;" />
+                  </div>
+                  <div class="meta">
+                    <button class="loop" id="btnLoop"
+                      title="Click to focus continuously without breaks (exceeds 50m)">LOOP</button>
+                    <span class="sess" id="sessLbl">1<span>/4 Round</span></span>
+                    <button class="bank-chip" id="btnBreakBank" title="Earned Break Bank (5:1 in Flow) — click to start break">Bank +5m</button>
+                    <span class="rem" id="remLbl">1 h 40 min</span>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="subs" id="subs"></div>
+                  <div class="addrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <input id="addSub" placeholder="Add task… (e.g. Ship API ~2)" maxlength="120" spellcheck="false"
+                      autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="runbar">
+              <button class="mini" id="btnNew" title="New session"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14" />
+                </svg></button>
+              <span class="rsep"></span>
+              <button class="mini" id="btnGear" title="Timer settings"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.2" />
+                  <path
+                    d="M12 2.8l1.2 2.5 2.7-.6 1.4 2.4 2.5 1.2-.6 2.7 1.7 2.2-1.7 2.2.6 2.7-2.5 1.2-1.4 2.4-2.7-.6-1.2 2.5-1.2-2.5-2.7.6-1.4-2.4-2.5-1.2.6-2.7L2.8 13l1.7-2.2-.6-2.7 2.5-1.2 1.4-2.4 2.7.6z" />
+                </svg></button>
+              <button class="startbtn" id="btnStart">
+                <svg id="startIco" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.5 5.5v13l10-6.5z" />
+                </svg>
+                <span id="startLbl">Start</span>
+              </button>
+              <button class="dash-next-btn" id="btnDashNext" title="End session" style="display:none;">End</button>
+
+              <div class="pop" id="pop">
+                <h4>QUICK TIMER — MINUTES</h4>
+                <div class="pop-presets" id="popPresets">
+                  <button class="pop-preset-btn" data-p="25,5,15">25 / 5</button>
+                  <button class="pop-preset-btn" data-p="50,10,20">50 / 10</button>
+                  <button class="pop-preset-btn" data-p="90,20,30">90 / 20</button>
+                </div>
+                <div class="prow"><span>Focus</span><span class="step" data-k="focus"><button
+                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="prow"><span>Short break</span><span class="step" data-k="short"><button
+                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="prow"><span>Long break</span><span class="step" data-k="long"><button
+                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="prow"><span>Countdown</span><span class="step" data-k="countdown"><button
+                      data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="prow"><span>Clock</span><span class="csrow" id="csRow"><button
+                      data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button
+                      data-cs="text">Type</button><button data-cs="seg">LCD</button><button
+                      data-cs="mono">Chrono</button><button data-cs="ring">Dial</button></span></div>
+                <div class="prow"><span>Notifications</span><span class="tgl" id="tglNotify"></span></div>
+                <div class="prow"><span>Sound alerts</span><span class="tgl" id="tglSound"></span></div>
+                <button class="pop-more-btn" id="btnOpenFullSettings" type="button">
+                  <span>All Settings, Audio &amp; Backups</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div><!-- /workbox -->
+
+        </div>
+
+        <aside class="side">
+          <div class="scard">
+            <div class="shead">
+              <span class="t">Analytics</span>
+              <span class="r"><span id="vAll" style="cursor:pointer">View all</span>
+                <span class="volwrap">
+                  <button class="pcb" id="anMore" title="Chart options"><svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="5.5" cy="12" r="1.5" />
+                      <circle cx="12" cy="12" r="1.5" />
+                      <circle cx="18.5" cy="12" r="1.5" />
+                    </svg></button>
+                  <div class="tmenu anmenu" id="anMenu">
+                    <div class="cmi" data-cm="bars">Bar chart</div>
+                    <div class="cmi" data-cm="heat">Heatmap</div>
+                    <div class="fsep" style="height:1px;background:var(--line);margin:3px 0;"></div>
+                    <div class="cmi danger" data-cm="reset" style="color:#EF4444;">Reset to 0</div>
+                  </div>
+                </span>
+              </span>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2.5 12s3.3-6.5 9.5-6.5S21.5 12 21.5 12s-3.3 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+                  <circle cx="12" cy="12" r="2.6" />
+                </svg>
+                <span class="v" id="stFocus">0<small>h</small></span>
+                <span class="k">Total focus</span>
+              </div>
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M12 3.5 21 8.5l-9 5-9-5z" />
+                  <path d="M3 13l9 5 9-5" />
+                </svg>
+                <span class="v" id="stSess">0</span>
+                <span class="k">Total sessions</span>
+              </div>
+              <div class="stat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <path
+                    d="M12 2.8s5.2 4.3 5.2 9.4a5.2 5.2 0 0 1-10.4 0c0-1.6.5-2.7 1.1-3.4.5 1.1 1.5 1.7 2.1 1.7-1.1-2.1-.1-5.2 2-7.7Z" />
+                </svg>
+                <span class="v" id="stStreak">0<small>d</small></span>
+                <span class="k">Streak</span>
+              </div>
+              <div class="stat" id="statExam" style="cursor:pointer;position:relative;" title="Set Deadline Date">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span class="v" id="stExam">--</span>
+                <span class="k">Deadline</span>
+              </div>
+            </div>
+            <div class="wkhead"><span class="l">This week</span><span class="r" id="wkTotal">0h total</span></div>
+            <div class="chart" id="chart"></div>
+            <div class="heatmap" id="heatmap"></div>
+          </div>
+
+          <div class="scard" id="playerCard">
+            <div class="shead">
+              <span class="t">Now playing</span>
+              <span class="r">
+                <span class="live-pill" id="livePill"
+                  style="display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:600;color:var(--accent);background:rgba(99,102,241,0.1);padding:2px 8px;border-radius:12px;letter-spacing:0.02em;">
+                  <span class="live-dot"
+                    style="width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;"></span>
+                  <span id="liveApp">PC MEDIA</span>
+                </span>
+              </span>
+            </div>
+            <div class="mediapanel" id="media">
+              <div class="disc"></div>
+              <div class="art">
+                <svg viewBox="0 0 96 96" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#8FC5EE" />
+                      <stop offset="1" stop-color="#4E96E2" />
+                    </linearGradient>
+                    <radialGradient id="core" cx=".5" cy=".5" r=".5">
+                      <stop offset="0" stop-color="#7A5514" />
+                      <stop offset=".7" stop-color="#5C400F" />
+                      <stop offset="1" stop-color="#4A340D" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="96" height="96" fill="url(#sky)" />
+                  <g id="petals" transform="translate(48,46)">
+                    <g fill="#F2B31D" stroke="#DA9A0F" stroke-width=".5"></g>
+                  </g>
+                  <circle cx="48" cy="46" r="11" fill="url(#core)" />
+                  <path d="M48 60 C48 74 44 82 40 90 M48 66 C42 70 36 71 30 70 M48 66 C54 70 60 71 66 70"
+                    stroke="#3E7D3A" stroke-width="3" fill="none" stroke-linecap="round" />
+                </svg>
+                <img id="albumImg" src="" alt=""
+                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:9px;display:none;z-index:2;"
+                  onload="this.style.display='block'" onerror="this.style.display='none'">
+              </div>
+            </div>
+            <div class="trkrow">
+              <div class="trk">
+                <div class="n" id="trkName">—</div>
+                <div class="a" id="trkArtist">—</div>
+              </div>
+              <div class="tacts">
+                <span class="volwrap" id="volwrap">
+                  <button class="pcb" id="btnVol" title="Volume"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                      <path d="M11 5 6.5 8.5H3v7h3.5L11 19z" />
+                      <path d="M15 9a4.2 4.2 0 0 1 0 6" stroke-linecap="round" />
+                    </svg></button>
+                  <div class="volpop" id="volpop"><input type="range" id="vol" min="0" max="100" value="85"></div>
+                </span>
+              </div>
+            </div>
+            <div class="pbar"><span id="pNow">0:00</span>
+              <div class="ptrack" id="ptrack">
+                <div class="rail2">
+                  <div class="pfill" id="pFill"></div>
+                </div>
+              </div><span id="pTot">0:00</span>
+            </div>
+            <div class="pctrl">
+              <button class="pcb" id="btnPrev" title="Previous"><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.5 5.5v13L9.5 12zM7.5 5.5v13h-2v-13z" />
+                </svg></button>
+              <button class="pp" id="btnPlayMusic" title="Play / Pause"><svg id="musicIco" viewBox="0 0 24 24"
+                  fill="currentColor">
+                  <path d="M8.5 5.5v13l10-6.5z" />
+                </svg></button>
+              <button class="pcb" id="btnNext" title="Next"><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5.5 5.5v13l9-6.5zM16.5 5.5v13h2v-13z" />
+                </svg></button>
+            </div>
+          </div>
+
+          <div class="scard" id="notesCard">
+            <div class="shead nhead" id="notesHead">
+              <span class="t">Notes</span>
+              <span class="r">
+                <button id="btnAddNote" class="na" title="New Note"
+                  style="background:none;border:none;color:var(--ink3);cursor:pointer;padding:0;margin-right:5px">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" width="13.5" height="13.5">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                </button>
+                <button id="btnAddFolder" class="na" title="New Folder"
+                  style="background:none;border:none;color:var(--ink3);cursor:pointer;padding:0;margin-right:6px">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" width="13.5" height="13.5">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                    <line x1="12" y1="11" x2="12" y2="17" />
+                    <line x1="9" y1="14" x2="15" y2="14" />
+                  </svg>
+                </button>
+                <span class="ncount" id="noteCount">0</span>
+                <svg class="nchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round">
+                  <path d="M6 9.5l6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+            <div class="note-search-bar" id="noteSearchBar" style="display:none; padding:2px 10px 8px;">
+              <div
+                style="display:flex; align-items:center; gap:6px; background:var(--panel2); border:1px solid var(--line2); border-radius:7px; padding:3.5px 8px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  style="width:11.5px;height:11.5px;color:var(--ink3);flex:0 0 auto;">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="noteSearchInp" placeholder="Search notes..."
+                  style="flex:1; background:transparent; border:none; color:var(--ink); font-size:11px; outline:none; font-family:var(--font);"
+                  spellcheck="false" />
+                <button id="noteSearchClear"
+                  style="display:none; background:none; border:none; color:var(--ink3); cursor:pointer; padding:0 2px; place-items:center;"
+                  title="Clear search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    style="width:10px;height:10px;">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="nlist" id="noteList"></div>
+          </div>
+        </aside>
+        </div>
+        <section id="analyticsView" class="view-pane"></section>
+        <section id="settingsView" class="view-pane">
+          <div class="settings-wrap">
+            <div class="settings-head">
+              <div>
+                <div class="settings-title">Settings</div>
+                <div class="settings-sub">Configure timer cycles, custom alerts, goal pace, and local backups.</div>
+              </div>
+              <span class="settings-pill">Saved locally · Open Source</span>
+            </div>
+
+            <div class="settings-grid">
+              <!-- Card 1: Timer & Flow -->
+              <div class="set-card">
+                <div class="set-card-h">
+                  <span class="set-card-t">Timer &amp; Flow</span>
+                  <span class="set-card-d">Durations, daily target &amp; cycle</span>
+                </div>
+                <div class="set-row">
+                  <span>Quick cadence</span>
+                  <div class="pop-presets" id="setPresets" style="margin:0;">
+                    <button type="button" class="pop-preset-btn" data-p="25,5,15">25 / 5</button>
+                    <button type="button" class="pop-preset-btn" data-p="50,10,20">50 / 10</button>
+                    <button type="button" class="pop-preset-btn" data-p="90,20,30">90 / 20</button>
+                  </div>
+                </div>
+                <div class="set-row"><span>Focus duration</span><span class="step" data-k="focus"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="set-row"><span>Short break</span><span class="step" data-k="short"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="set-row"><span>Long break</span><span class="step" data-k="long"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                <div class="set-row"><span>Long break after</span><span class="step"><button id="loopMinus">−</button><span class="v" style="min-width:70px" id="loopVal">4 Rounds</span><button id="loopPlus">+</button></span></div>
+                <div class="set-row" title="Daily target hours used for Analytics progress ring &amp; week bars"><span>Daily focus goal</span><span class="step"><button id="goalMinus">−</button><span class="v" style="min-width:56px" id="goalVal">4h / d</span><button id="goalPlus">+</button></span></div>
+                <div class="set-row" id="rowCurrentSess">
+                  <span>Current round</span>
+                  <span style="display:flex;align-items:center;gap:6px">
+                    <span class="v" id="popCurrentSess" style="min-width:38px;text-align:center;font-weight:600;font-size:11.5px;color:var(--ink)">1 / 4</span>
+                    <button id="btnResetSessCount" class="sess-reset-chip" title="Reset session cycle back to 1">
+                      <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      <span>Reset to 1</span>
+                    </button>
+                  </span>
+                </div>
+                <div class="set-row" title="Automatically advance Focus → Break → Focus without pausing"><span>Auto-Flow between phases</span><span class="tgl" id="tglAutoFlow"></span></div>
+                <div class="set-row" title="Fold tasks untouched for 7+ days into Backlog"><span>Quiet backlog (7d+)</span><span class="tgl" id="tglBacklog"></span></div>
+              </div>
+
+              <!-- Card 2: Clock & Milestones -->
+              <div class="set-card" id="examGoalCard">
+                <div class="set-card-h">
+                  <span class="set-card-t">Clock &amp; Milestones</span>
+                  <span class="set-card-d">Track deadlines from start date</span>
+                </div>
+                <div class="set-row" style="align-items:flex-start;">
+                  <span style="padding-top:4px;">Clock face</span>
+                  <span class="csrow" id="setCsRow" style="max-width:240px;">
+                    <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ring">Dial</button>
+                  </span>
+                </div>
+                <div class="set-row-stack" id="examGoalSection" style="margin-top:4px;padding-top:10px;border-top:1px solid var(--line);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-weight:600;color:var(--ink);">Deadlines &amp; Effort Budgets</span>
+                    <span class="set-saved-badge" id="examSavedBadge">Saved ✓</span>
+                  </div>
+                  <div class="set-fields-grid">
+                    <div class="set-field">
+                      <span class="set-field-lbl">Milestone Name</span>
+                      <input class="set-inp" id="inpMsTitle" type="text" placeholder="e.g. OS Exam, v1.0 Ship">
+                    </div>
+                    <div class="set-field">
+                      <span class="set-field-lbl">Target Date</span>
+                      <input class="set-inp" id="inpSetExamDate" type="date">
+                    </div>
+                    <div class="set-field">
+                      <span class="set-field-lbl">Scope</span>
+                      <select class="set-inp" id="selMsScope">
+                        <option value="all">All Workspaces</option>
+                      </select>
+                    </div>
+                    <div class="set-field">
+                      <span class="set-field-lbl">Effort Hrs (optional)</span>
+                      <input class="set-inp" id="inpMsHours" type="number" min="0" max="2000" placeholder="Countdown only">
+                    </div>
+                  </div>
+                  <div class="set-inp-row" style="justify-content:space-between;gap:8px;">
+                    <span class="set-helper" id="msPaceSummary">Counts focus hours logged from creation date onward.</span>
+                    <button class="set-btn primary" id="btnAddMilestone" type="button">+ Add Milestone</button>
+                  </div>
+                  <div class="ms-list" id="msList"></div>
+                </div>
+              </div>
+
+              <!-- Card 3: Audio & Shortcuts -->
+              <div class="set-card">
+                <div class="set-card-h">
+                  <span class="set-card-t">Audio &amp; Fast Shortcuts</span>
+                  <span class="set-card-d">Completion chimes &amp; hotkeys</span>
+                </div>
+                <div class="set-row"><span>Desktop notifications</span><span class="tgl" id="setTglNotify"></span></div>
+                <div class="set-row"><span>Sound alerts</span><span class="tgl" id="setTglSound"></span></div>
+                <div class="set-row"><span>Subtle second tick</span><span class="tgl" id="tglTick"></span></div>
+
+                <div class="snd-group" id="sndGroup" style="margin:2px 0;">
+                  <div class="snd-card">
+                    <div class="snd-info">
+                      <span class="snd-label">Focus end audio</span>
+                      <span class="snd-detail" id="lblFocusSound">Zen Gong</span>
+                    </div>
+                    <div class="snd-ctrls">
+                      <button class="snd-btn" id="btnTestFocusSound" title="Preview Focus Audio">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                      </button>
+                      <button class="snd-select" id="btnPickFocusSound" title="Change Focus Audio">
+                        <span id="txtFocusSound">Zen Gong</span>
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="snd-card">
+                    <div class="snd-info">
+                      <span class="snd-label">Break end audio</span>
+                      <span class="snd-detail" id="lblBreakSound">Soft Chime</span>
+                    </div>
+                    <div class="snd-ctrls">
+                      <button class="snd-btn" id="btnTestBreakSound" title="Preview Break Audio">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                      </button>
+                      <button class="snd-select" id="btnPickBreakSound" title="Change Break Audio">
+                        <span id="txtBreakSound">Soft Chime</span>
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kbd-list" id="setKbdList" style="margin-top:4px;padding-top:8px;border-top:1px solid var(--line);">
+                  <div class="kbd-row">
+                    <span>Global Quick Note <button type="button" id="btnTestQuickNote" class="set-tok-chip" style="margin-left:5px;">Open</button></span>
+                    <span class="kbd-cap" id="kbdGlobalNote">Ctrl+Alt+N · Alt+Shift+Q</span>
+                  </div>
+                  <div class="kbd-row"><span>Global Start / Pause</span><span class="kbd-cap" id="kbdGlobalToggle">Alt+Shift+Space</span></div>
+                  <div class="kbd-row"><span>Global Toggle Widget</span><span class="kbd-cap" id="kbdGlobalWidget">Alt+Shift+D</span></div>
+                  <div class="kbd-row"><span>In-App Quick Note · Widget · Clock</span><span class="kbd-cap">N · W · C</span></div>
+                  <div class="kbd-row"><span>Switch Tabs · Palette · Back</span><span class="kbd-cap">Ctrl+1/2/3 · Ctrl+K · Esc</span></div>
+                </div>
+              </div>
+
+              <!-- Card 4: Custom Notification Copy -->
+              <div class="set-card">
+                <div class="set-card-h">
+                  <span class="set-card-t">Notification Messages</span>
+                  <span class="set-saved-badge" id="notifySavedBadge">Saved ✓</span>
+                </div>
+                <div class="set-tok-row">
+                  <span class="set-helper">Click token to insert:</span>
+                  <button type="button" class="set-tok-chip" data-tok="{mins}">{mins}</button>
+                  <button type="button" class="set-tok-chip" data-tok="{task}">{task}</button>
+                </div>
+                <div class="set-fields-2">
+                  <div class="set-field">
+                    <span class="set-field-lbl">Focus Complete Title</span>
+                    <input class="set-inp" id="inpNotifyFocusTitle" type="text" placeholder="Focus session complete">
+                  </div>
+                  <div class="set-field">
+                    <span class="set-field-lbl">Focus Complete Message</span>
+                    <input class="set-inp" id="inpNotifyFocusBody" type="text" placeholder="Time for a break! ({mins}m · {task})">
+                  </div>
+                </div>
+                <div class="set-fields-2">
+                  <div class="set-field">
+                    <span class="set-field-lbl">Break Complete Title</span>
+                    <input class="set-inp" id="inpNotifyBreakTitle" type="text" placeholder="Break finished">
+                  </div>
+                  <div class="set-field">
+                    <span class="set-field-lbl">Break Complete Message</span>
+                    <input class="set-inp" id="inpNotifyBreakBody" type="text" placeholder="Ready for {task}?">
+                  </div>
+                </div>
+                <div class="set-helper">Press Enter or leave any field to save immediately.</div>
+                <div class="set-inp-row" style="justify-content:space-between;margin-top:auto;">
+                  <div class="set-inp-row">
+                    <button class="set-btn" id="btnTestNotifyFocus" type="button">Test Focus Alert</button>
+                    <button class="set-btn" id="btnTestNotifyBreak" type="button">Test Break Alert</button>
+                  </div>
+                  <button class="set-btn" id="btnResetNotifyText" type="button">Reset Defaults</button>
+                </div>
+              </div>
+
+              <!-- Card 5: Updates, Channel & Diagnostics -->
+              <div class="set-card" id="updateHealthCard">
+                <div class="set-card-h">
+                  <span class="set-card-t">Updates &amp; Health</span>
+                  <span class="settings-pill" id="lblAppVersion">v0.1.0</span>
+                </div>
+                <div class="set-row">
+                  <span>Release channel</span>
+                  <div class="pop-presets" id="updChannelSeg" style="margin:0;">
+                    <button type="button" class="pop-preset-btn" data-ch="stable">Stable</button>
+                    <button type="button" class="pop-preset-btn" data-ch="beta">Beta</button>
+                  </div>
+                </div>
+                <div class="set-row" title="Check GitHub Releases quietly in the background without interrupting timers">
+                  <span>Auto-check updates</span>
+                  <span class="tgl" id="tglAutoUpdate"></span>
+                </div>
+                <div class="upd-box">
+                  <div class="upd-box-row">
+                    <span id="updStatusLine">Up to date · Data stays preserved across updates</span>
+                    <span class="health-pill" id="lblStorageHealth">Healthy</span>
+                  </div>
+                  <div class="upd-progress" id="updProgressWrap"><div class="upd-progress-fill" id="updProgressFill"></div></div>
+                </div>
+                <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;margin-top:auto;">
+                  <div class="set-inp-row" style="flex-wrap:wrap;">
+                    <button class="set-btn primary" id="btnCheckUpdates" type="button">Check Updates</button>
+                    <button class="set-btn primary" id="btnInstallUpdate" type="button" style="display:none;">Update &amp; Restart</button>
+                    <button class="set-btn" id="btnOpenRelease" type="button">Releases</button>
+                  </div>
+                  <div class="set-inp-row" style="flex-wrap:wrap;">
+                    <button class="set-btn" id="btnCreateSnapshot" type="button" title="Save safety snapshot before changes">Snapshot</button>
+                    <button class="set-btn" id="btnRestoreBackup" type="button" title="Restore newest safety backup">Recover</button>
+                    <button class="set-btn" id="btnCopyDiag" type="button" title="Copy sanitized diagnostic log JSON">Diagnostics</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 6: Vault, Logs & Portability -->
+              <div class="set-card">
+                <div class="set-card-h">
+                  <span class="set-card-t">Obsidian Sync &amp; Backups</span>
+                  <span class="set-card-d">100% local JSON state &amp; Markdown export</span>
+                </div>
+                <div class="set-row" id="rowObsidian" style="cursor:pointer;">
+                  <span>Obsidian Vault / Markdown sync folder</span>
+                  <span style="display:flex;align-items:center;gap:6px;">
+                    <span id="lblObsidianDir" style="font-size:11px;color:var(--ink3);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not linked</span>
+                    <button id="btnClearObsidian" title="Clear custom folder" style="display:none;color:var(--ink3);font-size:12px;padding:0 4px;">×</button>
+                    <span class="set-btn" style="padding:4px 9px;">Choose</span>
+                  </span>
+                </div>
+                <div class="set-row" id="rowOpenLogs" style="cursor:pointer;">
+                  <span>Daily activity JSON / Markdown logs</span>
+                  <span class="set-btn" style="padding:4px 9px;">Open folder</span>
+                </div>
+                <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:auto;">
+                  <div class="set-inp-row" style="flex-wrap:wrap;">
+                    <button class="set-btn primary" id="btnSetExportJson" type="button">Export JSON</button>
+                    <button class="set-btn" id="btnSetImportJson" type="button">Restore JSON…</button>
+                    <button class="set-btn" id="btnSetExportCsv" type="button">Export CSV</button>
+                    <button class="set-btn" id="btnSetCopySummary" type="button">Copy Summary</button>
+                  </div>
+                  <button class="set-btn danger" id="btnSetResetAn" type="button">Reset Analytics</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="taskmenu" id="taskmenu">
+    <div class="tmi" id="tmAddSub">+ Add subtask</div>
+    <div class="tmi" id="tmNote">Set resume note</div>
+    <div class="tmi" id="tmRename">Rename</div>
+    <div class="tmi danger" id="tmDelete">Delete</div>
+  </div>
+
+  <div class="fcolormenu" id="fColorMenu">
+    <div
+      style="font-size:9.5px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:0.04em;padding:0 2px;">
+      Folder Color</div>
+    <div class="fcolor-row" id="fcRow"></div>
+    <div class="fsep"></div>
+    <div class="fc-item" id="fcRename">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+      </svg>
+      <span>Rename</span>
+    </div>
+    <div class="fc-item danger" id="fcDelete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </svg>
+      <span>Delete</span>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h3>New workspace</h3>
+      <label>Workspace name</label>
+      <input id="nsName" maxlength="60" placeholder="Deep work" spellcheck="false" autocomplete="off">
+      <label>First subject</label>
+      <input id="nsTask" maxlength="120" placeholder="What are you working on?" spellcheck="false" autocomplete="off">
+      <label>Tag <span style="text-transform:none;opacity:.6">(optional)</span></label>
+      <input id="nsTag" maxlength="24" placeholder="study, work, side project…" spellcheck="false" autocomplete="off">
+      <div class="mrow">
+        <button class="vbtn" id="nsCancel">Cancel</button>
+        <button class="vbtn primaryb" id="nsCreate">Create & start</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="editSessionOverlay">
+    <div class="modal">
+      <h3>Rename workspace</h3>
+      <label>Workspace name</label>
+      <input id="esName" maxlength="60" placeholder="e.g. Study, Reading, Deep work" spellcheck="false"
+        autocomplete="off">
+      <label>Tag <span style="text-transform:none;opacity:.6">(optional)</span></label>
+      <input id="esTag" maxlength="24" placeholder="e.g. Study, Outdoor, Work" spellcheck="false" autocomplete="off">
+      <div class="mrow">
+        <button class="vbtn" id="esCancel">Cancel</button>
+        <button class="vbtn primaryb" id="esSave">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="deleteSessionOverlay">
+    <div class="modal">
+      <h3 style="color:#EF4444;">Delete workspace</h3>
+      <p id="dsPrompt" style="font-size:11.5px;color:var(--ink2);line-height:1.45;margin-bottom:8px;">Are you sure you
+        want to delete this workspace?</p>
+      <div class="mrow">
+        <button class="vbtn" id="dsCancel">Cancel</button>
+        <button class="vbtn" id="dsConfirm" style="background:#EF4444;color:#fff;border-color:#DC2626;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="shortcutsOverlay">
+    <div class="modal" style="width:360px;">
+      <h3>Keyboard Shortcuts</h3>
+      <div class="kbd-list">
+        <div class="kbd-row"><span>Command palette (quick actions &amp; tasks)</span><kbd class="kbd-key">Ctrl+K</kbd></div>
+        <div class="kbd-row"><span>Switch Focus / Analytics / Settings</span><kbd class="kbd-key">Ctrl+1 / 2 / 3</kbd></div>
+        <div class="kbd-row"><span>Quick Note window (in app)</span><kbd class="kbd-key">N</kbd></div>
+        <div class="kbd-row"><span>Toggle Floating Widget (in app)</span><kbd class="kbd-key">W</kbd></div>
+        <div class="kbd-row"><span>Cycle Clock Face</span><kbd class="kbd-key">C</kbd></div>
+        <div class="kbd-row"><span>Start / Pause · Reset timer</span><kbd class="kbd-key">Space · R</kbd></div>
+        <div class="kbd-row"><span>Global Quick Note (system-wide)</span><kbd class="kbd-key">Ctrl+Alt+N / Alt+Shift+Q</kbd></div>
+        <div class="kbd-row"><span>Global Start / Pause (system-wide)</span><kbd class="kbd-key">Alt+Shift+Space</kbd></div>
+        <div class="kbd-row"><span>Global Toggle Widget (system-wide)</span><kbd class="kbd-key">Alt+Shift+D</kbd></div>
+        <div class="kbd-row"><span>Back to Focus / Close overlays</span><kbd class="kbd-key">Esc</kbd></div>
+      </div>
+      <div class="mrow">
+        <button class="vbtn primaryb" id="btnCloseShortcuts">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmdk-overlay" id="cmdkOverlay">
+    <div class="cmdk-box">
+      <div class="cmdk-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="cmdk-inp" id="cmdkInp" placeholder="Jump to workspace, task, timer action, or + add task…" autocomplete="off" spellcheck="false" />
+        <span class="cmdk-esc">ESC</span>
+      </div>
+      <div class="cmdk-list" id="cmdkList"></div>
+    </div>
+  </div>
+
+  <div class="checkin-bar" id="checkinBar">
+    <span class="checkin-lbl" id="checkinLbl">25m logged</span>
+    <input class="checkin-cue" id="checkinCueInp" placeholder="Next step cue…" maxlength="120" spellcheck="false" />
+    <button class="checkin-btn deep" data-q="deep" title="Focused deeply">Deep</button>
+    <button class="checkin-btn good" data-q="good" title="Solid steady focus">Good</button>
+    <button class="checkin-btn dist" data-q="distracted" title="Had distractions">Drift</button>
+    <button class="checkin-btn flow" id="btnCheckinFlow" title="Extend unbroken focus by 5 minutes">+5m Flow</button>
+    <button class="checkin-btn taskdone" id="btnCheckinTaskDone" style="display:none;">Done ✓</button>
+    <button class="checkin-close" id="btnCheckinClose" title="Dismiss">×</button>
+  </div>
+
+  <div class="note-overlay" id="noteOverlay">
+    <div class="note-editor">
+      <div class="note-toolbar">
+        <button class="note-back" id="noteBack" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <span class="note-date" id="noteDate"></span>
+        <select id="noteFolderSelect" class="note-folder-sel" title="Assign folder">
+          <option value="">No Folder (Root)</option>
+        </select>
+        <button class="note-delbtn" id="noteDel" title="Delete note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M4 7h16M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12" />
+          </svg>
+        </button>
+      </div>
+      <div class="note-content">
+        <input class="note-title-input" id="noteTitle" placeholder="Untitled" maxlength="200" spellcheck="false"
+          autocomplete="off" />
+        <textarea class="note-body-input" id="noteBody" maxlength="8000" placeholder="Start writing…" spellcheck="true"></textarea>
+        <div class="note-charcount" id="noteChars"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="clock.js"></script>
+  <script src="synth.js"></script>
+  <script src="analytics-view.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ---- sunflower petals (procedural, until real art provided) ---- */
+      (function petals() {
+        const g = document.querySelector("#petals g");
+        let out = "";
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * 360;
+          out += `<ellipse cx="0" cy="-19" rx="4.4" ry="12" transform="rotate(${a})"/>`;
+        }
+        g.innerHTML = out;
+      })();
+
+      /* ---- clock faces (shared engine) ---- */
+      let clock = null, curClockStyle = null;
+      function ensureClock(style) {
+        style = style || "dots";
+        if (curClockStyle === style && clock) return;
+        curClockStyle = style;
+        clock = DailoClock.build($("#mx"), style);
+      }
+
+      /* ---- api or mock ---- */
+      function makeMock() {
+        const s = {
+          theme: "light", mode: "pomodoro", phase: "focus", running: false,
+          remaining: 1500, durations: { focus: 1500, short: 300, long: 900, countdown: 600 },
+          session: 1, loops: 4, task: "Conduct market research analysis",
+          subtasks: [
+            { t: "Gather competitor data", done: false },
+            { t: "Analyze industry trends (Linear, Todoist)", done: false },
+            { t: "Summarize key findings (Notion)", done: false }
+          ],
+          stats: { sessionsToday: 0, focusSecToday: 0 }, musicPlaying: false, clockStyle: "dots",
+          settings: { notify: true, sound: true }, notes: [], history: {},
+          player: { tracks: [], idx: 0, playing: false, pos: 0, dur: 0, shuffle: false, repeat: false, vol: .85 },
+          sessions: [{ id: "m1", name: "Focus session", task: "Core Work", pomos: 0 }],
+          activeSession: "m1", goal: 4,
+          tasks: [{ id: "t1", name: "Core Work", subtasks: [] }], activeTask: "t1"
+        };
+        let fn = () => { };
+        setInterval(() => {
+          if (!s.running) return;
+          if (s.mode === "tracking") s.remaining++;
+          else if (--s.remaining <= 0) {
+            s.remaining = s.durations[s.phase];
+          }
+          fn(s);
+        }, 1000);
+        const cm = {
+          toggle() { s.running = !s.running; },
+          reset() { s.running = false; s.remaining = s.mode === "pomodoro" ? s.durations[s.phase] : s.mode === "countdown" ? s.durations.countdown : 0; },
+          setPhase(p) { s.phase = p; s.running = false; s.remaining = s.durations[p]; },
+          setMode(m) { s.mode = m; s.running = false; s.phase = "focus"; s.remaining = m === "pomodoro" ? s.durations.focus : m === "countdown" ? s.durations.countdown : 0; },
+          addSub(t) {
+            if (typeof t === "object" && t !== null && t.parentIndex !== undefined) {
+              const parent = s.subtasks[t.parentIndex];
+              if (parent) {
+                if (!Array.isArray(parent.subtasks)) parent.subtasks = [];
+                parent.subtasks.push({ t: t.t, done: false, priority: t.priority || 0 });
+              }
+              return;
+            }
+            const text = typeof t === "object" ? t.t : t;
+            const priority = typeof t === "object" ? (t.priority || 0) : 0;
+            if (text) s.subtasks.push({ t: text, done: false, priority, subtasks: [] });
+          },
+          toggleSub(p) {
+            if (typeof p === "object" && p.parentIndex !== undefined && p.childIndex !== undefined) {
+              const parent = s.subtasks[p.parentIndex];
+              if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+                parent.subtasks[p.childIndex].done = !parent.subtasks[p.childIndex].done;
+              }
+              return;
+            }
+            const i = typeof p === "object" ? p.i : p;
+            if (s.subtasks[i]) s.subtasks[i].done = !s.subtasks[i].done;
+          },
+          delSub(p) {
+            if (typeof p === "object" && p.parentIndex !== undefined && p.childIndex !== undefined) {
+              const parent = s.subtasks[p.parentIndex];
+              if (parent && parent.subtasks) parent.subtasks.splice(p.childIndex, 1);
+              return;
+            }
+            const i = typeof p === "object" ? p.i : p;
+            s.subtasks.splice(i, 1);
+          },
+          setSubPriority(p) {
+            if (!p) return;
+            if (p.parentIndex !== undefined && p.childIndex !== undefined) {
+              const parent = s.subtasks[p.parentIndex];
+              if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+                parent.subtasks[p.childIndex].priority = (p.priority || 0) % 4;
+              }
+              return;
+            }
+            if (p && s.subtasks[p.i]) s.subtasks[p.i].priority = (p.priority || 0) % 4;
+          },
+          renameSub(p) {
+            if (!p) return;
+            if (p.parentIndex !== undefined && p.childIndex !== undefined) {
+              const parent = s.subtasks[p.parentIndex];
+              if (parent && parent.subtasks && parent.subtasks[p.childIndex]) {
+                parent.subtasks[p.childIndex].t = p.t;
+              }
+              return;
+            }
+            if (p && s.subtasks[p.i] && p.t) s.subtasks[p.i].t = p.t;
+          },
+          setTheme(t) { s.theme = t; },
+          setClockStyle(v) { s.clockStyle = v; },
+          setSettings(o) { Object.assign(s.settings, o); },
+          playerCtl() { }, addNote() { }, playerPos() { },
+          newSession(p) { const id = "m" + Date.now(); s.sessions.unshift({ id, name: p.name, task: p.task || "", subtasks: [], pomos: 0 }); s.activeSession = id; s.task = p.task || ""; s.subtasks = []; },
+          switchSession(id) { const t = s.sessions.find(x => x.id === id); if (t) { s.activeSession = id; s.task = t.task; s.subtasks = t.subtasks; } },
+          toggleLoopFocus() {
+            if (s.mode === "pomodoro") {
+              const elapsed = Math.max(0, (s.durations.focus || 3000) - (s.phase === "focus" ? s.remaining : 0));
+              s.mode = "tracking";
+              s.remaining = elapsed;
+            } else if (s.mode === "tracking") {
+              s.mode = "pomodoro";
+              s.phase = "focus";
+              const focusDur = s.durations.focus || 3000;
+              s.remaining = s.remaining < focusDur ? (focusDur - s.remaining) : focusDur;
+            }
+          },
+          deleteSession() { }, setGoal(h) { s.goal = h; },
+          delNote() { }, rescanMusic() { }, setLoops(n) { s.loops = n; },
+          resetSessionCount() { s.session = 1; fn(s); },
+          addTask(n) { const id = "t" + Date.now(); s.tasks.push({ id, name: n, subtasks: [] }); s.activeTask = id; s.task = n; s.subtasks = []; },
+          switchTask(id) { const t = s.tasks.find(x => x.id === id); if (t) { s.activeTask = id; s.task = t.name; s.subtasks = t.subtasks; } },
+          delTask() { },
+          setDurations(d) { for (const k in d) { const m = +d[k]; if (m >= 1) s.durations[k] = m * 60; } if (!s.running) cm.reset(); },
+          setExamDate(d) { s.examDate = d; },
+          toggleSubCollapsed(i) { if (s.subtasks[i]) s.subtasks[i].collapsed = !s.subtasks[i].collapsed; },
+          setActiveSubtask(id) { s.activeSubtaskId = s.activeSubtaskId === id ? null : id; },
+          tagLastSession(p) { if (s.sessionLogs && s.sessionLogs[0] && p && p.rating) s.sessionLogs[0].rating = p.rating; },
+          toggleSubById(id) { const idx = (s.subtasks || []).findIndex(x => x.id === id); if (idx >= 0) cm.toggleSub(idx); },
+          pickObsidianDir() { }
+        };
+        return {
+          cmd: (t, p) => { if (cm[t]) cm[t](p); fn(s); },
+          ui: () => { },
+          onState: f => { fn = f; },
+          onEvt: () => { },
+          getState: async () => s
+        };
+      }
+      const api = window.dailo || makeMock();
+      let cur = null;
+
+      /* ---- real analytics (fed by focus history) ---- */
+      const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const DAYFULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      function dayKey(d) { return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+      function computeScopedStreak(h) {
+        const ONE_DAY = 86400000;
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const active = new Map();
+        for (const [k, v] of Object.entries(h || {})) {
+          if (!v) continue;
+          if ((v.sessions || 0) >= 1 || (v.sec || 0) >= 1200) {
+            const p = k.split("-").map(Number);
+            if (p.length === 3 && p[0] && p[1] && p[2]) {
+              active.set(k, new Date(p[0], p[1] - 1, p[2]));
+            }
+          }
+        }
+        const sorted = Array.from(active.keys()).sort((a, b) => active.get(a) - active.get(b));
+        let streak = 0, lastD = null;
+        for (const k of sorted) {
+          const d = active.get(k);
+          if (!lastD) streak = 1;
+          else {
+            const diff = Math.round((d - lastD) / ONE_DAY);
+            streak = (diff === 1 || diff === 2) ? streak + 1 : 1;
+          }
+          lastD = d;
+        }
+        if (!lastD) return 0;
+        const diffToday = Math.round((todayMid - lastD) / ONE_DAY);
+        return diffToday <= 2 ? streak : 0;
+      }
+      function buildChart(h) {
+        const c = $("#chart"); c.innerHTML = "";
+        const days = []; const now = new Date(); let weekTotal = 0;
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const v = ((h[dayKey(d)] && h[dayKey(d)].sec) || 0) / 3600;
+          weekTotal += v;
+          days.push({ d: DAYS[d.getDay()], full: DAYFULL[d.getDay()], v, on: i === 0 });
+        }
+        $("#wkTotal").textContent = (Math.round(weekTotal * 10) / 10) + "h total";
+        const H = 142, LBL = 12;
+        const peak = Math.max(...days.map(x => x.v));
+        const MAX = peak <= 2 ? 2 : Math.ceil(peak / 4) * 4;
+        [1, .75, .5, .25, 0].forEach(f => {
+          const t = MAX * f;
+          const gl = document.createElement("div"); gl.className = "gl";
+          gl.style.top = ((1 - f) * (H - LBL - 6)) + "px";
+          gl.innerHTML = `<span>${MAX >= 4 ? Math.round(t) : Math.round(t * 10) / 10}h</span>`;
+          c.appendChild(gl);
+        });
+        const bars = document.createElement("div"); bars.className = "bars";
+        days.forEach(w => {
+          const col = document.createElement("div"); col.className = "bcol" + (w.on ? " on" : "");
+          const px = Math.max(2, Math.round((w.v / MAX) * (H - LBL - 6)));
+          col.innerHTML = `<div class="bhl"></div><div class="tip"><div class="d">${w.full}</div><div class="f">Focus : ${w.v.toFixed(1)}h</div></div><div class="bar" style="height:${px}px"></div><div class="day">${w.d}</div>`;
+          bars.appendChild(col);
+        });
+        c.appendChild(bars);
+      }
+      function getSessionHistory(s, sid) {
+        if (!s) return {};
+        const globalH = s.history || {};
+        if (!sid) return globalH;
+        const as = (s.sessions || []).find(x => x.id === sid);
+        const sh = {};
+        for (const k in globalH) {
+          if (globalH[k] && globalH[k].bySession && globalH[k].bySession[sid]) {
+            sh[k] = globalH[k].bySession[sid];
+          } else if (as && as.history && as.history[k]) {
+            sh[k] = as.history[k];
+          }
+        }
+        if (as && as.history) {
+          for (const k in as.history) {
+            if (!sh[k]) sh[k] = as.history[k];
+          }
+        }
+        return sh;
+      }
+      let lastHistKey = "";
+      function updateAnalytics(s) {
+        const sid = s.activeSession;
+        const as = (s.sessions || []).find(x => x.id === sid);
+        const h = getSessionHistory(s, sid);
+        const tk = dayKey(new Date());
+        const th = h[tk];
+        const msKey = JSON.stringify((s.milestoneSummary && s.milestoneSummary.nearest) || null);
+        const key = `${tk}|${sid}|${Object.keys(h).length}|${th ? th.sec + ":" + th.sessions : "0"}|${msKey}|${s.goal || 4}|${s.levelData ? s.levelData.streak : 0}`;
+        if (key === lastHistKey) return;
+        lastHistKey = key;
+        let sec = 0, sess = 0;
+        for (const k in h) { sec += h[k].sec || 0; sess += h[k].sessions || 0; }
+        const hrs = sec / 3600;
+        $("#stFocus").innerHTML = (hrs >= 10 ? Math.round(hrs) : Math.round(hrs * 10) / 10) + "<small>h</small>";
+        $("#stSess").innerText = sess || (as ? (as.pomos || 0) : 0);
+        const streakVal = computeScopedStreak(h);
+        $("#stStreak").innerHTML = streakVal + "<small>d</small>";
+        const streakLbl = $("#stStreak")?.nextElementSibling;
+        if (streakLbl) streakLbl.textContent = "Streak";
+
+        const statExamEl = $("#statExam");
+        const nearest = s.milestoneSummary && s.milestoneSummary.nearest;
+        if (nearest) {
+          const days = nearest.daysLeft;
+          if (days > 0) {
+            $("#stExam").innerHTML = days + "<small>d</small>";
+            $("#stExam").parentElement.classList.toggle("danger", days <= 3);
+          } else if (days === 0) {
+            $("#stExam").innerHTML = "<small>TODAY</small>";
+            $("#stExam").parentElement.classList.add("danger");
+          } else {
+            $("#stExam").innerHTML = `-${Math.abs(days)}<small>d</small>`;
+            $("#stExam").parentElement.classList.add("danger");
+          }
+          const activeCnt = (s.milestoneSummary && s.milestoneSummary.active) ? s.milestoneSummary.active.length : 1;
+          const paceNote = nearest.hasBudget ? ` · ${nearest.remHours}h left (${nearest.reqDaily}h/d)` : "";
+          if (statExamEl) statExamEl.title = `${nearest.title} (${nearest.date})${paceNote}${activeCnt > 1 ? ` · ${activeCnt} active` : ""} — Click to manage`;
+        } else {
+          $("#stExam").innerHTML = "--";
+          $("#stExam").parentElement.classList.remove("danger");
+          if (statExamEl) statExamEl.title = "Add a milestone or deadline";
+        }
+        buildChart(h);
+      }
+
+      /* ---- player (widget hosts the audio; this is the remote) ---- */
+      function fmtT(s) { s = Math.max(0, s | 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+      const ICO_PLAY = "<path d='M8.5 5.5v13l10-6.5z'/>";
+      const ICO_PAUSE = "<rect x='7' y='5.5' width='3.6' height='13' rx='1.4'/><rect x='13.4' y='5.5' width='3.6' height='13' rx='1.4'/>";
+      function updatePlayer(s) {
+        const sys = s.systemMedia;
+        const isSysActive = sys && sys.active && (sys.title || sys.app);
+        const pCard = $("#playerCard");
+
+        if (isSysActive) {
+          pCard?.classList.remove("is-empty-player");
+          $("#trkName").textContent = sys.title || "Unknown Title";
+          $("#trkArtist").textContent = (sys.artist ? `${sys.artist} · ` : "") + (sys.app || "PC Media");
+          const isPlaying = sys.status === "Playing";
+          $("#media").classList.toggle("playing", isPlaying);
+          $("#musicIco").innerHTML = isPlaying ? ICO_PAUSE : ICO_PLAY;
+          $("#btnPlayMusic").title = isPlaying ? "Pause" : "Play";
+          $("#btnPrev").title = "Previous Track";
+          $("#btnNext").title = "Next Track";
+          const liveApp = $("#liveApp");
+          if (liveApp) liveApp.textContent = sys.app ? sys.app.toUpperCase() : "PC MEDIA";
+
+          if (!seeking) {
+            if (sys.dur > 0) {
+              $("#pNow").textContent = fmtT(sys.pos);
+              $("#pTot").textContent = fmtT(sys.dur);
+              $("#pFill").style.width = Math.min(100, Math.max(0, (sys.pos / sys.dur) * 100)) + "%";
+            } else {
+              $("#pNow").textContent = isPlaying ? "● LIVE" : "⏸ PAUSED";
+              $("#pTot").textContent = sys.app ? sys.app.toUpperCase() : "PC MEDIA";
+              $("#pFill").style.width = isPlaying ? "100%" : "30%";
+            }
+          }
+
+          const volEl = $("#vol");
+          if (volEl && document.activeElement !== volEl) {
+            const v = (s.player && typeof s.player.vol === "number") ? s.player.vol : 0.85;
+            volEl.value = Math.round(v * 100);
+          }
+
+          const imgEl = $("#albumImg");
+          if (imgEl) {
+            const curTrackId = `${sys.title || ""}|${sys.artist || ""}`;
+            if (window._lastTrackId !== curTrackId) {
+              window._lastTrackId = curTrackId;
+            }
+            if (sys.thumbnail) {
+              if (imgEl.src !== sys.thumbnail) {
+                imgEl.src = sys.thumbnail;
+              }
+              imgEl.style.display = "block";
+            } else {
+              imgEl.removeAttribute("src");
+              imgEl.style.display = "none";
+            }
+          }
+          return;
+        }
+
+        const pl = s.player || { tracks: [] };
+        const hasTracks = !!(pl.tracks && pl.tracks.length);
+        pCard?.classList.toggle("is-empty-player", !hasTracks);
+        const volEl = $("#vol");
+        if (volEl && document.activeElement !== volEl) {
+          const v = (pl && typeof pl.vol === "number") ? pl.vol : 0.85;
+          volEl.value = Math.round(v * 100);
+        }
+        const t = pl.tracks && pl.tracks[pl.idx];
+        $("#trkName").textContent = t ? t.name : "Play media on PC";
+        $("#trkArtist").textContent = t ? t.artist : "Syncs with Spotify / YouTube / Windows";
+        $("#pNow").textContent = fmtT((pl && pl.pos) || 0);
+        $("#pTot").textContent = fmtT((pl && pl.dur) || 0);
+        $("#pFill").style.width = (pl && pl.dur) ? Math.min(100, pl.pos / pl.dur * 100) + "%" : "0%";
+        $("#media").classList.toggle("playing", !!(pl && pl.playing) || !!s.musicPlaying);
+        $("#musicIco").innerHTML = (pl && pl.playing) ? ICO_PAUSE : ICO_PLAY;
+        const liveApp = $("#liveApp");
+        if (liveApp) liveApp.textContent = hasTracks ? "LIBRARY" : "NO MEDIA";
+        const imgEl = $("#albumImg");
+        if (imgEl) imgEl.style.display = "none";
+      }
+
+      /* ---- render ---- */
+      function humanRemaining(s) {
+        if (s.mode !== "pomodoro") return "";
+        const left = Math.max(0, (s.loops - s.session)) * s.durations.focus + s.remaining;
+        const totalMin = Math.round(left / 60);
+        const h = Math.floor(totalMin / 60), m = totalMin % 60;
+        return h > 0 ? `${h} h ${m} min` : `${m} min`;
+      }
+      let lastSubsKey = "";
+      let showBacklog = false;
+      let lastModePhaseKey = "";
+      let lastSessLblKey = "";
+      const activeSubAdd = new Set();
+      function render(s) {
+        cur = s;
+        window.cur = s;
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.style.colorScheme = "dark";
+
+        ensureClock(s.clockStyle);
+        const dTotalClock = s.mode === "pomodoro" ? (s.durations?.[s.phase] || 0)
+          : s.mode === "countdown" ? (s.durations?.countdown || 0) : 0;
+        DailoClock.paint(clock, s.remaining, s.running, dTotalClock);
+        const mpKey = `${s.mode}|${s.phase}|${s.clockStyle || "dots"}`;
+        if (mpKey !== lastModePhaseKey) {
+          lastModePhaseKey = mpKey;
+          $$("#csRow button").forEach(b => b.classList.toggle("sel", b.dataset.cs === (s.clockStyle || "dots")));
+          $$("#setCsRow button").forEach(b => b.classList.toggle("sel", b.dataset.cs === (s.clockStyle || "dots")));
+          $$("#modeTabs button").forEach(b => b.classList.toggle("on", b.dataset.m === s.mode));
+          $$("#phaseTabs button").forEach(b => b.classList.toggle("on", b.dataset.p === s.phase));
+          moveInd($("#modeTabs")); moveInd($("#phaseTabs"));
+        }
+
+        $("#phaseTabs").style.visibility = s.mode === "pomodoro" ? "visible" : "hidden";
+
+        if ($("#taskLabel")) $("#taskLabel").textContent = s.task || "General";
+        $("#taskCount").textContent = (s.tasks && s.tasks.length > 1) ? s.tasks.length + " subjects" : "";
+        const btnLoop = $("#btnLoop");
+        const sessLbl = $("#sessLbl");
+        const sessKey = `${s.mode}|${s.session}|${s.loops}`;
+        if (sessKey !== lastSessLblKey) {
+          lastSessLblKey = sessKey;
+          if (btnLoop) {
+            const isLoopTracking = s.mode === "tracking";
+            btnLoop.classList.toggle("active", isLoopTracking);
+            btnLoop.title = isLoopTracking
+              ? "Continuous Focus Loop ACTIVE (no breaks) — Click to return to standard Pomodoro"
+              : "Click to focus continuously without breaks (exceeds 50m freely)";
+            btnLoop.innerHTML = isLoopTracking
+              ? `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:3px"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.083-8-12.355-8-5.273 0-5.273 8 0 8 5.272 0 7.26-8 12.355-8z"/></svg>LOOP ∞`
+              : `LOOP`;
+          }
+          if (sessLbl) {
+            if (s.mode === "pomodoro") {
+              sessLbl.innerHTML = `${s.session}<span>/${s.loops} Round</span>` +
+                `<button class="sess-quick-reset" id="btnSessQuickReset" title="Reset round cycle back to 1">` +
+                `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>` +
+                `</button>`;
+              sessLbl.style.display = "";
+              sessLbl.querySelector("#btnSessQuickReset")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                api.cmd("resetSessionCount");
+              });
+            } else if (s.mode === "tracking") {
+              sessLbl.innerHTML = `<span>Continuous Flow</span>`;
+              sessLbl.style.display = "";
+            } else {
+              sessLbl.style.display = "none";
+            }
+          }
+        }
+        if (s.mode === "tracking") {
+          const totalMin = Math.floor(s.remaining / 60);
+          const h = Math.floor(totalMin / 60), m = totalMin % 60;
+          $("#remLbl").textContent = h > 0 ? `${h} h ${m} min tracked` : `${m} min tracked`;
+        } else {
+          $("#remLbl").textContent = humanRemaining(s);
+        }
+        $("#startIco").innerHTML = s.running
+          ? "<rect x='7' y='5.5' width='3.6' height='13' rx='1.4'/><rect x='13.4' y='5.5' width='3.6' height='13' rx='1.4'/>"
+          : "<path d='M8.5 5.5v13l10-6.5z'/>";
+        $("#startLbl").textContent = s.running ? "Pause" : "Start";
+        const btnStart = $("#btnStart");
+        if (btnStart) {
+          btnStart.style.display = "inline-flex";
+        }
+        const btnDashNext = $("#btnDashNext");
+        if (btnDashNext) {
+          if (s.mode === "pomodoro") {
+            btnDashNext.style.display = "inline-flex";
+            btnDashNext.textContent = s.phase === "focus" ? "End" : "Skip";
+            btnDashNext.title = s.phase === "focus" ? "End focus session" : "Skip break phase";
+          } else if (s.mode === "tracking") {
+            btnDashNext.style.display = "inline-flex";
+            btnDashNext.textContent = "End";
+            btnDashNext.title = "End and save focus session";
+          } else {
+            btnDashNext.style.display = "none";
+          }
+        }
+        updatePlayer(s);
+        playerExtras(s);
+        updateAnalytics(s);
+        renderCrumb(s);
+        renderNotes(s);
+        const isNotifyOn = !s.settings || s.settings.notify !== false;
+        const isSoundOn = !s.settings || s.settings.sound !== false;
+        $("#tglNotify").classList.toggle("on", isNotifyOn);
+        $("#setTglNotify")?.classList.toggle("on", isNotifyOn);
+        $("#tglSound").classList.toggle("on", isSoundOn);
+        $("#setTglSound")?.classList.toggle("on", isSoundOn);
+        if (typeof syncSettingsInputs === "function") syncSettingsInputs(s);
+        const focusProf = s.settings?.soundProfileFocus || s.settings?.soundProfile || "zen";
+        const breakProf = s.settings?.soundProfileBreak || "chime";
+        const customFocus = s.settings?.customSounds?.focus;
+        const customBreak = s.settings?.customSounds?.break;
+
+        const focusName = focusProf === "custom" && customFocus
+          ? (customFocus.name.length > 13 ? customFocus.name.slice(0, 13) + "…" : customFocus.name)
+          : (SOUND_PRESETS.find(x => x.id === focusProf)?.name || "Zen Gong");
+        const breakName = breakProf === "custom" && customBreak
+          ? (customBreak.name.length > 13 ? customBreak.name.slice(0, 13) + "…" : customBreak.name)
+          : (SOUND_PRESETS.find(x => x.id === breakProf)?.name || "Soft Chime");
+
+        if ($("#txtFocusSound")) $("#txtFocusSound").textContent = focusName;
+        if ($("#lblFocusSound")) $("#lblFocusSound").textContent = focusProf === "custom" ? (customFocus?.name || "Custom clip") : (SOUND_PRESETS.find(x => x.id === focusProf)?.name || "Zen Gong");
+        if ($("#txtBreakSound")) $("#txtBreakSound").textContent = breakName;
+        if ($("#lblBreakSound")) $("#lblBreakSound").textContent = breakProf === "custom" ? (customBreak?.name || "Custom clip") : (SOUND_PRESETS.find(x => x.id === breakProf)?.name || "Soft Chime");
+        $("#tglTick").classList.toggle("on", !!(s.settings && s.settings.tick));
+        $("#tglAutoFlow").classList.toggle("on", !!(s.settings && s.settings.autoFlow));
+        $("#tglBacklog")?.classList.toggle("on", !s.settings || s.settings.autoBacklog !== false);
+        const bankBtn = $("#btnBreakBank");
+        if (bankBtn) {
+          const bankMin = Math.floor((s.breakBankSec || 0) / 60);
+          bankBtn.classList.toggle("show", bankMin >= 1);
+          if (bankMin >= 1) bankBtn.textContent = `Bank +${bankMin}m`;
+        }
+        if (s.pendingCheckin && (Date.now() - (s.pendingCheckin.createdAt || 0) < 60000)) {
+          showCheckin(s.pendingCheckin);
+        } else if ($("#checkinBar")?.classList.contains("show")) {
+          $("#checkinBar").classList.remove("show");
+          checkinLogId = null;
+        }
+        if ($("#loopVal")) $("#loopVal").textContent = (s.loops || 4) + " Rounds";
+        if ($("#popCurrentSess")) $("#popCurrentSess").textContent = `${s.session || 1} / ${s.loops || 4}`;
+        const obsDir = s.settings?.obsidianDir || "";
+        if ($("#lblObsidianDir")) {
+          $("#lblObsidianDir").textContent = obsDir ? (obsDir.split(/[\\/]/).filter(Boolean).pop() || obsDir) : "Not linked";
+          $("#lblObsidianDir").title = obsDir || "Optional Obsidian vault folder for Markdown note & session sync";
+        }
+        if ($("#btnClearObsidian")) $("#btnClearObsidian").style.display = obsDir ? "" : "none";
+        const curFocusM = Math.round((s.durations?.focus || 1500) / 60), curShortM = Math.round((s.durations?.short || 300) / 60);
+        $$("#popPresets .pop-preset-btn, #setPresets .pop-preset-btn").forEach(b => {
+          const [pf, ps] = b.dataset.p.split(",").map(Number);
+          b.classList.toggle("on", pf === curFocusM && ps === curShortM);
+        });
+        syncUpdateAndHealthUi(s);
+        if (analyticsController) analyticsController.setState(s, false);
+        const structList = (s.subtasks || []).map(it => ({ ...it, focusSec: 0 }));
+        const subsKey = JSON.stringify(structList) + "|" + (s.activeTask || "") + "|" + (s.activeSubtaskId || "") + "|" + Array.from(activeSubAdd).join(",") + "|" + (showBacklog ? "1" : "0") + "|" + (s.settings?.autoBacklog !== false ? "1" : "0");
+        if (subsKey === lastSubsKey) {
+          (s.subtasks || []).forEach(it => {
+            if (!it || !it.id) return;
+            const chip = document.querySelector(`#subs [data-focus-chip-id="${it.id}"]`);
+            if (chip) {
+              const actMin = Math.round((it.focusSec || 0) / 60);
+              const estMin = it.estSec ? Math.round(it.estSec / 60) : 0;
+              chip.textContent = estMin ? `${actMin}m / ${estMin}m` : `${actMin}m`;
+              chip.classList.toggle("over", !!(estMin && actMin > estMin));
+            }
+          });
+          syncSteps(s);
+          return;
+        }
+        lastSubsKey = subsKey;
+        const host = $("#subs"); host.innerHTML = "";
+        const PRIO_CLASSES = ["p0", "p1", "p2", "p3"];
+        const PRIO_TITLES = ["No priority (click to change)", "Low priority", "Medium priority", "High priority"];
+        let dragFromIdx = -1;
+        const autoFoldOn = !s.settings || s.settings.autoBacklog !== false;
+        const nowTs = Date.now();
+        const isStaleBacklog = (it) => autoFoldOn && it && !it.done && (!s.activeSubtaskId || it.id !== s.activeSubtaskId) && typeof it.updatedAt === "number" && (nowTs - it.updatedAt) >= 7 * 86400000;
+        let backlogItems = [];
+        s.subtasks.forEach((it, i) => {
+          if (isStaleBacklog(it)) { backlogItems.push({ it, i }); return; }
+          const group = document.createElement("div");
+          group.className = "task-group";
+
+          // Main Task row
+          const isFocusedTask = !!(it.id && s.activeSubtaskId === it.id && !it.done);
+          const row = document.createElement("div");
+          row.className = "srow" + (it.done ? " done" : "") + (isFocusedTask ? " focused" : "");
+          row.dataset.pi = i;
+          row.draggable = true;
+          row.addEventListener("dragstart", (e) => {
+            if (e.target.closest("input, button, .cbox, .prio")) { e.preventDefault(); return; }
+            dragFromIdx = i;
+            row.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(i));
+          });
+          row.addEventListener("dragend", () => {
+            dragFromIdx = -1;
+            row.classList.remove("dragging");
+            $$("#subs .task-group").forEach(g => g.classList.remove("drop-above", "drop-below"));
+          });
+          group.addEventListener("dragover", (e) => {
+            if (dragFromIdx < 0 || dragFromIdx === i) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "move";
+            const rect = group.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) < rect.height / 2;
+            $$("#subs .task-group").forEach(g => g.classList.remove("drop-above", "drop-below"));
+            group.classList.add(isTop ? "drop-above" : "drop-below");
+          });
+          group.addEventListener("dragleave", (e) => {
+            if (!group.contains(e.relatedTarget)) group.classList.remove("drop-above", "drop-below");
+          });
+          group.addEventListener("drop", (e) => {
+            e.preventDefault();
+            const from = dragFromIdx;
+            $$("#subs .task-group").forEach(g => g.classList.remove("drop-above", "drop-below"));
+            if (from < 0 || from === i) return;
+            const rect = group.getBoundingClientRect();
+            const isTop = (e.clientY - rect.top) < rect.height / 2;
+            let to = isTop ? i : i + 1;
+            if (from < to) to -= 1;
+            dragFromIdx = -1;
+            if (from !== to) api.cmd("reorderSub", { from, to });
+          });
+          row.appendChild(mkCheck(it.done, () => api.cmd("toggleSub", i)));
+
+          // priority dot on main task
+          const prio = document.createElement("span");
+          const pLevel = it.priority || 0;
+          prio.className = "prio " + PRIO_CLASSES[pLevel];
+          prio.title = PRIO_TITLES[pLevel];
+          prio.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = ((it.priority || 0) + 1) % 4;
+            api.cmd("setSubPriority", { i, priority: next });
+          });
+          row.appendChild(prio);
+
+          const lblWrap = document.createElement("div");
+          lblWrap.className = "lbl-wrap";
+
+          const lbl = document.createElement("span");
+          lbl.className = "lbl";
+          lbl.textContent = it.t;
+          lbl.title = "Double-click to edit";
+          lbl.addEventListener("dblclick", (e) => {
+            e.stopPropagation();
+            inlineRename(i, row, lbl);
+          });
+          lblWrap.appendChild(lbl);
+          if (it.note) {
+            const sn = document.createElement("span");
+            sn.className = "subnote";
+            sn.textContent = it.note;
+            sn.title = it.note;
+            lblWrap.appendChild(sn);
+          }
+          row.appendChild(lblWrap);
+
+          if ((it.focusSec && it.focusSec >= 60) || it.estSec) {
+            const actMin = Math.round((it.focusSec || 0) / 60);
+            const estMin = it.estSec ? Math.round(it.estSec / 60) : 0;
+            const ec = document.createElement("span");
+            ec.className = "est-chip" + (estMin && actMin > estMin ? " over" : "");
+            if (it.id) ec.setAttribute("data-focus-chip-id", it.id);
+            ec.textContent = estMin ? `${actMin}m / ${estMin}m` : `${actMin}m`;
+            ec.title = estMin ? `Tracked ${actMin}m of ${estMin}m estimate` : `Tracked ${actMin}m`;
+            row.appendChild(ec);
+          }
+
+          const subList = Array.isArray(it.subtasks) ? it.subtasks : [];
+          const hasBranch = subList.length > 0 || activeSubAdd.has(i);
+
+          let fold = null;
+          if (subList.length > 0) {
+            const doneSubs = subList.filter(c => c.done).length;
+            const badge = document.createElement("span");
+            badge.className = "tbadge";
+            badge.textContent = `${doneSubs}/${subList.length}`;
+            badge.title = "Subtasks progress (click to expand/collapse)";
+            badge.addEventListener("click", (e) => {
+              e.stopPropagation();
+              it.collapsed = !it.collapsed;
+              api.cmd("toggleSubCollapsed", i);
+              if (fold) fold.classList.toggle("collapsed", it.collapsed);
+              const br = group.querySelector(".sub-branch");
+              if (br) br.classList.toggle("collapsed", it.collapsed);
+            });
+            row.appendChild(badge);
+
+            fold = document.createElement("span");
+            fold.className = "foldbtn" + (it.collapsed ? " collapsed" : "");
+            fold.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
+            fold.title = "Toggle subtasks";
+            fold.addEventListener("click", (e) => {
+              e.stopPropagation();
+              it.collapsed = !it.collapsed;
+              api.cmd("toggleSubCollapsed", i);
+              fold.classList.toggle("collapsed", it.collapsed);
+              const br = group.querySelector(".sub-branch");
+              if (br) br.classList.toggle("collapsed", it.collapsed);
+            });
+            row.appendChild(fold);
+          }
+
+          if (!it.done && it.id) {
+            const pin = document.createElement("button");
+            pin.className = "pin-btn";
+            pin.title = isFocusedTask ? "Focusing on this task (click to unpin)" : "Pin as active focus task";
+            pin.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3' fill='currentColor'/></svg>";
+            pin.addEventListener("click", (e) => { e.stopPropagation(); api.cmd("setActiveSubtask", it.id); });
+            row.appendChild(pin);
+          }
+
+          const more = document.createElement("button"); more.className = "more"; more.title = "Options";
+          more.innerHTML = "<svg viewBox='0 0 24 24' fill='currentColor'><circle cx='5.5' cy='12' r='1.5'/><circle cx='12' cy='12' r='1.5'/><circle cx='18.5' cy='12' r='1.5'/></svg>";
+          more.addEventListener("click", (e) => { e.stopPropagation(); openTaskMenu(e, i); });
+          row.appendChild(more);
+          group.appendChild(row);
+
+          // Subtask Branch under this Main Task (only if it has subtasks OR user clicked '+ Add subtask')
+          if (hasBranch) {
+            const branch = document.createElement("div");
+            branch.className = "sub-branch" + (it.collapsed ? " collapsed" : "");
+
+            subList.forEach((sub, j) => {
+              const subItem = document.createElement("div");
+              subItem.className = "sub-item" + (sub.done ? " done" : "");
+              subItem.appendChild(mkCheck(sub.done, () => api.cmd("toggleSub", { parentIndex: i, childIndex: j })));
+
+              const sprio = document.createElement("span");
+              const spLevel = sub.priority || 0;
+              sprio.className = "prio " + PRIO_CLASSES[spLevel];
+              sprio.title = PRIO_TITLES[spLevel];
+              sprio.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const next = ((sub.priority || 0) + 1) % 4;
+                api.cmd("setSubPriority", { parentIndex: i, childIndex: j, priority: next });
+              });
+              subItem.appendChild(sprio);
+
+              const slbl = document.createElement("span");
+              slbl.className = "sub-lbl";
+              slbl.textContent = sub.t;
+              slbl.title = "Double-click to edit subtask";
+              slbl.addEventListener("dblclick", (e) => {
+                e.stopPropagation();
+                inlineRenameChild(i, j, subItem, slbl);
+              });
+              subItem.appendChild(slbl);
+
+              const sdel = document.createElement("span");
+              sdel.className = "sub-del";
+              sdel.title = "Delete subtask";
+              sdel.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><path d='M6 6l12 12M18 6 6 18'/></svg>";
+              sdel.addEventListener("click", (e) => {
+                e.stopPropagation();
+                api.cmd("delSub", { parentIndex: i, childIndex: j });
+              });
+              subItem.appendChild(sdel);
+
+              branch.appendChild(subItem);
+            });
+
+            // Inline Add Subtask branch row - ONLY appears when activated via menu
+            if (activeSubAdd.has(i)) {
+              const subAdd = document.createElement("div");
+              subAdd.className = "sub-add";
+              subAdd.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M12 5v14M5 12h14'/></svg>";
+              const subInp = document.createElement("input");
+              subInp.placeholder = "Add sub task...";
+              subInp.maxLength = 120;
+              subInp.spellcheck = false;
+              subInp.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" && subInp.value.trim()) {
+                  api.cmd("addSub", { parentIndex: i, t: subInp.value.trim() });
+                  subInp.value = "";
+                } else if (e.key === "Escape") {
+                  activeSubAdd.delete(i);
+                  lastSubsKey = "";
+                  render(cur || s);
+                }
+              });
+              subInp.addEventListener("blur", () => {
+                if (!subInp.value.trim()) {
+                  activeSubAdd.delete(i);
+                  lastSubsKey = "";
+                  render(cur || s);
+                }
+              });
+              subInp.addEventListener("click", e => e.stopPropagation());
+              subAdd.appendChild(subInp);
+              branch.appendChild(subAdd);
+              setTimeout(() => subInp.focus(), 30);
+            }
+
+            group.appendChild(branch);
+          }
+
+          host.appendChild(group);
+        });
+        if (backlogItems.length) {
+          const bToggle = document.createElement("button");
+          bToggle.className = "backlog-btn";
+          bToggle.innerHTML = `<span>Quiet backlog (${backlogItems.length})</span><span>${showBacklog ? "Hide" : "Show"}</span>`;
+          bToggle.addEventListener("click", () => {
+            showBacklog = !showBacklog;
+            lastSubsKey = "";
+            if (cur) render(cur);
+          });
+          host.appendChild(bToggle);
+          if (showBacklog) {
+            backlogItems.forEach(({ it, i }) => {
+              const row = document.createElement("div");
+              row.className = "task-group is-backlog";
+              const r = document.createElement("div");
+              r.className = "srow";
+              r.appendChild(mkCheck(it.done, () => api.cmd("toggleSub", i)));
+              const lbl = document.createElement("span");
+              lbl.className = "slbl";
+              lbl.textContent = it.t;
+              const pullBtn = document.createElement("button");
+              pullBtn.className = "est-chip";
+              pullBtn.title = "Bring back to today's active queue";
+              pullBtn.textContent = "Focus today";
+              pullBtn.addEventListener("click", () => api.cmd("touchSub", i));
+              r.appendChild(lbl);
+              r.appendChild(pullBtn);
+              row.appendChild(r);
+              host.appendChild(row);
+            });
+          }
+        }
+        syncSteps(s);
+      }
+      function mkCheck(done, onClick) {
+        const cb = document.createElement("span");
+        cb.className = "cbox" + (done ? " done" : "");
+        cb.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
+        cb.addEventListener("click", onClick);
+        return cb;
+      }
+
+      /* ---- settings popover ---- */
+      function syncSteps(s) {
+        $$(".step").forEach(st => {
+          if (st.dataset.k && s.durations[st.dataset.k]) {
+            st.querySelector(".v").textContent = Math.round(s.durations[st.dataset.k] / 60) + "m";
+          }
+        });
+        if ($("#loopVal")) $("#loopVal").textContent = (s.loops || 4) + " Sessions";
+        if ($("#popCurrentSess")) $("#popCurrentSess").textContent = `${s.session || 1} / ${s.loops || 4}`;
+      }
+      $("#btnGear").addEventListener("click", (e) => { e.stopPropagation(); $("#pop").classList.toggle("open"); });
+      $("#csRow").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) api.cmd("setClockStyle", b.dataset.cs); });
+      $("#setCsRow")?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) api.cmd("setClockStyle", b.dataset.cs); });
+      $("#btnTestQuickNote")?.addEventListener("click", () => api.ui("openQuickNote"));
+      $("#btnOpenFullSettings")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        $("#pop")?.classList.remove("open");
+        switchDashTab("settings");
+      });
+      document.addEventListener("click", (e) => { if (!e.target.closest("#pop") && !e.target.closest("#btnGear")) $("#pop").classList.remove("open"); });
+      $$(".step button").forEach(b => b.addEventListener("click", () => {
+        if (!cur) return;
+        const st = b.closest(".step");
+        if (!st || !st.dataset.k) return;
+        const k = st.dataset.k;
+        const next = Math.max(1, Math.min(180, Math.round(cur.durations[k] / 60) + (+b.dataset.d)));
+        api.cmd("setDurations", { [k]: next });
+      }));
+      $("#loopMinus").addEventListener("click", () => {
+        if (cur && cur.loops > 2) api.cmd("setLoops", cur.loops - 1);
+      });
+      $("#loopPlus").addEventListener("click", () => {
+        if (cur && cur.loops < 8) api.cmd("setLoops", cur.loops + 1);
+      });
+      $("#btnResetSessCount")?.addEventListener("click", () => {
+        api.cmd("resetSessionCount");
+      });
+
+      /* ---- wiring ---- */
+      $("#modeTabs").addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (b) {
+          api.cmd("setMode", b.dataset.m);
+        }
+      });
+      $("#phaseTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) api.cmd("setPhase", b.dataset.p); });
+      $("#btnStart").addEventListener("click", () => api.cmd("toggle"));
+      $("#btnDashNext").addEventListener("click", () => {
+        if (cur && cur.mode === "tracking" && cur.remaining <= 0 && !cur.running) return;
+        api.cmd("nextPhase");
+      });
+      $("#btnNew").addEventListener("click", () => openModal());
+      $("#btnLoop")?.addEventListener("click", () => api.cmd("toggleLoopFocus"));
+      $("#tglTick").addEventListener("click", () => api.cmd("toggleTick"));
+      $("#tglAutoFlow").addEventListener("click", () => api.cmd("toggleAutoFlow"));
+      $("#tglBacklog")?.addEventListener("click", () => api.cmd("setSettings", { autoBacklog: !(cur?.settings?.autoBacklog !== false) }));
+      $("#btnBreakBank")?.addEventListener("click", () => api.cmd("useEarnedBreak"));
+      $("#rowOpenLogs")?.addEventListener("click", () => api.cmd("openLogsFolder"));
+      $("#rowObsidian")?.addEventListener("click", (e) => {
+        if (e.target.closest("#btnClearObsidian")) return;
+        api.cmd("pickObsidianDir");
+      });
+      $("#btnClearObsidian")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        api.cmd("setSettings", { obsidianDir: "" });
+      });
+      $$("#popPresets .pop-preset-btn").forEach(b => b.addEventListener("click", () => {
+        const [focus, short, long] = b.dataset.p.split(",").map(Number);
+        api.cmd("setDurations", { focus, short, long });
+      }));
+
+      /* ---- direct edit ---- */
+      let editingTime = false;
+      $("#mx").addEventListener("dblclick", () => {
+        if (!cur || (cur.mode !== "pomodoro" && cur.mode !== "countdown")) return;
+        editingTime = true;
+        $("#mx").style.opacity = "0";
+        const edit = $("#mxEdit");
+        edit.style.display = "block";
+        const rem = Math.max(0, cur.remaining || 0);
+        const m = Math.floor(rem / 60);
+        const s = rem % 60;
+        edit.value = s > 0 ? `${m}:${String(s).padStart(2, "0")}` : String(m || (cur.mode === "countdown" ? 10 : 25));
+        edit.focus();
+        edit.select();
+      });
+      function commitTimeEdit() {
+        if (!editingTime) return;
+        editingTime = false;
+        $("#mx").style.opacity = "";
+        const edit = $("#mxEdit");
+        edit.style.display = "none";
+        let val = edit.value.trim();
+        if (!val) return;
+        let sec = 0;
+        if (val.includes(":")) {
+          const p = val.split(":");
+          sec = (parseInt(p[0]) || 0) * 60 + (parseInt(p[1]) || 0);
+        } else {
+          sec = (parseInt(val) || 0) * 60;
+        }
+        if (sec > 0) api.cmd("setRemaining", sec);
+      }
+      $("#mxEdit").addEventListener("blur", commitTimeEdit);
+      $("#mxEdit").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") commitTimeEdit();
+        if (e.key === "Escape") { editingTime = false; $("#mx").style.opacity = ""; $("#mxEdit").style.display = "none"; }
+      });
+      $("#btnPlayMusic").addEventListener("click", () => {
+        if (cur && cur.systemMedia && cur.systemMedia.active) api.cmd("mediaToggle");
+        else if (cur && cur.player && cur.player.tracks.length) api.cmd("playerCtl", { action: "toggle" });
+        else api.cmd("music");
+      });
+      $("#btnAddFolder")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        api.cmd("addNoteFolder");
+        $("#notesCard").classList.add("open");
+        localStorage.setItem("dailo.notesOpen", "1");
+      });
+      $("#btnPrev").addEventListener("click", () => {
+        if (cur && cur.systemMedia && cur.systemMedia.active) api.cmd("mediaPrev");
+        else api.cmd("playerCtl", { action: "prev" });
+      });
+      $("#btnNext").addEventListener("click", () => {
+        if (cur && cur.systemMedia && cur.systemMedia.active) api.cmd("mediaNext");
+        else api.cmd("playerCtl", { action: "next" });
+      });
+      const toggleNotifySetting = () => api.cmd("setSettings", { notify: !(cur?.settings?.notify !== false) });
+      const toggleSoundSetting = () => api.cmd("setSettings", { sound: !(cur?.settings?.sound !== false) });
+      $("#tglNotify").addEventListener("click", toggleNotifySetting);
+      $("#setTglNotify")?.addEventListener("click", toggleNotifySetting);
+      $("#tglSound").addEventListener("click", toggleSoundSetting);
+      $("#setTglSound")?.addEventListener("click", toggleSoundSetting);
+
+      let lastSettingsSyncKey = "";
+      let lastMsRenderKey = "";
+      function renderMilestonesCard(s) {
+        const ms = s.milestoneSummary || { items: [], active: [], combinedReqDaily: 0, actualDailyAvg: 0, onTrack: true };
+        const scopeSel = $("#selMsScope");
+        if (scopeSel && document.activeElement !== scopeSel) {
+          const curVal = scopeSel.value || "all:";
+          const opts = [{ v: "all:", lbl: "All Workspaces" }];
+          (s.sessions || []).forEach(ws => opts.push({ v: `workspace:${ws.id}`, lbl: `Workspace: ${ws.name}` }));
+          (s.tasks || []).forEach(tk => opts.push({ v: `subject:${tk.name}`, lbl: `Subject: ${tk.name}` }));
+          const optSig = JSON.stringify(opts);
+          if (scopeSel._sig !== optSig) {
+            scopeSel._sig = optSig;
+            scopeSel.innerHTML = opts.map(o => `<option value="${esc(o.v)}">${esc(o.lbl)}</option>`).join("");
+            if (opts.some(o => o.v === curVal)) scopeSel.value = curVal;
+          }
+        }
+        const sumEl = $("#msPaceSummary");
+        if (sumEl) {
+          if (ms.active.length && ms.combinedReqDaily > 0) {
+            sumEl.textContent = `${ms.active.length} active · Need ${ms.combinedReqDaily.toFixed(1)}h/d combined (7d avg: ${ms.actualDailyAvg.toFixed(1)}h/d · ${ms.onTrack ? "On track" : "Behind"})`;
+          } else if (ms.active.length) {
+            sumEl.textContent = `${ms.active.length} active countdown milestone${ms.active.length === 1 ? "" : "s"}.`;
+          } else {
+            sumEl.textContent = "Counts focus hours logged from creation date onward.";
+          }
+        }
+        const host = $("#msList");
+        if (!host) return;
+        const mKey = JSON.stringify(ms.items);
+        if (mKey === lastMsRenderKey) return;
+        lastMsRenderKey = mKey;
+        host.innerHTML = "";
+        const sorted = [...ms.items].sort((a, b) => (a.done - b.done) || (a.daysLeft - b.daysLeft));
+        if (!sorted.length) {
+          const em = document.createElement("div");
+          em.className = "set-helper";
+          em.style.padding = "4px 0";
+          em.textContent = "No milestones yet. Add an exam, launch, or sprint deadline above.";
+          host.appendChild(em);
+          return;
+        }
+        sorted.forEach(m => {
+          const row = document.createElement("div");
+          row.className = "ms-item" + (m.done ? " is-done" : "");
+          const info = document.createElement("div");
+          info.className = "ms-info";
+          const tEl = document.createElement("div");
+          tEl.className = "ms-t";
+          tEl.textContent = m.title;
+          const subEl = document.createElement("div");
+          subEl.className = "ms-sub";
+          const scopeLbl = m.scopeType === "workspace" ? "Workspace" : m.scopeType === "subject" ? m.scopeId : "All";
+          subEl.textContent = m.hasBudget
+            ? `${m.date} · ${scopeLbl} · ${m.doneHours}h / ${m.targetHours}h (${m.reqDaily}h/d needed)`
+            : `${m.date} · ${scopeLbl} · Countdown`;
+          info.append(tEl, subEl);
+
+          const acts = document.createElement("div");
+          acts.className = "ms-acts";
+          const pill = document.createElement("span");
+          pill.className = "ms-pill" + (m.done ? " ok" : (m.daysLeft <= 3 ? " warn" : ""));
+          pill.textContent = m.done ? "Done" : (m.daysLeft > 0 ? `${m.daysLeft}d` : m.daysLeft === 0 ? "TODAY" : `-${Math.abs(m.daysLeft)}d`);
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "ms-act-btn";
+          doneBtn.title = m.done ? "Mark active again" : "Mark completed";
+          doneBtn.textContent = m.done ? "↺" : "✓";
+          doneBtn.addEventListener("click", () => api.cmd("toggleMilestoneDone", m.id));
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "ms-act-btn del";
+          delBtn.title = "Delete milestone";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => api.cmd("deleteMilestone", m.id));
+          acts.append(pill, doneBtn, delBtn);
+          row.append(info, acts);
+          host.appendChild(row);
+        });
+      }
+
+      function syncSettingsInputs(s, force = false) {
+        if (!s) return;
+        const st = s.settings || {};
+        if ($("#goalVal")) $("#goalVal").textContent = `${s.goal || 4}h / d`;
+        if (s.shortcuts) {
+          if ($("#kbdGlobalNote") && s.shortcuts.quickNote?.length) $("#kbdGlobalNote").textContent = s.shortcuts.quickNote.slice(0, 2).join(" · ");
+          if ($("#kbdGlobalToggle") && s.shortcuts.toggle?.length) $("#kbdGlobalToggle").textContent = s.shortcuts.toggle[0];
+          if ($("#kbdGlobalWidget") && s.shortcuts.widget?.length) $("#kbdGlobalWidget").textContent = s.shortcuts.widget[0];
+        }
+        renderMilestonesCard(s);
+        const nextKey = [
+          st.notifyFocusTitle || "", st.notifyFocusBody || "",
+          st.notifyBreakTitle || "", st.notifyBreakBody || ""
+        ].join("|");
+        if (!force && nextKey === lastSettingsSyncKey) return;
+        lastSettingsSyncKey = nextKey;
+        const setIfIdle = (id, val) => {
+          const el = $(id);
+          if (el && (force || document.activeElement !== el)) el.value = val ?? "";
+        };
+        setIfIdle("#inpNotifyFocusTitle", st.notifyFocusTitle || "");
+        setIfIdle("#inpNotifyFocusBody", st.notifyFocusBody || "");
+        setIfIdle("#inpNotifyBreakTitle", st.notifyBreakTitle || "");
+        setIfIdle("#inpNotifyBreakBody", st.notifyBreakBody || "");
+      }
+
+      const flashBadge = (id, text = "Saved ✓") => {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = text;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 1800);
+      };
+
+      $("#goalMinus")?.addEventListener("click", () => {
+        const g = Math.max(1, ((cur && cur.goal) || 4) - 0.5);
+        api.cmd("setGoal", g);
+      });
+      $("#goalPlus")?.addEventListener("click", () => {
+        const g = Math.min(16, ((cur && cur.goal) || 4) + 0.5);
+        api.cmd("setGoal", g);
+      });
+
+      let lastFocusedNotifyInp = null;
+      ["#inpNotifyFocusTitle", "#inpNotifyFocusBody", "#inpNotifyBreakTitle", "#inpNotifyBreakBody"].forEach(id => {
+        const el = $(id);
+        if (el) el.addEventListener("focus", () => { lastFocusedNotifyInp = el; });
+      });
+      $$(".set-tok-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = lastFocusedNotifyInp || $("#inpNotifyFocusBody");
+          if (!target) return;
+          const tok = btn.dataset.tok || "";
+          const pos = typeof target.selectionStart === "number" ? target.selectionStart : target.value.length;
+          target.value = target.value.slice(0, pos) + tok + target.value.slice(pos);
+          target.focus();
+          target.dispatchEvent(new Event("change"));
+        });
+      });
+
+      const bindNotifyInput = (id, key) => {
+        const el = $(id);
+        if (!el) return;
+        const commit = () => { api.cmd("setSettings", { [key]: el.value }); flashBadge("#notifySavedBadge"); };
+        el.addEventListener("change", commit);
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); commit(); el.blur(); } });
+      };
+      bindNotifyInput("#inpNotifyFocusTitle", "notifyFocusTitle");
+      bindNotifyInput("#inpNotifyFocusBody", "notifyFocusBody");
+      bindNotifyInput("#inpNotifyBreakTitle", "notifyBreakTitle");
+      bindNotifyInput("#inpNotifyBreakBody", "notifyBreakBody");
+      $("#btnResetNotifyText")?.addEventListener("click", () => {
+        api.cmd("setSettings", {
+          notifyFocusTitle: "Focus session complete",
+          notifyFocusBody: "Time for a break! ({mins}m · {task})",
+          notifyBreakTitle: "Break finished",
+          notifyBreakBody: "Ready for {task}?"
+        });
+        flashBadge("#notifySavedBadge", "Reset ✓");
+      });
+
+      const submitMilestone = () => {
+        const title = ($("#inpMsTitle")?.value || "").trim() || "Milestone";
+        const date = ($("#inpSetExamDate")?.value || "").trim();
+        if (!date) { $("#inpSetExamDate")?.focus(); flashBadge("#examSavedBadge", "Pick a date"); return; }
+        const hrsRaw = Number($("#inpMsHours")?.value || 0);
+        const targetHours = Number.isFinite(hrsRaw) && hrsRaw > 0 ? Math.min(2000, Math.round(hrsRaw)) : 0;
+        const scopeVal = $("#selMsScope")?.value || "all:";
+        const sep = scopeVal.indexOf(":");
+        const scopeType = sep >= 0 ? scopeVal.slice(0, sep) : "all";
+        const scopeId = sep >= 0 ? scopeVal.slice(sep + 1) : "";
+        api.cmd("addMilestone", { title, date, targetHours, scopeType, scopeId });
+        if ($("#inpMsTitle")) $("#inpMsTitle").value = "";
+        if ($("#inpMsHours")) $("#inpMsHours").value = "";
+        flashBadge("#examSavedBadge", "Added ✓");
+      };
+      $("#btnAddMilestone")?.addEventListener("click", submitMilestone);
+      ["#inpMsTitle", "#inpMsHours"].forEach(id => {
+        $(id)?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitMilestone(); } });
+      });
+
+      $("#btnSetCopySummary")?.addEventListener("click", async () => {
+        if (!cur) return;
+        const tk = dayKey(new Date());
+        const rec = (cur.history && cur.history[tk]) || {};
+        const mins = Math.round((rec.sec || 0) / 60);
+        const hrs = (mins / 60).toFixed(1);
+        const sess = rec.sessions || cur.stats?.sessionsToday || 0;
+        const logsToday = (cur.sessionLogs || []).filter(l => l.dayKey === tk).slice(0, 8);
+        const lines = [
+          `## Dailo Daily Summary — ${tk}`,
+          `- Focus time: **${hrs}h** (${mins}m across ${sess} session${sess === 1 ? "" : "s"})`,
+          `- Streak: ${cur.levelData?.streak || 0}d · Daily goal: ${cur.goal || 4}h`
+        ];
+        if (logsToday.length) {
+          lines.push("- Sessions:");
+          logsToday.forEach(l => lines.push(`  - ${Math.round((l.durSec || 0) / 60)}m · ${l.subject || "General"}${l.taskTitle ? ` — ${l.taskTitle}` : ""}${l.rating ? ` [${l.rating}]` : ""}`));
+        }
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          const b = $("#btnSetCopySummary");
+          if (b) { b.textContent = "Copied Summary ✓"; setTimeout(() => { b.textContent = "Copy Today's Summary"; }, 1800); }
+        } catch (e) { }
+      });
+
+      $("#btnTestNotifyFocus")?.addEventListener("click", () => api.cmd("testNotification", "focus"));
+      $("#btnTestNotifyBreak")?.addEventListener("click", () => api.cmd("testNotification", "break"));
+
+      function syncUpdateAndHealthUi(s) {
+        if (!s) return;
+        const appVer = s.appVersion || "0.1.0";
+        if ($("#lblAppVersion")) $("#lblAppVersion").textContent = `v${appVer}`;
+        const upd = s.updateInfo || {};
+        const ch = (s.settings && s.settings.updateChannel === "beta") ? "beta" : "stable";
+        $$("#updChannelSeg button").forEach(b => b.classList.toggle("on", b.dataset.ch === ch));
+        $("#tglAutoUpdate")?.classList.toggle("on", !s.settings || s.settings.autoCheckUpdates !== false);
+
+        const pill = $("#btnUpdatePill");
+        const pillTxt = $("#txtUpdatePill");
+        if (pill && pillTxt) {
+          const showPill = ["available", "downloading", "ready"].includes(upd.status);
+          pill.classList.toggle("show", showPill);
+          pill.classList.toggle("ready", upd.status === "ready");
+          if (upd.status === "ready") {
+            pillTxt.textContent = `v${upd.version} ready · Install`;
+            pill.title = `Dailo v${upd.version} is downloaded and ready — click to update cleanly`;
+          } else if (upd.status === "downloading") {
+            pillTxt.textContent = `Updating ${upd.progress || 0}%`;
+            pill.title = `Downloading Dailo v${upd.version} in background…`;
+          } else if (upd.status === "available") {
+            pillTxt.textContent = `v${upd.version} available`;
+            pill.title = `New version v${upd.version} found on GitHub Releases`;
+          }
+        }
+
+        const line = $("#updStatusLine");
+        const pWrap = $("#updProgressWrap");
+        const pFill = $("#updProgressFill");
+        const btnChk = $("#btnCheckUpdates");
+        const btnInst = $("#btnInstallUpdate");
+        if (line) {
+          let txt = `v${appVer} · Up to date`;
+          if (upd.status === "checking") txt = "Checking GitHub Releases…";
+          else if (upd.status === "downloading") txt = `Downloading v${upd.version} (${upd.progress || 0}%)…`;
+          else if (upd.status === "ready") txt = `v${upd.version} downloaded · Click Update & Restart (data snapshot saved automatically)`;
+          else if (upd.status === "available") txt = `v${upd.version} available on ${ch} channel · Download from Releases`;
+          else if (upd.status === "up-to-date") txt = `v${appVer} is the latest ${ch} release`;
+          else if (upd.status === "error") txt = upd.error || "Update check skipped";
+          line.textContent = txt;
+        }
+        if (pWrap && pFill) {
+          const activeProg = upd.status === "downloading";
+          pWrap.classList.toggle("show", activeProg);
+          pFill.style.width = `${Math.max(0, Math.min(100, upd.progress || 0))}%`;
+        }
+        if (btnChk) {
+          btnChk.disabled = upd.status === "checking" || upd.status === "downloading";
+          btnChk.textContent = upd.status === "checking" ? "Checking…" : "Check Updates";
+        }
+        if (btnInst) {
+          btnInst.style.display = upd.status === "ready" ? "" : "none";
+        }
+
+        const ss = s.storageStatus || { healthy: true, backupCount: 0 };
+        const hp = $("#lblStorageHealth");
+        if (hp) {
+          const bCount = ss.backupCount || 0;
+          hp.classList.toggle("warn", ss.healthy === false);
+          hp.textContent = ss.healthy === false
+            ? (ss.recoveredFrom ? `Recovered (${ss.recoveredFrom})` : "Recovery active")
+            : `Healthy · ${bCount} backup${bCount === 1 ? "" : "s"}`;
+        }
+
+        const banner = $("#storageBanner");
+        const bannerTxt = $("#storageBannerText");
+        if (banner && bannerTxt) {
+          const showWarn = ss.healthy === false && (ss.recoveredFrom || ss.lastError);
+          banner.style.display = showWarn ? "flex" : "none";
+          if (showWarn) {
+            bannerTxt.textContent = ss.recoveredFrom
+              ? `Dailo automatically recovered your workspace from backup (${ss.recoveredFrom}) after a save read error.`
+              : `Storage warning: ${ss.lastError}`;
+          }
+        }
+      }
+
+      $("#btnUpdatePill")?.addEventListener("click", () => {
+        const st = cur && cur.updateInfo ? cur.updateInfo.status : "";
+        if (st === "ready") {
+          if (confirm(`Update Dailo to v${cur.updateInfo.version} now?\n\nA pre-update backup snapshot of your tasks, analytics, and notes will be saved automatically.`)) {
+            api.cmd("installUpdate");
+          }
+        } else {
+          switchDashTab("settings");
+          setTimeout(() => $("#updateHealthCard")?.classList.add("flash-focus"), 80);
+          setTimeout(() => $("#updateHealthCard")?.classList.remove("flash-focus"), 950);
+        }
+      });
+      $("#btnBannerDiag")?.addEventListener("click", () => {
+        api.cmd("copyDiagnostics");
+        const b = $("#btnBannerDiag");
+        if (b) { b.textContent = "Copied ✓"; setTimeout(() => { b.textContent = "Copy Diagnostics"; }, 1800); }
+      });
+      $("#btnBannerDismiss")?.addEventListener("click", () => api.cmd("dismissStorageNotice"));
+
+      $$("#setPresets .pop-preset-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const [focus, short, long] = b.dataset.p.split(",").map(Number);
+          api.cmd("setDurations", { focus, short, long });
+        });
+      });
+      $$("#updChannelSeg button").forEach(b => {
+        b.addEventListener("click", () => api.cmd("setUpdateChannel", b.dataset.ch));
+      });
+      $("#tglAutoUpdate")?.addEventListener("click", () => {
+        const next = cur && cur.settings && cur.settings.autoCheckUpdates === false;
+        api.cmd("setSettings", { autoCheckUpdates: next });
+      });
+      $("#btnCheckUpdates")?.addEventListener("click", () => api.cmd("checkForUpdates"));
+      $("#btnInstallUpdate")?.addEventListener("click", () => api.cmd("installUpdate"));
+      $("#btnOpenRelease")?.addEventListener("click", () => api.cmd("openReleaseNotes"));
+      $("#btnCreateSnapshot")?.addEventListener("click", () => {
+        api.cmd("createBackupSnapshot");
+        const b = $("#btnCreateSnapshot");
+        if (b) { b.textContent = "Saved ✓"; setTimeout(() => { b.textContent = "Snapshot"; }, 1600); }
+      });
+      $("#btnRestoreBackup")?.addEventListener("click", () => {
+        if (confirm("Restore the newest safety backup from disk?\n\nThis replaces your current unsaved changes with your most recent backup snapshot.")) {
+          api.cmd("restoreLatestBackup");
+        }
+      });
+      $("#btnCopyDiag")?.addEventListener("click", () => {
+        api.cmd("copyDiagnostics");
+        const b = $("#btnCopyDiag");
+        if (b) { b.textContent = "Copied ✓"; setTimeout(() => { b.textContent = "Diagnostics"; }, 1600); }
+      });
+
+      $("#btnSetExportJson")?.addEventListener("click", () => api.ui("exportData"));
+      $("#btnSetImportJson")?.addEventListener("click", () => api.ui("importData"));
+      $("#btnSetExportCsv")?.addEventListener("click", () => api.ui("exportAnalyticsCsv"));
+      $("#btnSetResetAn")?.addEventListener("click", () => {
+        if (confirm("Reset all analytics history back to 0?\n\nThis will clear focus history, completed session logs, and app usage.")) {
+          api.cmd("resetAnalytics");
+        }
+      });
+      const SOUND_PRESETS = [
+        { id: "zen", name: "Zen Gong", icon: "🧘" },
+        { id: "chime", name: "Soft Chime", icon: "🔔" },
+        { id: "digital", name: "Digital Beep", icon: "📟" },
+        { id: "pluck", name: "Synth Pluck", icon: "🎸" }
+      ];
+
+      let activeSoundMenuType = null;
+
+      function openSoundPicker(type, anchorEl) {
+        let m = $("#sndMenu");
+        if (!m) {
+          m = document.createElement("div");
+          m.className = "snd-menu";
+          m.id = "sndMenu";
+          document.body.appendChild(m);
+        }
+        if (m.classList.contains("open") && activeSoundMenuType === type) {
+          m.classList.remove("open");
+          return;
+        }
+        activeSoundMenuType = type;
+        m.innerHTML = "";
+
+        const currentProfile = type === "focus"
+          ? (cur?.settings?.soundProfileFocus || cur?.settings?.soundProfile || "zen")
+          : (cur?.settings?.soundProfileBreak || "chime");
+        const customSound = cur?.settings?.customSounds ? cur.settings.customSounds[type] : null;
+
+        SOUND_PRESETS.forEach(p => {
+          const item = document.createElement("div");
+          item.className = "snd-item" + (currentProfile === p.id ? " on" : "");
+          item.innerHTML = `
+      <div class="snd-item-title">
+        <span style="font-size:12px">${p.icon}</span>
+        <span>${p.name}</span>
+      </div>
+      <button class="snd-item-play" title="Preview ${p.name}">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    `;
+          item.addEventListener("click", (e) => {
+            if (e.target.closest(".snd-item-play")) return;
+            api.cmd("setSoundProfile", { [type]: p.id });
+            m.classList.remove("open");
+          });
+          item.querySelector(".snd-item-play").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (window.dailoSynth) {
+              window.dailoSynth.play(p.id, type === "focus" ? "focus_end" : "break_end");
+            }
+          });
+          m.appendChild(item);
+        });
+
+        if (customSound && (customSound.dataUrl || customSound.path)) {
+          const cItem = document.createElement("div");
+          cItem.className = "snd-item" + (currentProfile === "custom" ? " on" : "");
+          cItem.innerHTML = `
+      <div class="snd-item-title">
+        <span style="font-size:12px">🎵</span>
+        <span title="${esc(customSound.name)}">${esc(customSound.name)}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:2px">
+        <button class="snd-item-play" title="Preview custom sound">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="snd-item-del" title="Remove custom sound">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    `;
+          cItem.addEventListener("click", (e) => {
+            if (e.target.closest(".snd-item-play") || e.target.closest(".snd-item-del")) return;
+            api.cmd("setSoundProfile", { [type]: "custom" });
+            m.classList.remove("open");
+          });
+          cItem.querySelector(".snd-item-play").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (window.dailoSynth) {
+              window.dailoSynth.play("custom", type === "focus" ? "focus_end" : "break_end", cur?.settings?.customSounds);
+            }
+          });
+          cItem.querySelector(".snd-item-del").addEventListener("click", (e) => {
+            e.stopPropagation();
+            api.cmd("clearCustomSound", { type });
+            m.classList.remove("open");
+          });
+          m.appendChild(cItem);
+        }
+
+        const div = document.createElement("div");
+        div.className = "snd-divider";
+        m.appendChild(div);
+
+        const upItem = document.createElement("div");
+        upItem.className = "snd-upload-item";
+        upItem.innerHTML = `
+    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <span>${customSound ? "Replace custom audio (≤15s)..." : "+ Upload custom audio (≤15s)..."}</span>
+  `;
+        upItem.addEventListener("click", () => {
+          m.classList.remove("open");
+          api.cmd("uploadCustomSound", { type });
+        });
+        m.appendChild(upItem);
+
+        const rect = anchorEl.getBoundingClientRect();
+        m.style.left = Math.max(10, Math.min(window.innerWidth - 225, rect.right - 215)) + "px";
+        m.style.top = Math.min(window.innerHeight - 240, rect.bottom + 4) + "px";
+        m.classList.add("open");
+      }
+      window.openSoundPicker = openSoundPicker;
+
+      $("#btnPickFocusSound")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSoundPicker("focus", e.currentTarget);
+      });
+      $("#btnPickBreakSound")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openSoundPicker("break", e.currentTarget);
+      });
+      $("#btnTestFocusSound")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const prof = cur?.settings?.soundProfileFocus || cur?.settings?.soundProfile || "zen";
+        if (window.dailoSynth) window.dailoSynth.play(prof, "focus_end", cur?.settings?.customSounds);
+      });
+      $("#btnTestBreakSound")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const prof = cur?.settings?.soundProfileBreak || "chime";
+        if (window.dailoSynth) window.dailoSynth.play(prof, "break_end", cur?.settings?.customSounds);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#sndMenu") && !e.target.closest("#btnPickFocusSound") && !e.target.closest("#btnPickBreakSound")) {
+          $("#sndMenu")?.classList.remove("open");
+        }
+      });
+
+      /* ---- session switcher on the existing crumb ---- */
+      function esc(t) { const d = document.createElement("span"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+      function renderCrumb(s) {
+        const a = (s.sessions || []).find(x => x.id === s.activeSession);
+        $("#crumbSess").textContent = a ? a.name : "Session";
+      }
+      function openCmenu() {
+        if (!cur) return;
+        const m = $("#cmenu");
+        if (m.classList.contains("open")) { m.classList.remove("open"); return; }
+        m.innerHTML = "";
+        const sessions = cur.sessions || [];
+        sessions.forEach(sx => {
+          const it = document.createElement("div");
+          it.className = "cmi" + (sx.id === cur.activeSession ? " on" : "");
+          it.innerHTML = `
+      <div class="cmi-info">
+        <span class="cmi-name" title="${esc(sx.name)}">${esc(sx.name)}</span>
+        ${sx.tag ? `<span class="tagchip">${esc(sx.tag)}</span>` : ""}
+        ${sx.pomos ? `<span style="margin-left:auto;font-size:9.5px;color:var(--ink3)">${sx.pomos}</span>` : ""}
+      </div>
+      <div class="cmi-actions">
+        <button class="cmi-btn edit" title="Rename session" data-id="${sx.id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </button>
+        ${sessions.length > 1 ? `
+          <button class="cmi-btn del" title="Delete session" data-id="${sx.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        ` : ''}
+      </div>
+    `;
+          it.addEventListener("click", (e) => {
+            if (e.target.closest(".cmi-actions")) return;
+            api.cmd("switchSession", sx.id);
+            m.classList.remove("open");
+          });
+          const editBtn = it.querySelector(".cmi-btn.edit");
+          if (editBtn) {
+            editBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              m.classList.remove("open");
+              openEditSessionModal(sx);
+            });
+          }
+          const delBtn = it.querySelector(".cmi-btn.del");
+          if (delBtn) {
+            delBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              m.classList.remove("open");
+              openDeleteSessionModal(sx);
+            });
+          }
+          m.appendChild(it);
+        });
+        const nw = document.createElement("div");
+        nw.className = "cmi new";
+        nw.textContent = "+ New workspace";
+        nw.addEventListener("click", () => { m.classList.remove("open"); openModal(); });
+        m.appendChild(nw);
+        m.classList.add("open");
+      }
+      window.openCmenu = openCmenu;
+      window.curState = () => cur;
+      $("#crumbSess").addEventListener("click", (e) => { e.stopPropagation(); openCmenu(); });
+      $("#crumbChev").addEventListener("click", (e) => { e.stopPropagation(); openCmenu(); });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#cmenu") && !e.target.closest(".crumbbtn")) $("#cmenu").classList.remove("open");
+      });
+
+      /* ---- session rename and delete modal controllers ---- */
+      let editingSessionId = null;
+      let deletingSessionId = null;
+
+      function openEditSessionModal(sx) {
+        editingSessionId = sx.id;
+        $("#esName").value = sx.name || "";
+        $("#esTag").value = sx.tag || "";
+        $("#editSessionOverlay").classList.add("open");
+        setTimeout(() => $("#esName").focus(), 30);
+      }
+      function closeEditSessionModal() {
+        $("#editSessionOverlay").classList.remove("open");
+        editingSessionId = null;
+      }
+      function saveEditSession() {
+        if (!editingSessionId) return;
+        const name = $("#esName").value.trim() || "Focus session";
+        const tag = $("#esTag").value.trim();
+        api.cmd("renameSession", { id: editingSessionId, name, tag });
+        closeEditSessionModal();
+      }
+      $("#esCancel").addEventListener("click", closeEditSessionModal);
+      $("#esSave").addEventListener("click", saveEditSession);
+      $("#editSessionOverlay").addEventListener("click", (e) => { if (e.target === $("#editSessionOverlay")) closeEditSessionModal(); });
+      [$("#esName"), $("#esTag")].forEach(el => el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") saveEditSession();
+        else if (e.key === "Escape") closeEditSessionModal();
+      }));
+
+      function openDeleteSessionModal(sx) {
+        deletingSessionId = sx.id;
+        $("#dsPrompt").textContent = `Are you sure you want to delete workspace "${sx.name}"? Subjects and tasks inside it will be removed.`;
+        $("#deleteSessionOverlay").classList.add("open");
+      }
+      function closeDeleteSessionModal() {
+        $("#deleteSessionOverlay").classList.remove("open");
+        deletingSessionId = null;
+      }
+      function confirmDeleteSession() {
+        if (!deletingSessionId) return;
+        api.cmd("deleteSession", deletingSessionId);
+        closeDeleteSessionModal();
+      }
+      $("#dsCancel").addEventListener("click", closeDeleteSessionModal);
+      $("#dsConfirm").addEventListener("click", confirmDeleteSession);
+      $("#deleteSessionOverlay").addEventListener("click", (e) => { if (e.target === $("#deleteSessionOverlay")) closeDeleteSessionModal(); });
+
+      /* ---- new session modal (the existing + button) ---- */
+      function openModal() {
+        $("#overlay").classList.add("open");
+        $("#nsName").value = ""; $("#nsTask").value = ""; $("#nsTag").value = "";
+        setTimeout(() => $("#nsName").focus(), 30);
+      }
+      function closeModal() { $("#overlay").classList.remove("open"); }
+      function createSession() {
+        api.cmd("newSession", {
+          name: $("#nsName").value.trim() || "Focus session",
+          task: $("#nsTask").value.trim(),
+          tag: $("#nsTag").value.trim()
+        });
+        closeModal();
+      }
+      $("#nsCancel").addEventListener("click", closeModal);
+      $("#nsCreate").addEventListener("click", createSession);
+      $("#overlay").addEventListener("click", (e) => { if (e.target === $("#overlay")) closeModal(); });
+      [$("#nsName"), $("#nsTask")].forEach(el => el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") createSession();
+        else if (e.key === "Escape") closeModal();
+      }));
+
+      /* ---- player: seek, volume, track list ---- */
+      function playerExtras(s) {
+        const pl = s.player || { tracks: [] };
+        const volEl = $("#vol");
+        if (volEl && document.activeElement !== volEl) {
+          const v = (pl.vol == null ? .85 : pl.vol);
+          volEl.value = Math.round(v * 100);
+        }
+      }
+      const ptrackEl = $("#ptrack");
+      let seeking = false, lastSeekSent = 0;
+      function seekAt(e, force = false) {
+        const r = ptrackEl.querySelector(".rail2").getBoundingClientRect();
+        const pct = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const now = performance.now();
+        if (!force && now - lastSeekSent < 90) return;
+        lastSeekSent = now;
+
+        if (cur && cur.systemMedia && cur.systemMedia.active && cur.systemMedia.dur > 0) {
+          const targetSec = Math.round(pct * cur.systemMedia.dur);
+          $("#pFill").style.width = (pct * 100) + "%";
+          $("#pNow").textContent = fmtT(targetSec);
+          api.cmd("playerCtl", { action: "seek", pos: targetSec });
+          return;
+        }
+
+        if (!cur || !cur.player || !cur.player.dur) return;
+        const targetSec = Math.round(pct * cur.player.dur);
+        $("#pFill").style.width = (pct * 100) + "%";
+        $("#pNow").textContent = fmtT(targetSec);
+        api.cmd("playerCtl", { action: "seek", pos: targetSec });
+      }
+      ptrackEl.addEventListener("pointerdown", (e) => {
+        seeking = true;
+        ptrackEl.classList.add("seeking");
+        ptrackEl.setPointerCapture(e.pointerId);
+        seekAt(e, true);
+      });
+      ptrackEl.addEventListener("pointermove", (e) => { if (seeking) seekAt(e, false); });
+      ["pointerup", "pointercancel"].forEach(ev => ptrackEl.addEventListener(ev, (e) => {
+        if (seeking) {
+          if (ev === "pointerup") seekAt(e, true);
+          seeking = false;
+          ptrackEl.classList.remove("seeking");
+          try { ptrackEl.releasePointerCapture(e.pointerId); } catch (err) { }
+        }
+      }));
+      $("#vol").addEventListener("input", (e) => api.cmd("playerCtl", { action: "volume", v: e.target.value / 100 }));
+
+      let dashTab = "focus";
+      let analyticsController = null;
+      if (window.DailoAnalytics && $("#analyticsView")) {
+        analyticsController = window.DailoAnalytics.mount($("#analyticsView"), { api, embedded: true });
+      }
+      function switchDashTab(tab) {
+        const next = (tab === "analytics" || tab === "settings") ? tab : "focus";
+        $("#pop")?.classList.remove("open");
+        $("#tmenu")?.classList.remove("open");
+        if (next === dashTab && $(next === "focus" ? "#focusContent" : (next === "analytics" ? "#analyticsView" : "#settingsView"))?.classList.contains("active")) return;
+        dashTab = next;
+        $("#focusContent")?.classList.toggle("active", dashTab === "focus");
+        $("#analyticsView")?.classList.toggle("active", dashTab === "analytics");
+        $("#settingsView")?.classList.toggle("active", dashTab === "settings");
+        $("#railFocus")?.classList.toggle("on", dashTab === "focus");
+        $("#railAnalytics")?.classList.toggle("on", dashTab === "analytics");
+        $("#railSettings")?.classList.toggle("on", dashTab === "settings");
+        if (dashTab === "analytics") {
+          if (analyticsController) {
+            if (cur) analyticsController.setState(cur, true);
+            analyticsController.playEntrance();
+          }
+        } else if (dashTab === "settings") {
+          const sv = $("#settingsView");
+          if (sv) {
+            sv.classList.remove("entering");
+            void sv.offsetWidth;
+            sv.classList.add("entering");
+          }
+          if (cur) syncSettingsInputs(cur, true);
+        } else {
+          requestAnimationFrame(() => { moveInd($("#modeTabs")); moveInd($("#phaseTabs")); });
+        }
+      }
+      $("#vAll").addEventListener("click", () => switchDashTab("analytics"));
+      $("#railFocus")?.addEventListener("click", () => switchDashTab("focus"));
+      $("#railAnalytics")?.addEventListener("click", () => switchDashTab("analytics"));
+      $("#railSettings")?.addEventListener("click", () => switchDashTab("settings"));
+      document.querySelector(".rail .logo")?.addEventListener("click", () => switchDashTab("focus"));
+
+      /* ---- sliding indicator for segmented controls ---- */
+      function moveInd(container) {
+        if (!container) return;
+        let ind = container.querySelector(".ind");
+        if (!ind) { ind = document.createElement("span"); ind.className = "ind"; container.prepend(ind); }
+        const on = container.querySelector("button.on");
+        if (!on) { ind.style.opacity = 0; return; }
+        ind.style.opacity = 1;
+        ind.style.width = on.offsetWidth + "px";
+        ind.style.transform = "translateX(" + on.offsetLeft + "px)";
+      }
+      window.addEventListener("load", () => { moveInd($("#modeTabs")); moveInd($("#phaseTabs")); });
+
+      /* ---- notes (captured on the widget, listed here) ---- */
+      function relTime(ts) {
+        const d = Math.max(0, Date.now() - ts) / 1000;
+        if (d < 60) return "now";
+        if (d < 3600) return Math.floor(d / 60) + "m";
+        if (d < 86400) return Math.floor(d / 3600) + "h";
+        if (d < 604800) return Math.floor(d / 86400) + "d";
+        return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+      }
+      const ICO_NLINK = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 13.5a4 4 0 0 0 5.7 0l3.3-3.3a4 4 0 0 0-5.7-5.7l-1.6 1.6'/><path d='M13.5 10.5a4 4 0 0 0-5.7 0l-3.3 3.3a4 4 0 0 0 5.7 5.7l1.6-1.6'/></svg>";
+      const ICO_NDEL = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12'/></svg>";
+      let lastNotesKey = "";
+      let noteSearchQuery = "";
+      const collapsedFolders = new Set();
+      function renderNotes(s) {
+        const allNotes = s.notes || [];
+        const folders = s.noteFolders || [];
+
+        $("#noteCount").textContent = allNotes.length;
+
+        const q = noteSearchQuery.toLowerCase().trim();
+        const notes = q
+          ? allNotes.filter(n => (n.title && n.title.toLowerCase().includes(q)) || (n.text && n.text.toLowerCase().includes(q)))
+          : allNotes;
+
+        const key = JSON.stringify(notes) + "|" + JSON.stringify(folders) + "|" + q;
+        if (key === lastNotesKey) return;
+        lastNotesKey = key;
+        const host = $("#noteList"); host.innerHTML = "";
+
+        if (!notes.length && !folders.length) {
+          const e = document.createElement("div"); e.className = "nempty";
+          e.textContent = q ? `No notes matching "${q}"` : "No notes yet — press N on the widget.";
+          host.appendChild(e);
+          return;
+        }
+
+        // Render Folders
+        folders.forEach(f => {
+          const fColor = f.color || "#F59E0B";
+          const frow = document.createElement("div"); frow.className = "frow";
+          frow.dataset.id = f.id;
+
+          // Drag and drop for folder
+          frow.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            frow.classList.add("dragover");
+            frow.style.outlineColor = fColor;
+          });
+          frow.addEventListener("dragleave", () => {
+            frow.classList.remove("dragover");
+            frow.style.outlineColor = "";
+          });
+          frow.addEventListener("drop", (e) => {
+            e.preventDefault();
+            frow.classList.remove("dragover");
+            frow.style.outlineColor = "";
+            const noteId = e.dataTransfer.getData("text/plain");
+            if (noteId) {
+              api.cmd("moveNote", { noteId, folderId: f.id });
+              lastNotesKey = "";
+              const note = (cur && cur.notes) ? cur.notes.find(x => x.id === noteId) : null;
+              if (note) note.folderId = f.id;
+              renderNotes(cur);
+            }
+          });
+
+          const fi = document.createElement("span"); fi.className = "fi";
+          fi.style.color = fColor;
+          fi.innerHTML = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z'/></svg>`;
+
+          const ft = document.createElement("input"); ft.className = "ft";
+          ft.value = f.name;
+          ft.spellcheck = false;
+          ft.addEventListener("change", () => api.cmd("renameNoteFolder", { id: f.id, name: ft.value }));
+          ft.addEventListener("click", (e) => e.stopPropagation());
+
+          const fnotes = notes.filter(n => n.folderId === f.id);
+          if (q && fnotes.length === 0 && !f.name.toLowerCase().includes(q)) return;
+          const fcount = document.createElement("span"); fcount.className = "fcount";
+          fcount.textContent = fnotes.length;
+
+          const factions = document.createElement("span"); factions.className = "factions";
+
+          const fadd = document.createElement("button"); fadd.className = "fadd"; fadd.title = "New note in folder";
+          fadd.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+          fadd.addEventListener("click", (e) => {
+            e.stopPropagation();
+            collapsedFolders.delete(f.id);
+            openDraftNoteEditor(f.id);
+          });
+
+          const fmore = document.createElement("button"); fmore.className = "fmore"; fmore.title = "Folder options";
+          fmore.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>`;
+          fmore.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openFolderMenu(f, fmore, ft);
+          });
+
+          const fexp = document.createElement("button"); fexp.className = "fexp"; fexp.title = "Expand / collapse";
+          fexp.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+
+          factions.appendChild(fadd);
+          factions.appendChild(fmore);
+          factions.appendChild(fexp);
+
+          frow.appendChild(fi); frow.appendChild(ft); frow.appendChild(fcount); frow.appendChild(factions);
+          host.appendChild(frow);
+
+          const notesWrap = document.createElement("div");
+          notesWrap.className = "fnotes-wrap";
+          fnotes.forEach(n => notesWrap.appendChild(buildNoteRow(n, true)));
+          host.appendChild(notesWrap);
+
+          if (q) {
+            frow.classList.remove("collapsed");
+            notesWrap.style.display = "flex";
+          } else if (collapsedFolders.has(f.id)) {
+            frow.classList.add("collapsed");
+            notesWrap.style.display = "none";
+          }
+
+          const toggleFolderCollapse = (e) => {
+            e.stopPropagation();
+            if (collapsedFolders.has(f.id)) {
+              collapsedFolders.delete(f.id);
+              frow.classList.remove("collapsed");
+              notesWrap.style.display = "flex";
+            } else {
+              collapsedFolders.add(f.id);
+              frow.classList.add("collapsed");
+              notesWrap.style.display = "none";
+            }
+          };
+          fexp.addEventListener("click", toggleFolderCollapse);
+          frow.addEventListener("click", (e) => {
+            if (e.target.closest("input, button")) return;
+            toggleFolderCollapse(e);
+          });
+        });
+
+        // Render root notes
+        notes.filter(n => !n.folderId).forEach(n => host.appendChild(buildNoteRow(n, false)));
+
+        if (q && host.childElementCount === 0) {
+          const e = document.createElement("div"); e.className = "nempty";
+          e.textContent = `No notes matching "${q}"`;
+          host.appendChild(e);
+        }
+      }
+      // Bind drop-to-root once on persistent #noteList
+      $("#noteList").addEventListener("dragover", (e) => e.preventDefault());
+      $("#noteList").addEventListener("drop", (e) => {
+        e.preventDefault();
+        const noteId = e.dataTransfer.getData("text/plain");
+        if (noteId && !e.target.closest(".frow")) api.cmd("moveNote", { noteId, folderId: null });
+      });
+
+      function buildNoteRow(n, indented) {
+        const row = document.createElement("div"); row.className = "nrow" + (indented ? " indented" : "");
+        row.draggable = true;
+        row.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/plain", n.id);
+          row.classList.add("dragging");
+        });
+        row.addEventListener("dragend", () => row.classList.remove("dragging"));
+
+        const t = document.createElement("span"); t.className = "nt";
+        t.textContent = n.title || n.text || "Untitled";
+        t.title = n.text || n.title || "";
+        const ts = document.createElement("span"); ts.className = "nts";
+        ts.textContent = relTime(n.ts);
+        const act = document.createElement("span"); act.className = "nact";
+        if (n.url) {
+          const lk = document.createElement("span"); lk.className = "na link";
+          lk.title = n.url; lk.innerHTML = ICO_NLINK;
+          act.appendChild(lk);
+        }
+        const del = document.createElement("button"); del.className = "na del"; del.title = "Delete note";
+        del.innerHTML = ICO_NDEL;
+        del.addEventListener("click", (e) => { e.stopPropagation(); api.cmd("delNote", n.id); });
+        act.appendChild(del);
+        row.appendChild(t); row.appendChild(ts); row.appendChild(act);
+        row.addEventListener("click", () => openNoteEditor(n.id));
+        return row;
+      }
+
+      /* ---- subtask context menu (rename / delete) ---- */
+      let tmIdx = -1;
+      function openTaskMenu(e, i) {
+        tmIdx = i;
+        const m = $("#taskmenu");
+        m.classList.add("open");
+        const btn = (e.currentTarget || e.target.closest("button") || e.target);
+        const rect = btn.getBoundingClientRect();
+        const menuW = m.offsetWidth || 135;
+        const menuH = m.offsetHeight || 90;
+
+        let left = rect.right - menuW;
+        if (left < 10) left = 10;
+        if (left + menuW > window.innerWidth - 10) left = window.innerWidth - menuW - 10;
+
+        let top = rect.bottom + 4;
+        if (top + menuH > window.innerHeight - 10) {
+          if (rect.top - menuH - 4 >= 10) {
+            top = rect.top - menuH - 4;
+          } else {
+            top = Math.max(10, window.innerHeight - menuH - 10);
+          }
+        }
+        m.style.left = Math.round(left) + "px";
+        m.style.top = Math.round(top) + "px";
+      }
+      $("#tmDelete").addEventListener("click", () => {
+        $("#taskmenu").classList.remove("open");
+        if (tmIdx >= 0) api.cmd("delSub", tmIdx);
+      });
+      /* ---- task picker: multiple tasks per session, each with its own sub-tasks ---- */
+      function buildTpick() {
+        const m = $("#tpick"); m.innerHTML = "";
+        ((cur && cur.tasks) || []).forEach(t => {
+          const it = document.createElement("div");
+          it.className = "cmi" + (t.id === cur.activeTask ? " on" : "");
+          const subs = t.subtasks || [];
+          const done = subs.filter(x => x.done).length;
+          it.innerHTML = `<span class="tp-name" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.name)}</span><span style="font-size:9px;color:var(--ink3);font-variant-numeric:tabular-nums">${done}/${subs.length}</span>`;
+          const ren = document.createElement("span");
+          ren.className = "tdel"; ren.title = "Rename subject";
+          ren.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' width='10.5' height='10.5'><path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/></svg>";
+          ren.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const inp = document.createElement("input");
+            inp.className = "renInp"; inp.value = t.name;
+            inp.style.width = "100%";
+            it.replaceWith(inp); inp.focus(); inp.select();
+            inp.addEventListener("click", ev => ev.stopPropagation());
+            inp.addEventListener("keydown", ev => {
+              if (ev.key === "Enter" && inp.value.trim()) { api.cmd("renameTask", { id: t.id, name: inp.value.trim() }); $("#tpick").classList.remove("open"); }
+              else if (ev.key === "Escape") $("#tpick").classList.remove("open");
+            });
+          });
+          it.appendChild(ren);
+          if (((cur && cur.tasks) || []).length > 1) {
+            const dx = document.createElement("span");
+            dx.className = "tdel"; dx.title = "Delete subject";
+            dx.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' width='11' height='11'><path d='M6 6l12 12M18 6 6 18'/></svg>";
+            dx.addEventListener("click", (e) => { e.stopPropagation(); api.cmd("delTask", t.id); setTimeout(buildTpick, 80); });
+            it.appendChild(dx);
+          }
+          it.addEventListener("click", () => { api.cmd("switchTask", t.id); $("#tpick").classList.remove("open"); });
+          m.appendChild(it);
+        });
+        const nw = document.createElement("div");
+        nw.className = "cmi new";
+        nw.textContent = "+ New subject";
+        nw.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const inp = document.createElement("input");
+          inp.className = "renInp"; inp.placeholder = "Subject name…";
+          inp.style.margin = "4px"; inp.style.display = "block"; inp.style.width = "calc(100% - 8px)";
+          nw.replaceWith(inp);
+          inp.focus();
+          inp.addEventListener("click", (ev) => ev.stopPropagation());
+          inp.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" && inp.value.trim()) { api.cmd("addTask", inp.value.trim()); $("#tpick").classList.remove("open"); }
+            else if (ev.key === "Escape") $("#tpick").classList.remove("open");
+          });
+        });
+        m.appendChild(nw);
+      }
+      $("#taskChip").addEventListener("click", (e) => {
+        if (e.target.closest("#tpick")) return;
+        e.stopPropagation();
+        const m = $("#tpick");
+        if (m.classList.contains("open")) { m.classList.remove("open"); return; }
+        buildTpick();
+        m.classList.add("open");
+      });
+      function inlineRename(i, row, lbl) {
+        if (i < 0 || !cur || !cur.subtasks[i]) return;
+        if (!row) row = $("#subs").querySelector('.srow[data-pi="' + i + '"]');
+        if (!row) return;
+        if (!lbl) lbl = row.querySelector(".lbl");
+        if (!lbl) return;
+        const inp = document.createElement("input");
+        inp.className = "renInp";
+        inp.value = cur.subtasks[i].t;
+        lbl.replaceWith(inp);
+        inp.focus(); inp.select();
+        let doneOnce = false;
+        const done = (save) => {
+          if (doneOnce) return; doneOnce = true;
+          const v = inp.value.trim();
+          lastSubsKey = "";
+          if (save && v && v !== cur.subtasks[i].t) api.cmd("renameSub", { i, t: v });
+          else render(cur);
+        };
+        inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") done(true); else if (ev.key === "Escape") done(false); });
+        inp.addEventListener("blur", () => done(true));
+      }
+      function inlineRenameChild(parentIdx, childIdx, row, lbl) {
+        if (parentIdx < 0 || !cur || !cur.subtasks[parentIdx]) return;
+        const parent = cur.subtasks[parentIdx];
+        if (!parent.subtasks || !parent.subtasks[childIdx]) return;
+        const child = parent.subtasks[childIdx];
+        const inp = document.createElement("input");
+        inp.className = "renInp";
+        inp.value = child.t;
+        lbl.replaceWith(inp);
+        inp.focus(); inp.select();
+        let doneOnce = false;
+        const done = (save) => {
+          if (doneOnce) return; doneOnce = true;
+          const v = inp.value.trim();
+          lastSubsKey = "";
+          if (save && v && v !== child.t) api.cmd("renameSub", { parentIndex: parentIdx, childIndex: childIdx, t: v });
+          else render(cur);
+        };
+        inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") done(true); else if (ev.key === "Escape") done(false); });
+        inp.addEventListener("blur", () => done(true));
+      }
+      $("#tmAddSub").addEventListener("click", () => {
+        $("#taskmenu").classList.remove("open");
+        const i = tmIdx;
+        if (i < 0) return;
+        activeSubAdd.add(i);
+        if (cur && cur.subtasks && cur.subtasks[i]) cur.subtasks[i].collapsed = false;
+        lastSubsKey = "";
+        if (cur) render(cur);
+      });
+      $("#tmRename").addEventListener("click", () => {
+        $("#taskmenu").classList.remove("open");
+        inlineRename(tmIdx);
+      });
+      $("#tmNote")?.addEventListener("click", () => {
+        $("#taskmenu").classList.remove("open");
+        const i = tmIdx;
+        if (i < 0 || !cur || !cur.subtasks[i]) return;
+        const row = $("#subs").querySelector(`.srow[data-pi="${i}"]`);
+        if (!row) return;
+        const wrap = row.querySelector(".lbl-wrap") || row;
+        const existing = wrap.querySelector(".subnote");
+        const inp = document.createElement("input");
+        inp.className = "renInp";
+        inp.placeholder = "Resume cue (e.g. Left off at Ex. 4b)…";
+        inp.value = cur.subtasks[i].note || "";
+        inp.style.marginTop = "4px";
+        if (existing) existing.replaceWith(inp);
+        else wrap.appendChild(inp);
+        inp.focus(); inp.select();
+        let done = false;
+        const commit = (save) => {
+          if (done) return; done = true;
+          lastSubsKey = "";
+          if (save) api.cmd("setSubNote", { i, note: inp.value.trim() });
+          else render(cur);
+        };
+        inp.addEventListener("click", e => e.stopPropagation());
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") commit(true); else if (e.key === "Escape") commit(false); });
+        inp.addEventListener("blur", () => commit(true));
+      });
+
+      /* ---- volume popover (auto-hides) ---- */
+      let volT = 0;
+      $("#btnVol").addEventListener("click", (e) => { e.stopPropagation(); $("#volpop").classList.toggle("open"); });
+      $("#volwrap").addEventListener("mouseleave", () => { volT = setTimeout(() => $("#volpop").classList.remove("open"), 600); });
+      $("#volwrap").addEventListener("mouseenter", () => clearTimeout(volT));
+
+      /* ---- topbar ··· menu + maximize ---- */
+      $("#btnMore").addEventListener("click", (e) => { e.stopPropagation(); $("#tmenu").classList.toggle("open"); });
+      $("#tmWidget").addEventListener("click", () => { $("#tmenu").classList.remove("open"); api.ui("showWidget"); });
+      $("#tmNewSess").addEventListener("click", () => { $("#tmenu").classList.remove("open"); openModal(); });
+      const openShortcutsModal = () => $("#shortcutsOverlay")?.classList.add("open");
+      $("#btnTopNote")?.addEventListener("click", () => api.ui("openQuickNote"));
+      $("#btnTopWidget")?.addEventListener("click", () => api.ui("toggleWidget"));
+      $("#btnHelp")?.addEventListener("click", openShortcutsModal);
+      $("#tmShortcuts")?.addEventListener("click", () => { $("#tmenu").classList.remove("open"); openShortcutsModal(); });
+      $("#btnCloseShortcuts")?.addEventListener("click", () => $("#shortcutsOverlay")?.classList.remove("open"));
+      $("#shortcutsOverlay")?.addEventListener("click", (e) => { if (e.target === $("#shortcutsOverlay")) $("#shortcutsOverlay").classList.remove("open"); });
+
+      /* ---- Smart Command Palette (Ctrl+K) ---- */
+      let cmdkItems = [], cmdkIdx = 0;
+      function buildCmdKActions(q) {
+        const s = cur || {};
+        const items = [];
+        const rawQ = q.trim();
+        if (rawQ) {
+          // 1. Smart Duration Parser: "25", "45m", "1h"
+          const durMatch = rawQ.match(/^(\d+)\s*(m|min|mins|h|hr|hrs)?$/i);
+          if (durMatch) {
+            const num = parseInt(durMatch[1], 10);
+            const isHr = durMatch[2] && durMatch[2].toLowerCase().startsWith("h");
+            const mins = Math.min(180, Math.max(1, isHr ? num * 60 : num));
+            items.push({ sec: "Quick Timer", title: `Set focus timer to ${mins} min`, tag: "Start", run: () => { api.cmd("setRemaining", mins * 60); if (!s.running) api.cmd("toggle"); } });
+            items.push({ sec: "Quick Timer", title: `Update focus duration to ${mins} min`, tag: "Duration", run: () => api.cmd("setDurations", { focus: mins }) });
+          }
+          // 2. Quick Note shorthand: "note: ..." or "# ..."
+          const noteMatch = rawQ.match(/^(?:note:|#)\s*(.+)$/i);
+          if (noteMatch && noteMatch[1].trim()) {
+            const nt = noteMatch[1].trim();
+            items.push({ sec: "Quick Note", title: `Save note "${nt}"`, tag: "Note", run: () => api.cmd("addNote", { text: nt, id: "n" + Date.now() }) });
+          } else {
+            const cleanNew = rawQ.replace(/^[+>]\s*/, "").trim();
+            if (cleanNew) {
+              items.push({ sec: "Create", title: `Add task "${cleanNew}"`, tag: "Task", run: () => api.cmd("addSub", cleanNew) });
+            }
+          }
+        }
+        const goalMatch = rawQ.match(/^(?:goal|daily)\s+(\d+(?:\.\d+)?)\s*h?$/i);
+        if (goalMatch) {
+          const hrs = Math.max(1, Math.min(16, parseFloat(goalMatch[1])));
+          items.push({ sec: "Goal", title: `Set Daily Focus Goal -> ${hrs}h/d`, tag: "Goal", run: () => api.cmd("setGoal", hrs) });
+        }
+        items.push(
+          { sec: "Timer", title: s.running ? "Pause Timer" : "Start Timer", tag: "Space", run: () => api.cmd("toggle") },
+          { sec: "Timer", title: "Extend Unbroken Focus (+5m Flow)", tag: "Flow", run: () => api.cmd("extendFlow", 5) },
+          { sec: "Timer", title: "Clock Face: Chrono Split", tag: "Clock", run: () => api.cmd("setClockStyle", "mono") },
+          { sec: "Timer", title: "Clock Face: Radial Dial", tag: "Clock", run: () => api.cmd("setClockStyle", "ring") },
+          { sec: "Timer", title: "Reset Timer", tag: "R", run: () => api.cmd("reset") },
+          { sec: "Timer", title: "Skip / End Current Phase", tag: "Next", run: () => api.cmd("nextPhase") },
+          { sec: "Timer", title: s.mode === "tracking" ? "Return to Pomodoro Intervals" : "Toggle Continuous Loop ∞", tag: "Loop", run: () => api.cmd("toggleLoopFocus") },
+          { sec: "Timer", title: "Mode: Pomodoro", tag: "Mode", run: () => api.cmd("setMode", "pomodoro") },
+          { sec: "Timer", title: "Mode: Deep Flow Tracking", tag: "Mode", run: () => api.cmd("setMode", "tracking") },
+          { sec: "Timer", title: "Mode: Countdown", tag: "Mode", run: () => api.cmd("setMode", "countdown") },
+          { sec: "Timer", title: "Preset: 25 / 5 Pomodoro", tag: "Preset", run: () => api.cmd("setDurations", { focus: 25, short: 5, long: 15 }) },
+          { sec: "Timer", title: "Preset: 50 / 10 Deep Study", tag: "Preset", run: () => api.cmd("setDurations", { focus: 50, short: 10, long: 20 }) },
+          { sec: "View & Controls", title: dashTab === "analytics" ? "Switch to Focus View" : "Open Analytics View", tag: "Ctrl+2", run: () => switchDashTab(dashTab === "analytics" ? "focus" : "analytics") },
+          { sec: "View & Controls", title: dashTab === "settings" ? "Switch to Focus View" : "Open Settings Dashboard", tag: "Ctrl+3", run: () => switchDashTab(dashTab === "settings" ? "focus" : "settings") },
+          { sec: "View & Controls", title: "Open Floating Quick Note", tag: "N", run: () => api.ui("openQuickNote") },
+          { sec: "View & Controls", title: "New Dashboard Note…", tag: "Note", run: () => openDraftNoteEditor(null) },
+          { sec: "View & Controls", title: "Toggle Floating Widget", tag: "W", run: () => api.ui("toggleWidget") },
+          { sec: "View & Controls", title: "Cycle Clock Face", tag: "C", run: () => { const idx = ALL_CLOCK_FACES.indexOf((cur && cur.clockStyle) || "dots"); api.cmd("setClockStyle", ALL_CLOCK_FACES[(idx + 1) % ALL_CLOCK_FACES.length]); } },
+          { sec: "View & Controls", title: "Copy Today's Focus Summary (Markdown)", tag: "Copy", run: () => $("#btnSetCopySummary")?.click() },
+          { sec: "View & Controls", title: "Restore Data Backup (JSON)…", tag: "Import", run: () => api.ui("importData") },
+          { sec: "View & Controls", title: `Toggle Auto-Flow (${s.settings?.autoFlow ? "On" : "Off"})`, tag: "Setting", run: () => api.cmd("toggleAutoFlow") },
+          { sec: "View & Controls", title: `Toggle Tick Sound (${s.settings?.tick ? "On" : "Off"})`, tag: "Sound", run: () => api.cmd("toggleTick") },
+          { sec: "View & Controls", title: "Check for Updates", tag: "Update", run: () => { switchDashTab("settings"); api.cmd("checkForUpdates"); } },
+          { sec: "View & Controls", title: "Copy Diagnostics Bundle", tag: "Health", run: () => api.cmd("copyDiagnostics") },
+          { sec: "View & Controls", title: "Save Safety Backup Snapshot", tag: "Backup", run: () => api.cmd("createBackupSnapshot") },
+          { sec: "View & Controls", title: "Export Analytics CSV", tag: "CSV", run: () => api.ui("exportAnalyticsCsv") },
+          { sec: "View & Controls", title: "New Workspace…", tag: "Create", run: () => openModal() }
+        );
+        (s.sessions || []).forEach(ws => {
+          if (ws.id !== s.activeSession) items.push({ sec: "Workspaces", title: `Workspace: ${ws.name}`, tag: ws.tag || "Switch", run: () => api.cmd("switchSession", ws.id) });
+        });
+        (s.tasks || []).forEach(tk => {
+          if (tk.id !== s.activeTask) items.push({ sec: "Subjects", title: `Subject: ${tk.name}`, tag: "Switch", run: () => api.cmd("switchTask", tk.id) });
+        });
+        (s.subtasks || []).forEach(st => {
+          if (!st.done && st.id) items.push({ sec: "Tasks", title: `Focus task: ${st.t}`, tag: s.activeSubtaskId === st.id ? "Pinned" : "Pin", run: () => api.cmd("setActiveSubtask", st.id) });
+        });
+        (s.notes || []).slice(0, 6).forEach(n => {
+          const title = n.title || n.text || "Untitled note";
+          items.push({ sec: "Notes", title: `Open note: ${title}`, tag: "Note", run: () => openNoteEditor(n.id) });
+        });
+
+        const ql = rawQ.toLowerCase();
+        return ql ? items.filter(it => it.sec === "Create" || it.sec === "Quick Timer" || it.sec === "Quick Note" || it.sec === "Deadline" || it.title.toLowerCase().includes(ql) || it.tag.toLowerCase().includes(ql) || it.sec.toLowerCase().includes(ql)) : items.slice(0, 14);
+      }
+      function renderCmdK() {
+        const list = $("#cmdkList"), q = ($("#cmdkInp") && $("#cmdkInp").value) || "";
+        cmdkItems = buildCmdKActions(q);
+        if (cmdkIdx >= cmdkItems.length) cmdkIdx = Math.max(0, cmdkItems.length - 1);
+        let html = "", lastSec = "";
+        cmdkItems.forEach((it, idx) => {
+          if (it.sec !== lastSec) { lastSec = it.sec; html += `<div class="cmdk-sec">${esc(it.sec)}</div>`; }
+          html += `<div class="cmdk-item${idx === cmdkIdx ? " sel" : ""}" data-ci="${idx}"><div class="ck-l"><span class="ck-t">${esc(it.title)}</span></div><span class="ck-tag">${esc(it.tag)}</span></div>`;
+        });
+        if (!cmdkItems.length) html = `<div style="padding:18px;text-align:center;color:var(--ink3);font-size:11.5px;">No matching commands</div>`;
+        list.innerHTML = html;
+      }
+      function openCmdK() {
+        const ov = $("#cmdkOverlay");
+        if (!ov) return;
+        ov.classList.add("open");
+        const inp = $("#cmdkInp");
+        inp.value = ""; cmdkIdx = 0;
+        renderCmdK();
+        setTimeout(() => inp.focus(), 20);
+      }
+      function closeCmdK() { $("#cmdkOverlay")?.classList.remove("open"); }
+      $("#btnCmdK")?.addEventListener("click", openCmdK);
+      $("#tmCmdK")?.addEventListener("click", () => { $("#tmenu").classList.remove("open"); openCmdK(); });
+      $("#cmdkOverlay")?.addEventListener("click", (e) => { if (e.target === $("#cmdkOverlay")) closeCmdK(); });
+      $("#cmdkInp")?.addEventListener("input", () => { cmdkIdx = 0; renderCmdK(); });
+      $("#cmdkInp")?.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { e.preventDefault(); closeCmdK(); return; }
+        if (e.key === "ArrowDown") { e.preventDefault(); cmdkIdx = (cmdkIdx + 1) % Math.max(1, cmdkItems.length); renderCmdK(); return; }
+        if (e.key === "ArrowUp") { e.preventDefault(); cmdkIdx = (cmdkIdx - 1 + Math.max(1, cmdkItems.length)) % Math.max(1, cmdkItems.length); renderCmdK(); return; }
+        if (e.key === "Enter" && cmdkItems[cmdkIdx]) { e.preventDefault(); const fn = cmdkItems[cmdkIdx].run; closeCmdK(); fn(); }
+      });
+      $("#cmdkList")?.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-ci]");
+        if (!item) return;
+        const idx = Number(item.dataset.ci);
+        if (cmdkItems[idx]) { const fn = cmdkItems[idx].run; closeCmdK(); fn(); }
+      });
+
+      /* ---- 1-click completion check-in ---- */
+      let checkinTimer = null, checkinLogId = null, checkinSubId = null;
+      function showCheckin(evt) {
+        const bar = $("#checkinBar");
+        if (!bar || !evt) return;
+        if (checkinLogId === evt.logId && bar.classList.contains("show")) return;
+        checkinLogId = evt.logId || null;
+        checkinSubId = evt.activeSubtaskId || null;
+        const mins = Math.max(1, Math.round((evt.durSec || 60) / 60));
+        const label = evt.taskTitle ? `${mins}m · ${evt.taskTitle}` : `${mins}m · ${evt.subject || "Focus"}`;
+        $("#checkinLbl").textContent = `${label} logged`;
+        const cueInp = $("#checkinCueInp");
+        if (cueInp) {
+          cueInp.value = "";
+          cueInp.style.display = checkinSubId ? "" : "none";
+        }
+        const doneBtn = $("#btnCheckinTaskDone");
+        if (doneBtn) doneBtn.style.display = checkinSubId ? "" : "none";
+        bar.classList.add("show");
+        clearTimeout(checkinTimer);
+        checkinTimer = setTimeout(() => bar.classList.remove("show"), 45000);
+      }
+      function commitCheckinCue() {
+        const cue = $("#checkinCueInp")?.value.trim();
+        if (cue && checkinSubId) api.cmd("setSubNoteById", { id: checkinSubId, note: cue });
+      }
+      $("#checkinCueInp")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); commitCheckinCue(); $("#checkinCueInp").value = ""; }
+      });
+      $$("#checkinBar [data-q]").forEach(b => b.addEventListener("click", () => {
+        commitCheckinCue();
+        if (checkinLogId) api.cmd("tagLastSession", { id: checkinLogId, rating: b.dataset.q });
+        $("#checkinBar").classList.remove("show");
+        clearTimeout(checkinTimer);
+      }));
+      $("#btnCheckinFlow")?.addEventListener("click", () => {
+        commitCheckinCue();
+        api.cmd("extendFlow", 5);
+        $("#checkinBar").classList.remove("show");
+        clearTimeout(checkinTimer);
+      });
+      $("#btnCheckinTaskDone")?.addEventListener("click", () => {
+        commitCheckinCue();
+        if (checkinSubId) api.cmd("toggleSubById", checkinSubId);
+        $("#btnCheckinTaskDone").style.display = "none";
+      });
+      $("#btnCheckinClose")?.addEventListener("click", () => {
+        api.cmd("dismissCheckin");
+        $("#checkinBar").classList.remove("show");
+        clearTimeout(checkinTimer);
+      });
+      if (api.onEvt) api.onEvt((evt) => { if (evt && evt.type === "sessionCompletedCheckin") showCheckin(evt); });
+      $("#tmRescan").addEventListener("click", () => { $("#tmenu").classList.remove("open"); api.cmd("rescanMusic"); });
+      $("#tmExport").addEventListener("click", () => { $("#tmenu").classList.remove("open"); api.ui("exportData"); });
+      $("#tmImport")?.addEventListener("click", () => { $("#tmenu").classList.remove("open"); api.ui("importData"); });
+      $("#tmSettings")?.addEventListener("click", () => { $("#tmenu").classList.remove("open"); switchDashTab("settings"); });
+      $("#tmQuit").addEventListener("click", () => api.ui("quit"));
+      $("#btnMax").addEventListener("click", () => api.ui("dashMax"));
+      if (api.onView) api.onView((v) => {
+        if (v && v.switchTab) switchDashTab(v.switchTab);
+        if ("dashMax" in v) {
+          const isM = !!v.dashMax;
+          document.body.classList.toggle("maxed", isM);
+          const bm = $("#btnMax");
+          if (bm) bm.title = isM ? "Restore down" : "Maximize";
+        }
+      });
+
+      /* ---- analytics heatmap (··· on the card) ---- */
+      let hmKey = "";
+      function renderHeatmap(h) {
+        h = h || {};
+        const host = $("#heatmap");
+        const key = JSON.stringify(h);
+        if (key === hmKey && host.childElementCount) return;
+        hmKey = key;
+        host.innerHTML = "";
+        const today = new Date();
+        const WEEKS = 16;
+        const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay() - (WEEKS - 1) * 7);
+        const goalSec = ((cur && cur.goal) || 4) * 3600;
+        for (let w = 0; w < WEEKS; w++) {
+          for (let d = 0; d < 7; d++) {
+            const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + d);
+            const cell = document.createElement("i");
+            cell.className = "hc";
+            if (dt > today) cell.classList.add("future");
+            else {
+              const sec = (h[dayKey(dt)] && h[dayKey(dt)].sec) || 0;
+              const r = sec / goalSec;
+              cell.dataset.l = sec === 0 ? 0 : r < .25 ? 1 : r < .5 ? 2 : r < 1 ? 3 : 4;
+              cell.title = dt.toLocaleDateString("en", { month: "short", day: "numeric" }) + " · " + (Math.round(sec / 360) / 10) + "h";
+            }
+            host.appendChild(cell);
+          }
+        }
+      }
+      let chartMode = localStorage.getItem("dailo.chartMode") === "heat" ? "heat" : "bars";
+      function applyChartMode() {
+        const heat = chartMode === "heat";
+        $("#heatmap").classList.toggle("open", heat);
+        $("#chart").style.display = heat ? "none" : "";
+        if (heat && cur) { hmKey = ""; renderHeatmap(cur.history); }
+        $$("#anMenu .cmi").forEach(x => x.classList.toggle("on", x.dataset.cm === chartMode));
+      }
+      $("#anMore").addEventListener("click", (e) => {
+        e.stopPropagation();
+        applyChartMode(); // sync checkmarks before showing
+        $("#anMenu").classList.toggle("open");
+      });
+      $$("#anMenu .cmi").forEach(item => item.addEventListener("click", () => {
+        $("#anMenu").classList.remove("open");
+        if (item.dataset.cm === "reset") {
+          if (confirm("Reset all analytics data back to 0?\n\nThis will clear focus history, session counts, and app usage.")) {
+            api.cmd("resetAnalytics");
+          }
+          return;
+        }
+        chartMode = item.dataset.cm === "heat" ? "heat" : "bars";
+        localStorage.setItem("dailo.chartMode", chartMode);
+        applyChartMode();
+      }));
+
+      /* notes card collapse */
+      if (localStorage.getItem("dailo.notesOpen") === "1") $("#notesCard").classList.add("open");
+      $("#notesHead").addEventListener("click", () => {
+        const open = $("#notesCard").classList.toggle("open");
+        localStorage.setItem("dailo.notesOpen", open ? "1" : "0");
+      });
+
+      /* ---- note editor overlay ---- */
+      let activeNoteId = null;
+      let draftFolderId = null;
+      function populateNoteFolderSelect(selectedId) {
+        const sel = $("#noteFolderSelect");
+        if (!sel || !cur) return;
+        let optHtml = `<option value="">No Folder (Root)</option>`;
+        (cur.noteFolders || []).forEach(f => {
+          optHtml += `<option value="${escapeHtml(f.id)}" ${f.id === selectedId ? "selected" : ""}>${escapeHtml(f.name)}</option>`;
+        });
+        sel.innerHTML = optHtml;
+      }
+      function openDraftNoteEditor(folderId = null) {
+        activeNoteId = null;
+        draftFolderId = folderId || null;
+        $("#noteTitle").value = "";
+        $("#noteBody").value = "";
+        updateNoteChars();
+        const d = new Date();
+        $("#noteDate").textContent = d.toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + "  ·  New Note";
+        populateNoteFolderSelect(draftFolderId);
+        $("#noteOverlay").classList.add("open");
+        setTimeout(() => $("#noteTitle").focus(), 60);
+      }
+      function openNoteEditor(id) {
+        if (!cur) return;
+        const note = (cur.notes || []).find(x => x.id === id);
+        if (!note) return;
+        activeNoteId = id;
+        draftFolderId = note.folderId || null;
+        $("#noteTitle").value = note.title || "";
+        $("#noteBody").value = note.text || "";
+        updateNoteChars();
+        const d = new Date(note.ts);
+        $("#noteDate").textContent = d.toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + "  ·  " + d.toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" });
+        populateNoteFolderSelect(note.folderId);
+        $("#noteOverlay").classList.add("open");
+        setTimeout(() => $("#noteBody").focus(), 80);
+      }
+      function closeNoteEditor() {
+        const title = $("#noteTitle").value.trim();
+        const text = $("#noteBody").value;
+        if (activeNoteId) {
+          api.cmd("updateNote", { id: activeNoteId, title: title || "Untitled", text });
+        } else if (title || text.trim()) {
+          const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          api.cmd("addNote", { id, title, text, folderId: draftFolderId });
+          $("#notesCard").classList.add("open");
+          localStorage.setItem("dailo.notesOpen", "1");
+        }
+        activeNoteId = null;
+        draftFolderId = null;
+        $("#noteOverlay").classList.remove("open");
+      }
+      function updateNoteChars() {
+        const len = $("#noteBody").value.length;
+        $("#noteChars").textContent = len.toLocaleString() + " / 8,000";
+      }
+      $("#noteBack").addEventListener("click", closeNoteEditor);
+      $("#noteOverlay").addEventListener("click", (e) => { if (e.target === $("#noteOverlay")) closeNoteEditor(); });
+      $("#noteDel").addEventListener("click", () => {
+        if (activeNoteId) api.cmd("delNote", activeNoteId);
+        activeNoteId = null;
+        draftFolderId = null;
+        $("#noteOverlay").classList.remove("open");
+      });
+      $("#noteBody").addEventListener("input", updateNoteChars);
+
+      const folderSelEl = $("#noteFolderSelect");
+      if (folderSelEl) {
+        folderSelEl.addEventListener("change", (e) => {
+          const fId = e.target.value || null;
+          if (activeNoteId && cur) {
+            const note = (cur.notes || []).find(x => x.id === activeNoteId);
+            if (note) note.folderId = fId;
+            api.cmd("moveNote", { noteId: activeNoteId, folderId: fId });
+            lastNotesKey = "";
+            renderNotes(cur);
+          } else {
+            draftFolderId = fId;
+          }
+        });
+      }
+
+      $("#btnAddNote").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDraftNoteEditor(null);
+      });
+
+      const sInp = $("#noteSearchInp");
+      const sClr = $("#noteSearchClear");
+      if (sInp && sClr) {
+        sInp.addEventListener("input", (e) => {
+          noteSearchQuery = e.target.value;
+          sClr.style.display = noteSearchQuery ? "grid" : "none";
+          lastNotesKey = "";
+          if (cur) renderNotes(cur);
+        });
+        sInp.addEventListener("click", (e) => e.stopPropagation());
+        sClr.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sInp.value = "";
+          noteSearchQuery = "";
+          sClr.style.display = "none";
+          lastNotesKey = "";
+          if (cur) renderNotes(cur);
+          sInp.focus();
+        });
+      }
+
+      let activeFolderMenuId = null;
+      function openFolderMenu(folder, anchorEl, inputEl) {
+        const menu = $("#fColorMenu");
+        if (!menu) return;
+        activeFolderMenuId = folder.id;
+
+        const rect = anchorEl.getBoundingClientRect();
+        menu.style.top = Math.min(window.innerHeight - 170, rect.bottom + 4) + "px";
+        menu.style.left = Math.max(10, rect.right - 130) + "px";
+
+        const row = $("#fcRow");
+        row.innerHTML = "";
+        const FCOLORS = ["#F59E0B", "#3B82F6", "#10B981", "#8B5CF6", "#F43F5E", "#06B6D4"];
+        const curCol = (folder.color || "#F59E0B").toLowerCase();
+        FCOLORS.forEach(c => {
+          const dot = document.createElement("span");
+          dot.className = "fcolor-dot" + (c.toLowerCase() === curCol ? " active" : "");
+          dot.style.background = c;
+          dot.title = c;
+          dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            folder.color = c;
+            api.cmd("setNoteFolderColor", { id: folder.id, color: c });
+            menu.classList.remove("open");
+            lastNotesKey = "";
+            if (cur) renderNotes(cur);
+          });
+          row.appendChild(dot);
+        });
+
+        $("#fcRename").onclick = (e) => {
+          e.stopPropagation();
+          menu.classList.remove("open");
+          setTimeout(() => { if (inputEl) { inputEl.focus(); inputEl.select(); } }, 60);
+        };
+
+        $("#fcDelete").onclick = (e) => {
+          e.stopPropagation();
+          menu.classList.remove("open");
+          api.cmd("delNoteFolder", folder.id);
+        };
+
+        menu.classList.add("open");
+      }
+
+      /* close floating menus on outside click */
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fColorMenu") && !e.target.closest(".frow .fmore")) $("#fColorMenu").classList.remove("open");
+        if (!e.target.closest("#taskmenu") && !e.target.closest(".srow .more")) $("#taskmenu").classList.remove("open");
+        if (!e.target.closest("#tmenu") && !e.target.closest("#btnMore")) $("#tmenu").classList.remove("open");
+        if (!e.target.closest("#volpop") && !e.target.closest("#btnVol")) $("#volpop").classList.remove("open");
+        if (!e.target.closest("#anMenu") && !e.target.closest("#anMore")) $("#anMenu").classList.remove("open");
+        if (!e.target.closest("#tpick") && !e.target.closest("#taskChip")) $("#tpick").classList.remove("open");
+      });
+      $("#btnMin").addEventListener("click", () => api.ui("dashMin"));
+      $("#btnClose").addEventListener("click", () => api.ui("dashClose"));
+      const topbarEl = document.querySelector(".topbar");
+      if (topbarEl) {
+        topbarEl.addEventListener("dblclick", (e) => {
+          if (!e.target.closest("button, select, input, .cmenu, .tmenu")) api.ui("dashMax");
+        });
+      }
+      $("#statExam").addEventListener("click", () => {
+        switchDashTab("settings");
+        setTimeout(() => {
+          const card = $("#examGoalCard");
+          const inp = $("#inpSetExamDate");
+          card?.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (card) {
+            card.classList.remove("flash-focus");
+            void card.offsetWidth;
+            card.classList.add("flash-focus");
+          }
+          inp?.focus();
+        }, 90);
+      });
+      $("#addSub").addEventListener("keydown", e => {
+        if (e.key === "Enter" && e.target.value.trim()) { api.cmd("addSub", e.target.value.trim()); e.target.value = ""; }
+      });
+      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ring"];
+      document.addEventListener("keydown", e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cmdkOverlay").classList.contains("open") ? closeCmdK() : openCmdK(); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key === "1") { e.preventDefault(); switchDashTab("focus"); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key === "2") { e.preventDefault(); switchDashTab("analytics"); return; }
+        if ((e.ctrlKey || e.metaKey) && e.key === "3") { e.preventDefault(); switchDashTab("settings"); return; }
+        if ($("#cmdkOverlay")?.classList.contains("open")) { if (e.key === "Escape") closeCmdK(); return; }
+        if (e.key === "Escape" && $("#noteOverlay")?.classList.contains("open")) { closeNoteEditor(); e.preventDefault(); return; }
+        if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+        if (e.key === "Escape") {
+          $("#pop").classList.remove("open"); closeModal(); closeEditSessionModal(); closeDeleteSessionModal();
+          $("#shortcutsOverlay")?.classList.remove("open");
+          if (analyticsController && analyticsController.isConfirmOpen()) analyticsController.closeConfirm();
+          $("#cmenu").classList.remove("open"); $("#tmenu").classList.remove("open");
+          if (dashTab !== "focus") switchDashTab("focus");
+          return;
+        }
+        if (e.key === "?" || (e.shiftKey && e.key === "/")) { openShortcutsModal(); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey) return; // Ctrl+R must never reset the timer
+        const kl = e.key.toLowerCase();
+        if (e.key === " ") { e.preventDefault(); api.cmd("toggle"); }
+        else if (kl === "r") api.cmd("reset");
+        else if (kl === "n") { e.preventDefault(); api.ui("openQuickNote"); }
+        else if (kl === "w") { e.preventDefault(); api.ui("toggleWidget"); }
+        else if (kl === "c") {
+          const idx = ALL_CLOCK_FACES.indexOf((cur && cur.clockStyle) || "dots");
+          api.cmd("setClockStyle", ALL_CLOCK_FACES[(idx + 1) % ALL_CLOCK_FACES.length]);
+        }
+      });
+
+      (async () => {
+        const st = await api.getState();
+        render(st);
+        api.onState(render);
+        applyChartMode();
+        requestAnimationFrame(() => { moveInd($("#modeTabs")); moveInd($("#phaseTabs")); });
+      })();
+    })();
+  </script>
+</body>
+
+</html>

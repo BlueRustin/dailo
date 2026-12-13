@@ -1,0 +1,12 @@
+Music in this folder:
+
+Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 3.0
+http://creativecommons.org/licenses/by/3.0/
+
+Tracks: Meditation Impromptu 01, Meditation Impromptu 02, Dreamy Flashback,
+Deliberate Thought, Thinking Music, Wallpaper, Peace of Mind
+
+Add your own music: drop .mp3 / .m4a / .ogg files into this folder —
+Dailo picks them up automatically on next launch.
+Name files "Artist - Title.mp3" to show artist info in the player.

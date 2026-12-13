@@ -1,0 +1,80 @@
+{
+  "name": "dailo",
+  "productName": "Dailo",
+  "version": "0.1.0",
+  "description": "Dailo — calm, keyboard-first desktop focus OS & floating Pomodoro companion",
+  "author": "BlueRustin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BlueRustin/dailo.git"
+  },
+  "homepage": "https://github.com/BlueRustin/dailo#readme",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "ship": "powershell -ExecutionPolicy Bypass -File scripts/sync.ps1",
+    "build": "electron-builder --win",
+    "release:win": "npm run check && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.dailo.app",
+    "productName": "Dailo",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "BlueRustin",
+        "repo": "dailo",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dailo",
+      "artifactName": "Dailo-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Dailo-Portable-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  }
+}

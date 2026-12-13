@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run verification suite
+        run: npm run check
+
+      - name: Determine release channel
+        id: channel
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ($tag -match "-(alpha|beta|rc)") {
+            "is_pre=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "is_pre=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
+      - name: Build and publish Windows installers
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ("${{ steps.channel.outputs.is_pre }}" -eq "true") {
+            npx electron-builder --win --publish always -c.publish.releaseType=prerelease -c.generateUpdatesFilesForAllChannels=true
+          } else {
+            npx electron-builder --win --publish always -c.generateUpdatesFilesForAllChannels=true
+          }
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dailo-windows-installers
+          path: |
+            dist/Dailo-Setup-*.exe
+            dist/Dailo-Portable-*.exe
+            dist/*.yml
+          if-no-files-found: error
