@@ -51,7 +51,7 @@
           ]
         },
         {
-          "target": "portable",
+          "target": "zip",
           "arch": [
             "x64"
           ]
@@ -66,9 +66,6 @@
       "createStartMenuShortcut": true,
       "shortcutName": "Dailo",
       "artifactName": "Dailo-Setup-${version}.${ext}"
-    },
-    "portable": {
-      "artifactName": "Dailo-Portable-${version}.${ext}"
     }
   },
   "dependencies": {

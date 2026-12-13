@@ -42,9 +42,17 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
         run: |
           npx electron-builder --win --publish always
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash dist/Dailo-*.exe, dist/Dailo-*.zip -ErrorAction SilentlyContinue | ForEach-Object {
+            "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)"
+          } | Set-Content dist/SHA256SUMS.txt -Encoding ASCII
+          if (Test-Path dist/SHA256SUMS.txt) {
+            gh release upload "${{ github.ref_name }}" dist/SHA256SUMS.txt --clobber
+          }
           if ("${{ steps.channel.outputs.is_pre }}" -eq "true") {
             gh release edit "${{ github.ref_name }}" --prerelease
           }
@@ -55,6 +63,7 @@ jobs:
           name: dailo-windows-installers
           path: |
             dist/Dailo-Setup-*.exe
-            dist/Dailo-Portable-*.exe
+            dist/Dailo-*.zip
+            dist/SHA256SUMS.txt
             dist/*.yml
           if-no-files-found: error
