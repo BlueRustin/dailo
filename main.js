@@ -13,6 +13,8 @@ const {
   recordBreakTime: engineRecordBreakTime,
   appendSessionLog: engineAppendSessionLog,
   tagSessionLog: engineTagSessionLog,
+  addManualSessionLog: engineAddManualSessionLog,
+  deleteSessionLog: engineDeleteSessionLog,
   calculateFocusSummary: engineCalculateFocusSummary,
   parseTaskInput,
   formatDailyFocusMarkdown,
@@ -1095,6 +1097,25 @@ const cmds = {
     const updated = engineTagSessionLog(state, p);
     state.pendingCheckin = null;
     if (updated) { persist(); broadcast(); }
+  },
+  addManualLog(p) {
+    const added = engineAddManualSessionLog(state, p, new Date());
+    if (added) {
+      logActivity("MANUAL_FOCUS_LOGGED", { id: added.id, durSec: added.durSec, subject: added.subject, dayKey: added.dayKey });
+      persist();
+      broadcast();
+    }
+  },
+  deleteSessionLog(id) {
+    const removed = engineDeleteSessionLog(state, id, new Date());
+    if (removed) {
+      const hasRemaining = (Array.isArray(state.sessionLogs) && state.sessionLogs.length > 0) ||
+        Object.values(state.history || {}).some(r => r && r.sec > 0);
+      if (!hasRemaining) allowAnalyticsReset = true;
+      logActivity("SESSION_LOG_DELETED", { id: removed.id, durSec: removed.durSec, dayKey: removed.dayKey });
+      persist();
+      broadcast();
+    }
   },
   dismissCheckin() {
     state.pendingCheckin = null;

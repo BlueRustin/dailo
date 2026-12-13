@@ -9,6 +9,8 @@ const {
   recordBreakTime,
   appendSessionLog,
   tagSessionLog,
+  addManualSessionLog,
+  deleteSessionLog,
   computeStreakFromHistory,
   calculateFocusSummary,
   parseTaskInput,
@@ -16,6 +18,7 @@ const {
   reorderListItem,
   computePlanningCalibration,
   computeWeekdayBreakdown,
+  computeWeeklyTrend,
   computeCognitiveInsights,
   computeExamPace,
   computeMilestonesSummary,
@@ -439,4 +442,35 @@ test("recordBreakTime, pauseCount telemetry, and computeWeekdayBreakdown track p
   const wb = computeWeekdayBreakdown(st.history);
   assert.equal(wb.days.length, 7);
   assert.equal(wb.bestDay.short, "Tue");
+});
+
+test("addManualSessionLog, deleteSessionLog, and computeWeeklyTrend stay consistent cleanly", () => {
+  const now = new Date(2026, 11, 13, 14, 0, 0);
+  const st = makeBaseState(now);
+  const added = addManualSessionLog(st, {
+    date: "2026-12-13",
+    startTime: "10:15",
+    durationMin: 45,
+    subject: "Physics",
+    taskTitle: "Electrostatics Problems",
+    mode: "pomodoro",
+    rating: "deep"
+  }, now);
+  assert.ok(added && added.manual === true);
+  assert.equal(st.stats.focusSecToday, 2700);
+  assert.equal(st.stats.sessionsToday, 1);
+  assert.equal(st.history["2026-12-13"].tasks.Physics, 2700);
+  assert.equal(st.sessions[0].history["2026-12-13"].sec, 2700);
+  assert.equal(st.sessionLogs[0].rating, "deep");
+
+  const trend = computeWeeklyTrend(st.history, 12, now);
+  assert.equal(trend.length, 12);
+  assert.equal(trend[11].totalSec, 2700);
+
+  const removed = deleteSessionLog(st, added.id, now);
+  assert.equal(removed.id, added.id);
+  assert.equal(st.sessionLogs.length, 0);
+  assert.equal(st.stats.focusSecToday, 0);
+  assert.equal(st.history["2026-12-13"].sec, 0);
+  assert.equal(st.sessions[0].history["2026-12-13"].sec, 0);
 });

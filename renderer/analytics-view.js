@@ -56,8 +56,8 @@
       --av-adv-muted: #82848B;
 
       --av-ink: var(--ink, #F2F2EE);
-      --av-ink2: var(--ink2, #A0A1A8);
-      --av-ink3: var(--ink3, #686A72);
+      --av-ink2: var(--ink2, #B4B6BE);
+      --av-ink3: var(--ink3, #9698A2);
       --av-accent: var(--accent, #3B82F6);
       --av-tech: "ShareTechMono", "SpaceMono", "JetBrainsMono", ui-monospace, monospace;
       --av-geo: "ChakraPetch", "ShareTechMono", sans-serif;
@@ -253,11 +253,11 @@
     .av-s-lbl {
       font-size: 13.5px;
       font-weight: 500;
-      color: #9A9BA2;
+      color: #ADAFB7;
       letter-spacing: -0.01em;
     }
-    .av-s-ice .av-s-lbl { color: rgba(16, 17, 20, 0.72); }
-    .av-s-pink .av-s-lbl { color: rgba(19, 17, 24, 0.72); }
+    .av-s-ice .av-s-lbl { color: rgba(16, 17, 20, 0.84); }
+    .av-s-pink .av-s-lbl { color: rgba(19, 17, 24, 0.84); }
 
     .av-s-hd {
       display: flex;
@@ -408,7 +408,7 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .av-s-more { font-size: 12.5px; color: #8C8D94; font-weight: 500; }
+    .av-s-more { font-size: 12.5px; color: #A6A8B1; font-weight: 500; }
     .av-outline-pill {
       padding: 7px 15px;
       border-radius: 99px;
@@ -460,7 +460,7 @@
       );
     }
     .av-s-cmp-box.cur { background: var(--av-ice); }
-    .av-s-cmp-cap { font-size: 11.5px; color: #8C8D94; font-weight: 500; }
+    .av-s-cmp-cap { font-size: 11.5px; color: #A6A8B1; font-weight: 500; }
 
     /* Right Column Cards */
     .av-s3-top, .av-s3-mid {
@@ -480,19 +480,26 @@
       color: #F4F4F1;
       font-variant-numeric: tabular-nums;
     }
-    .av-s-rising-ticks {
+    .av-s-comp-strip {
       display: flex;
       align-items: flex-end;
-      gap: 5px;
-      height: 16px;
+      gap: 4px;
+      height: 18px;
       flex: 1 1 auto;
       justify-content: flex-end;
     }
-    .av-s-rising-ticks span {
-      width: 1.5px;
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 1px;
+    .av-s-comp-tick {
+      width: 4px;
+      border-radius: 2px;
+      background: #EAEAE4;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
+    .av-s-comp-tick.is-deep { background: var(--av-ice); }
+    .av-s-comp-tick.is-good { background: #EAEAE4; }
+    .av-s-comp-tick.is-drift { background: #F59E0B; }
+    .av-s-comp-tick.is-part { background: transparent; border: 1px dashed rgba(255, 255, 255, 0.55); }
+    .av-s-comp-tick:hover { transform: scaleY(1.18); }
     .av-s-split {
       display: flex;
       align-items: baseline;
@@ -507,7 +514,8 @@
     }
     .av-s-split-val { font-size: 27px; font-weight: 450; color: #F4F4F1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .av-s-split-val small { font-size: 16px; }
-    .av-s-split-txt { font-size: 12.5px; color: #8C8D94; }
+    .av-s-split-txt { font-size: 12.5px; color: #A6A8B1; }
+    .av-s-pink-sub { font-size: 12px; font-weight: 500; color: rgba(19, 17, 24, 0.78); margin-top: 4px; }
 
     /* Pink Stacked Dots Card */
     .av-dot-matrix {
@@ -535,20 +543,20 @@
       width: min(17px, 88%);
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: rgba(19, 17, 24, 0.13);
+      background: rgba(19, 17, 24, 0.18);
       transition: transform 0.14s ease, background-color 0.14s ease;
     }
-    .av-dm-circle.on { background: rgba(19, 17, 24, 0.24); }
-    .av-dm-circle.peak { background: rgba(19, 17, 24, 0.45); }
-    .av-dot-col:hover .av-dm-circle.on { transform: scale(1.08); background: rgba(19, 17, 24, 0.55); }
+    .av-dm-circle.on { background: rgba(19, 17, 24, 0.36); }
+    .av-dm-circle.peak { background: rgba(19, 17, 24, 0.72); }
+    .av-dot-col:hover .av-dm-circle.on { transform: scale(1.08); background: rgba(19, 17, 24, 0.65); }
     .av-dot-axis {
       display: grid;
       grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: 6px;
       text-align: center;
       font-size: 10.5px;
-      font-weight: 550;
-      color: rgba(19, 17, 24, 0.62);
+      font-weight: 600;
+      color: rgba(19, 17, 24, 0.78);
     }
 
     /* =====================================================================
@@ -576,7 +584,7 @@
       font-size: 11px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #93959D;
+      color: #A6A8B1;
       flex: 0 0 auto;
       flex-wrap: wrap;
     }
@@ -645,11 +653,11 @@
       font-size: 11px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #93959D;
+      color: #A6A8B1;
       line-height: 1.25;
     }
-    .av-adv-tile.slate .av-adv-k { color: rgba(245, 246, 248, 0.86); }
-    .av-adv-tile.stone .av-adv-k { color: rgba(20, 21, 23, 0.76); }
+    .av-adv-tile.slate .av-adv-k { color: rgba(255, 255, 255, 0.92); }
+    .av-adv-tile.stone .av-adv-k { color: rgba(20, 21, 23, 0.84); }
 
     .av-adv-tile-hd {
       display: flex;
@@ -666,15 +674,17 @@
       color: #F4F4EE;
       font-variant-numeric: tabular-nums;
     }
+    .av-adv-big small { font-size: 16px; color: #B8BAC2; margin-left: 2px; font-weight: 400; }
     .av-adv-tile.slate .av-adv-big { color: #FFFFFF; }
+    .av-adv-tile.slate .av-adv-big small { color: rgba(255, 255, 255, 0.82); }
     .av-adv-den {
       font-family: var(--av-tech);
       font-size: 11.5px;
       letter-spacing: 0.03em;
-      color: #9698A0;
+      color: #A6A8B1;
       white-space: nowrap;
     }
-    .av-adv-tile.slate .av-adv-den { color: rgba(255, 255, 255, 0.78); }
+    .av-adv-tile.slate .av-adv-den { color: rgba(255, 255, 255, 0.86); }
 
     .av-adv-num-row {
       margin-top: auto;
@@ -750,20 +760,22 @@
     }
     .av-adv-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 4px;
       font-size: 12px;
-      color: #D8D9D4;
+      color: #EAEAE4;
       cursor: pointer;
-      padding: 3px 5px;
+      padding: 4px 5px;
       margin: -2px -5px;
       border-radius: 2px;
     }
     .av-adv-row:hover { background: #212328; }
     .av-adv-row.is-sel { background: rgba(86, 107, 146, 0.35); color: #FFFFFF; }
+    .av-adv-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
     .av-adv-row-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .av-adv-row-val { color: var(--av-adv-stone); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+    .av-adv-row-val { color: var(--av-adv-stone); flex: 0 0 auto; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+    .av-adv-row-bar { height: 2px; width: 100%; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
+    .av-adv-row-bar > i { display: block; height: 100%; background: var(--av-adv-slate); }
 
     /* Briefing Slate Card (Image 2 AESTHETIC-USABILITY EFFECT exact twin) */
     .av-adv-brief-title {
@@ -972,19 +984,47 @@
     .av-stone-row:last-child { border-bottom: none; }
     .av-stone-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .av-stone-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-family: var(--font, system-ui); font-size: 12px; }
-    .av-stone-meta { font-size: 10.5px; color: rgba(20, 21, 23, 0.7); flex: 0 0 auto; }
-    .av-stone-rates { display: inline-flex; gap: 3px; }
+    .av-stone-meta { font-size: 10.5px; color: rgba(20, 21, 23, 0.82); flex: 0 0 auto; }
+    .av-stone-rates { display: inline-flex; gap: 3px; align-items: center; }
     .av-stone-rbtn {
       padding: 2px 6px;
       border-radius: 2px;
       font-size: 9.5px;
       text-transform: uppercase;
-      border: 1px solid rgba(20, 21, 23, 0.25);
-      color: rgba(20, 21, 23, 0.78);
+      border: 1px solid rgba(20, 21, 23, 0.3);
+      color: rgba(20, 21, 23, 0.84);
     }
     .av-stone-rbtn.on-deep { background: #141517; color: #FFFFFF; border-color: #141517; }
     .av-stone-rbtn.on-good { background: var(--av-adv-slate); color: #FFFFFF; border-color: var(--av-adv-slate); }
     .av-stone-rbtn.on-distracted { background: #B45309; color: #FFFFFF; border-color: #B45309; }
+    .av-stone-del {
+      width: 20px; height: 20px; border-radius: 2px; display: grid; place-items: center;
+      color: rgba(20, 21, 23, 0.56); font-size: 13px; margin-left: 2px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .av-stone-del:hover { background: rgba(185, 28, 28, 0.16); color: #991B1B; }
+
+    /* Guide & Manual Entry Modal Enhancements */
+    .av-modal.wide { max-width: 600px; max-height: 84vh; overflow-y: auto; }
+    .av-guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 4px; }
+    @media (max-width: 600px) { .av-guide-grid { grid-template-columns: 1fr; } }
+    .av-guide-card {
+      background: #23252A; border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .av-guide-card strong { font-size: 12px; color: #F4F4EE; }
+    .av-guide-card span { font-size: 11px; color: #B4B6BE; line-height: 1.45; }
+    .av-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .av-field { display: flex; flex-direction: column; gap: 4px; }
+    .av-field.full { grid-column: 1 / -1; }
+    .av-field label { font-size: 11px; font-weight: 600; color: #B4B6BE; }
+    .av-field input, .av-field select {
+      height: 32px; padding: 0 9px; border-radius: 7px;
+      background: #141518; border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F4EE; font-size: 12px;
+    }
+    .av-btn-pri { padding: 6px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 600; background: #566B92; color: #FFFFFF; }
+    .av-btn-pri:hover { background: #657CA6; }
 
     /* Tooltip & Modal */
     .av-tip {
@@ -1282,6 +1322,8 @@
             </div>
             <div class="av-ctrl-right">
               <select class="av-select" id="avSessionSel" title="Filter workspace"></select>
+              <button class="av-pill-btn" data-act="openManual" id="avManualBtn" title="Log missed or offline focus session">+ Log</button>
+              <button class="av-pill-btn" data-act="openGuide" id="avGuideBtn" title="How every telemetry metric works">? Guide</button>
               <button class="av-pill-btn" data-act="export" title="Export analytics CSV">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
@@ -1307,11 +1349,82 @@
             </div>
           </div>
         </div>
+        <div class="av-modal-bg" id="avGuideBg">
+          <div class="av-modal wide">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h3>Dailo Analytics Guide &amp; Formulas</h3>
+              <button class="av-btn-sec" id="avCloseGuide">Close</button>
+            </div>
+            <p>Every metric in <strong>Summary</strong> and <strong>Advance</strong> is computed locally from your timer blocks and tasks — zero fluff or black-box scores.</p>
+            <div class="av-guide-grid">
+              <div class="av-guide-card">
+                <strong>Summary vs Advance</strong>
+                <span><strong>Summary</strong> gives a fast daily check-in: hours, top 3 subjects, vs-prior trend, and 9-day dots. <strong>Advance</strong> unpacks multi-week patterns, hourly distributions, timelines, and session logs.</span>
+              </div>
+              <div class="av-guide-card">
+                <strong>Deep Focus % vs Unbroken %</strong>
+                <span><strong>Deep Focus</strong> measures rated blocks tagged Deep. <strong>Unbroken %</strong> tracks blocks finished with zero pauses and zero mid-round skips.</span>
+              </div>
+              <div class="av-guide-card">
+                <strong>Est. Pace &amp; ~Rounds</strong>
+                <span>Add <code>~2</code> or <code>~45m</code> to tasks to measure <code>actual ÷ estimated</code> time. Under <code>1.0×</code> means faster than planned; above <code>1.2×</code> means pad future estimates.</span>
+              </div>
+              <div class="av-guide-card">
+                <strong>Goal Hit &amp; 1-Day Grace Streak</strong>
+                <span>A streak day counts once you finish <code>&ge; 20m</code> or <code>1 session</code>. Missing one single day activates a <strong>1-Day Grace</strong> pause instead of wiping a long run.</span>
+              </div>
+              <div class="av-guide-card">
+                <strong>Prime Window &amp; Weekday Avg</strong>
+                <span><strong>Prime Window</strong> finds your highest-yield 2-hour block weighted by Deep ratings. <strong>Weekday</strong> averages only active study days per Mon–Sun day of week.</span>
+              </div>
+              <div class="av-guide-card">
+                <strong>+ Log &amp; Session Audit</strong>
+                <span>Forgot to start the timer? Click <strong>+ Log</strong> to record offline reading/work. Click any timeline block or log pill to rate quality, or <strong>×</strong> to remove test blocks.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="av-modal-bg" id="avManualBg">
+          <div class="av-modal">
+            <h3>Log Missed / Offline Focus</h3>
+            <p>Add offline reading, whiteboard work, or a session where you forgot to start the timer.</p>
+            <form id="avManualForm" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="av-form-grid">
+                <div class="av-field"><label for="avManDate">Date</label><input type="date" id="avManDate" required /></div>
+                <div class="av-field"><label for="avManStart">Start time</label><input type="time" id="avManStart" required /></div>
+                <div class="av-field"><label for="avManDur">Duration (min)</label><input type="number" id="avManDur" min="1" max="480" value="45" required /></div>
+                <div class="av-field"><label for="avManRate">Quality</label>
+                  <select id="avManRate">
+                    <option value="">Unrated</option>
+                    <option value="deep" selected>Deep</option>
+                    <option value="good">Good</option>
+                    <option value="distracted">Drift</option>
+                  </select>
+                </div>
+                <div class="av-field"><label for="avManSubj">Subject</label><input type="text" id="avManSubj" placeholder="e.g. Linear Algebra" maxlength="80" required /></div>
+                <div class="av-field"><label for="avManMode">Mode</label>
+                  <select id="avManMode">
+                    <option value="pomodoro" selected>Pomodoro</option>
+                    <option value="stopwatch">Stopwatch</option>
+                    <option value="countdown">Countdown</option>
+                  </select>
+                </div>
+                <div class="av-field full"><label for="avManTask">Task title (optional)</label><input type="text" id="avManTask" placeholder="e.g. Ch. 4 Problem Set" maxlength="120" /></div>
+              </div>
+              <div class="av-modal-acts">
+                <button type="button" class="av-btn-sec" id="avCancelManual">Cancel</button>
+                <button type="submit" class="av-btn-pri">Save Session</button>
+              </div>
+            </form>
+          </div>
+        </div>
       `;
 
       const rootEl = container.querySelector(".av-root");
       const tipEl = container.querySelector("#avTip");
       const confirmBg = container.querySelector("#avConfirmBg");
+      const guideBg = container.querySelector("#avGuideBg");
+      const manualBg = container.querySelector("#avManualBg");
       const datePick = container.querySelector("#avDatePick");
       const dateTxt = container.querySelector("#avDateTxt");
       const subjChip = container.querySelector("#avSubjChip");
@@ -1424,14 +1537,18 @@
         for (const rec of Object.values(hist || {})) doneSec += (rec && rec.sec) || 0;
         const targetH = Math.max(1, Number(st.examTargetHours || 40));
         const remH = Math.max(0, targetH - doneSec / 3600);
-        return { daysLeft, targetH, doneH: doneSec / 3600, remH, reqDaily: daysLeft > 0 ? remH / daysLeft : remH, label: st.examLabel || "Deadline" };
+        const progressPct = Math.min(100, Math.round(((doneSec / 3600) / targetH) * 100));
+        return { daysLeft, targetH, doneH: doneSec / 3600, remH, progressPct, reqDaily: daysLeft > 0 ? remH / daysLeft : remH, label: st.examLabel || "Deadline" };
       }
 
       function resolveTargetDailyPace(st, hist) {
         const ms = st.milestoneSummary;
         if (Array.isArray(st.milestones) && st.milestones.length) {
           if (ms && Array.isArray(ms.active) && ms.active.length) {
-            return { daysLeft: ms.nearest ? ms.nearest.daysLeft : 0, reqDaily: ms.combinedReqDaily || 0, label: ms.nearest ? ms.nearest.title : "Milestones" };
+            const sumDone = ms.active.reduce((a, x) => a + (x.doneHours || 0), 0);
+            const sumTgt = ms.active.reduce((a, x) => a + (x.targetHours || 0), 0);
+            const progressPct = sumTgt > 0 ? Math.min(100, Math.round((sumDone / sumTgt) * 100)) : 0;
+            return { daysLeft: ms.nearest ? ms.nearest.daysLeft : 0, reqDaily: ms.combinedReqDaily || 0, progressPct, label: ms.nearest ? ms.nearest.title : "Milestones" };
           }
           return null;
         }
@@ -1448,7 +1565,7 @@
       }
 
       function aggregatePeriod(hist, dates) {
-        const agg = { sec: 0, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: {}, days: [], activeDays: 0 };
+        const agg = { sec: 0, breakSec: 0, sessions: 0, hourly: {}, tasks: {}, items: {}, modes: {}, days: [], activeDays: 0 };
         if (dates) {
           for (const d of dates) {
             const dk = dayKey(d);
@@ -1615,12 +1732,17 @@
         const prevCap = range === "today" ? "Previous" : range === "week" ? "Prev 7d" : "Prev 30d";
         const curCap = range === "today" ? "Current" : range === "week" ? "This 7d" : "This 30d";
 
-        // Col 3 Top: Prime Window / Completion + Rising Hairlines
+        // Col 3 Top: Prime Window / Completion + Real Session Status Strip
         const compPct = m.completionPct ?? (agg.sessions > 0 ? 100 : 0);
-        const risingTicks = Array.from({ length: 20 }, (_, i) => {
-          const h = 3 + Math.round((i / 19) * 12);
-          return `<span style="height:${h}px;opacity:${(0.35 + (i / 19) * 0.65).toFixed(2)}"></span>`;
-        }).join("");
+        const recentTicks = periodLogs.slice(0, 14).reverse();
+        const compStripHtml = recentTicks.length
+          ? recentTicks.map(l => {
+              const cls = l.completed === false ? "is-part" : (l.rating === "deep" ? "is-deep" : l.rating === "distracted" ? "is-drift" : "is-good");
+              const h = Math.max(6, Math.min(18, Math.round(((l.durSec || 600) / 3600) * 18)));
+              const ttl = [l.subject, l.taskTitle].filter(Boolean).join(" · ") || "Block";
+              return `<span class="av-s-comp-tick ${cls}" style="height:${h}px" data-tip-main="${esc(ttl)} · ${fmtDur(l.durSec)}" data-tip-sub="${l.completed === false ? "Partial" : (l.rating || "Completed")}"></span>`;
+            }).join("")
+          : `<span style="font-size:11px;color:#8C8D94;">No blocks yet</span>`;
 
         // Col 3 Mid: Focus Quality split
         const ratedLogs = periodLogs.filter(l => l.rating);
@@ -1702,7 +1824,7 @@
               <span class="av-s-lbl">Completion · Prime ${esc(m.primeWindow)}</span>
               <div class="av-s-tick-row">
                 <span class="av-s-med-num">${compPct}<small style="font-size:18px;">%</small></span>
-                <div class="av-s-rising-ticks">${risingTicks}</div>
+                <div class="av-s-comp-strip">${compStripHtml}</div>
               </div>
             </section>
             <section class="av-s-card av-s3-mid">
@@ -1720,7 +1842,8 @@
             </section>
             <section class="av-s-card av-s-pink">
               <span class="av-s-lbl">Goal pacing · ${streak}d streak (Best ${bestStreak}d)</span>
-              <div class="av-s-hero-num" style="margin-top:6px;">${goalPct > 0 ? `+${goalPct}` : "0"}<small>%</small></div>
+              <div class="av-s-hero-num" style="margin-top:6px;">${goalPct}<small>%</small></div>
+              <div class="av-s-pink-sub">${fmtDur(agg.sec)} / ${fmtDur(dayGoalSec * (dates ? dates.length : 1))} target</div>
               <div class="av-dot-matrix">
                 <div class="av-dot-cols">${dotsMatrixHtml}</div>
                 <div class="av-dot-axis">${dotAxisHtml}</div>
@@ -1819,15 +1942,20 @@
             }
           }
           allocEntries = estRows;
-          allocRowsHtml = estRows.slice(0, 5).map(it => `<div class="av-adv-row"><span class="av-adv-row-lbl">${esc(it.label)}</span><span class="av-adv-row-val">${fmtDur(it.focusSec)} / ${fmtDur(it.estSec)} (${it.ratio}×)</span></div>`).join("")
-            || `<div class="av-adv-row"><span class="av-adv-row-lbl">Tag tasks with ~rounds (e.g. ~2)</span><span class="av-adv-row-val">—</span></div>`;
+          allocRowsHtml = estRows.slice(0, 5).map(it => {
+            const pctFill = Math.min(100, Math.round(it.ratio * 50));
+            return `<div class="av-adv-row"><div class="av-adv-row-top"><span class="av-adv-row-lbl">${esc(it.label)}</span><span class="av-adv-row-val">${fmtDur(it.focusSec)} / ${fmtDur(it.estSec)} (${it.ratio}×)</span></div><div class="av-adv-row-bar"><i style="width:${pctFill}%"></i></div></div>`;
+          }).join("")
+            || `<div class="av-adv-row"><div class="av-adv-row-top"><span class="av-adv-row-lbl">Tag tasks with ~rounds (e.g. ~2)</span><span class="av-adv-row-val">—</span></div></div>`;
         } else {
+          const sumAlloc = Math.max(1, allocEntries.reduce((a, [, v]) => a + v, 0));
           allocRowsHtml = allocEntries.slice(0, 5).map(([name, sec]) => {
             const disp = allocMode === "modes" ? (name[0].toUpperCase() + name.slice(1)) : name;
+            const pct = Math.round((sec / sumAlloc) * 100);
             const isSel = allocMode === "subjects" && subjectFilter === name;
             const attr = allocMode === "subjects" ? ` data-subj="${esc(name)}"` : "";
-            return `<div class="av-adv-row${isSel ? " is-sel" : ""}"${attr}><span class="av-adv-row-lbl">${esc(disp)}</span><span class="av-adv-row-val">${fmtDur(sec)}</span></div>`;
-          }).join("") || `<div class="av-adv-row"><span class="av-adv-row-lbl">No records yet</span><span class="av-adv-row-val">0m</span></div>`;
+            return `<div class="av-adv-row${isSel ? " is-sel" : ""}"${attr}><div class="av-adv-row-top"><span class="av-adv-row-lbl">${esc(disp)}</span><span class="av-adv-row-val">${fmtDur(sec)} · ${pct}%</span></div><div class="av-adv-row-bar"><i style="width:${pct}%"></i></div></div>`;
+          }).join("") || `<div class="av-adv-row"><div class="av-adv-row-top"><span class="av-adv-row-lbl">No records yet</span><span class="av-adv-row-val">0m</span></div></div>`;
         }
 
         const wbAll = engine && engine.computeWeekdayBreakdown ? engine.computeWeekdayBreakdown(hist, null) : { days: [], bestDay: null };
@@ -1847,7 +1975,22 @@
         let teleSub = `RANGE TOTAL`;
         let teleStageHtml = "";
 
-        if (advTelemetryMode === "weekday") {
+        if (advTelemetryMode === "12w") {
+          const wkList = engine && engine.computeWeeklyTrend ? engine.computeWeeklyTrend(hist, 12, end) : [];
+          const wTotal = wkList.reduce((a, w) => a + w.totalSec, 0);
+          const maxW = Math.max(1, ...wkList.map(w => w.totalSec));
+          const pkVal = Math.max(...wkList.map(w => w.totalSec));
+          let pkIdx = -1;
+          for (let i = wkList.length - 1; i >= 0; i--) if (wkList[i].totalSec > 0 && wkList[i].totalSec === pkVal) { pkIdx = i; break; }
+          teleReadout = `${(wTotal / 3600).toFixed(1)}H`;
+          teleSub = `12-WEEK MACRO TOTAL`;
+          teleStageHtml = `<div class="av-adv-pillars" style="grid-template-columns:repeat(${Math.max(1, wkList.length)}, minmax(0, 1fr))">` +
+            wkList.map((w, idx) => {
+              const isPeak = idx === pkIdx;
+              const h = w.totalSec > 0 ? Math.max(12, Math.round((w.totalSec / maxW) * 76)) : 4;
+              return `<div class="av-adv-p-col${isPeak ? " peak" : ""}" data-jump="${esc(w.weekKey)}" data-tip-main="Wk ${esc(w.label)} · ${(w.totalSec / 3600).toFixed(1)}h" data-tip-sub="${w.activeDays} active days">${isPeak ? `<div class="av-adv-p-tag">${(w.totalSec / 3600).toFixed(1)}H<br/>${esc(w.label)}</div>` : ""}<div class="av-adv-p-bar" style="height:${h}%"></div></div>`;
+            }).join("") + `</div>`;
+        } else if (advTelemetryMode === "weekday") {
           const wb = wbAll;
           const maxW = Math.max(1, ...wb.days.map(x => x.avgSec));
           const bestIdx = wb.bestDay ? wb.bestDay.idx : -1;
@@ -1954,6 +2097,15 @@
           ? `REST ${fmtDur(breakSec).toUpperCase()} (${m.focusBreakRatio ? `${m.focusBreakRatio}:1` : "LOGGED"})`
           : `NO BREAKS LOGGED`;
 
+        // Consistency / Rhythm KPI (unique from TODAY'S FOCUS: tracks Goal Hit Days + Avg Active Day or Exam Required Pace)
+        const evalDates = dates || Object.keys(hist || {}).filter(k => (hist[k]?.sec || 0) > 0).map(parseDayKey);
+        const goalMetDays = evalDates.filter(d => (hist[dayKey(d)]?.sec || 0) >= dayGoalSec).length;
+        const evalCount = Math.max(1, evalDates.length);
+        const avgActiveDaySec = agg.activeDays > 0 ? Math.round(agg.sec / agg.activeDays) : 0;
+        const pacePctClamp = exam
+          ? Math.min(100, Math.round(exam.progressPct || 0))
+          : Math.min(100, Math.round((goalMetDays / evalCount) * 100));
+
         const renderStoneRows = (logsList, flt, qStr) => {
           const q = String(qStr || "").trim().toLowerCase();
           const matched = logsList.filter(l => {
@@ -1971,7 +2123,8 @@
             const rate = l.rating || "";
             const dObj = parseDayKey(l.dayKey);
             const pTxt = l.pauseCount > 0 ? ` · ${l.pauseCount}p` : "";
-            const meta = `${MONTHS_SHORT[dObj.getMonth()]} ${dObj.getDate()} ${fmtTimeRange(l.tsStart, l.tsEnd)} · ${fmtDur(l.durSec)}${pTxt}`;
+            const mTxt = l.manual ? " · manual" : "";
+            const meta = `${MONTHS_SHORT[dObj.getMonth()]} ${dObj.getDate()} ${fmtTimeRange(l.tsStart, l.tsEnd)} · ${fmtDur(l.durSec)}${pTxt}${mTxt}`;
             return `
               <div class="av-stone-row">
                 <div class="av-stone-main">
@@ -1982,6 +2135,7 @@
                   <button class="av-stone-rbtn${rate === "deep" ? " on-deep" : ""}" data-rate="deep">Deep</button>
                   <button class="av-stone-rbtn${rate === "good" ? " on-good" : ""}" data-rate="good">Good</button>
                   <button class="av-stone-rbtn${rate === "distracted" ? " on-distracted" : ""}" data-rate="distracted">Drift</button>
+                  <button class="av-stone-del" data-del-log="${esc(l.id)}" title="Delete session entry">×</button>
                 </div>
               </div>`;
           }).join("") || `<div class="av-stone-row"><span>NO MATCHING SESSIONS IN FILTER</span></div>`;
@@ -2010,8 +2164,8 @@
             <section class="av-adv-tile slate av-t-focus">
               <span class="av-adv-k">${range === "today" ? "TODAY'S FOCUS" : `${rLabel} FOCUS`}</span>
               <div class="av-adv-num-row">
-                <span class="av-adv-big">${fmtHoursCompact(agg.sec)}</span>
-                <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H · ${agg.sessions || compCount}P</span>
+                <span class="av-adv-big">${fmtHoursCompact(agg.sec)}<small>H</small></span>
+                <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H (${goalPctClamp}%) · ${agg.sessions || compCount}P</span>
               </div>
             </section>
 
@@ -2029,7 +2183,7 @@
                 <span class="av-round-arrow" data-advtele="weekday" style="cursor:pointer;" title="Inspect Mon-Sun weekday breakdown">↗</span>
               </div>
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;">
-                <span class="av-adv-big" style="font-size:28px;">${(lifeSec / 3600).toFixed(1)}</span>
+                <span class="av-adv-big" style="font-size:28px;">${(lifeSec / 3600).toFixed(1)}<small>H</small></span>
                 <span class="av-adv-den">/ ${examTargetH}H</span>
               </div>
               <div class="av-adv-hm-wrap">
@@ -2078,7 +2232,7 @@
               <div class="av-adv-tile-hd">
                 <span class="av-adv-k">TELEMETRY (${esc(teleSub)})</span>
                 <div style="display:flex;gap:3px;flex-wrap:wrap;">
-                  ${["7d", "14d", "30d", "weekday", "timeline", "hourly", "apps"].map(k => `<button class="av-adv-mini-btn${advTelemetryMode === k ? " on" : ""}" data-advtele="${k}">${k.toUpperCase()}</button>`).join("")}
+                  ${["7d", "14d", "30d", "12w", "weekday", "timeline", "hourly", "apps"].map(k => `<button class="av-adv-mini-btn${advTelemetryMode === k ? " on" : ""}" data-advtele="${k}">${k.toUpperCase()}</button>`).join("")}
                 </div>
               </div>
               <div class="av-adv-pillars-wrap">
@@ -2092,7 +2246,7 @@
 
             <section class="av-adv-tile av-t-pace">
               <div class="av-adv-tile-hd">
-                <span class="av-adv-k">GOAL &amp; REST</span>
+                <span class="av-adv-k">${exam ? "DEADLINE &amp; PACE" : "GOAL HIT &amp; RHYTHM"}</span>
                 <div class="av-adv-stepper">
                   <button data-act="goalDown">−</button>
                   <span>${goalHours}H/D</span>
@@ -2100,11 +2254,11 @@
                 </div>
               </div>
               <div class="av-adv-num-row">
-                <span class="av-adv-big">${fmtHoursCompact(agg.sec)}</span>
-                <span class="av-adv-den">/ ${fmtHoursCompact(goalTargetSec)}H (${goalPctClamp}%)</span>
+                <span class="av-adv-big">${exam ? `${exam.reqDaily.toFixed(1)}<small>H/D</small>` : `${goalMetDays}`}</span>
+                <span class="av-adv-den">${exam ? `${exam.daysLeft}D LEFT · ${Math.round(exam.progressPct || 0)}%` : `/ ${evalCount}D MET · AVG ${avgActiveDaySec > 0 ? fmtDur(avgActiveDaySec).toUpperCase() : "0M"}/D`}</span>
               </div>
-              <div style="margin-top:6px;font-size:10.5px;color:#93959D;">${esc(restLine)}</div>
-              <div class="av-adv-prog-track"><div class="av-adv-prog-fill" style="width:${goalPctClamp}%"></div></div>
+              <div style="margin-top:6px;font-size:10.5px;color:#A6A8B1;">${esc(restLine)}</div>
+              <div class="av-adv-prog-track"><div class="av-adv-prog-fill" style="width:${pacePctClamp}%"></div></div>
             </section>
 
             <section class="av-adv-tile av-t-ring">
@@ -2230,6 +2384,21 @@
           render(true);
           return;
         }
+        const delBtn = e.target.closest("[data-del-log]");
+        if (delBtn && delBtn.dataset.delLog) {
+          const id = delBtn.dataset.delLog;
+          if (sampleMode && sampleData) {
+            sampleData.sessionLogs = (sampleData.sessionLogs || []).filter(l => l.id !== id);
+            render(true);
+          } else if (api && api.cmd) {
+            api.cmd("deleteSessionLog", id);
+            if (rawState && Array.isArray(rawState.sessionLogs)) {
+              rawState.sessionLogs = rawState.sessionLogs.filter(l => l.id !== id);
+              render(true);
+            }
+          }
+          return;
+        }
         const rateBtn = e.target.closest("[data-rate]");
         if (rateBtn) {
           const id = rateBtn.parentElement.dataset.logId;
@@ -2284,6 +2453,16 @@
               setTimeout(() => { actEl.textContent = orig; }, 1400);
             }).catch(() => { });
           }
+        } else if (act === "openGuide") {
+          guideBg.classList.add("open");
+        } else if (act === "openManual") {
+          const st = effectiveState();
+          const now = new Date();
+          container.querySelector("#avManDate").value = isoInputVal(anchorDate > now ? now : anchorDate);
+          container.querySelector("#avManStart").value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+          container.querySelector("#avManSubj").value = subjectFilter || st.task || "General";
+          container.querySelector("#avManTask").value = "";
+          manualBg.classList.add("open");
         } else if (act === "sample") { sampleMode = !sampleMode; render(true); }
         else if (act === "reset") { confirmBg.classList.add("open"); }
         else if (act === "goalUp" || act === "goalDown") {
@@ -2351,6 +2530,38 @@
         render(true);
       });
 
+      container.querySelector("#avCloseGuide").addEventListener("click", () => guideBg.classList.remove("open"));
+      guideBg.addEventListener("click", (e) => { if (e.target === guideBg) guideBg.classList.remove("open"); });
+
+      container.querySelector("#avCancelManual").addEventListener("click", () => manualBg.classList.remove("open"));
+      manualBg.addEventListener("click", (e) => { if (e.target === manualBg) manualBg.classList.remove("open"); });
+      container.querySelector("#avManualForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = {
+          date: container.querySelector("#avManDate").value,
+          startTime: container.querySelector("#avManStart").value,
+          durationMin: Number(container.querySelector("#avManDur").value) || 45,
+          subject: container.querySelector("#avManSubj").value.trim() || "General",
+          taskTitle: container.querySelector("#avManTask").value.trim() || null,
+          mode: container.querySelector("#avManMode").value || "pomodoro",
+          rating: container.querySelector("#avManRate").value || ""
+        };
+        if (sampleMode && sampleData && window.DailoEngine && window.DailoEngine.addManualSessionLog) {
+          window.DailoEngine.addManualSessionLog(sampleData, payload, new Date());
+          render(true);
+        } else if (api && api.cmd) {
+          api.cmd("addManualLog", payload);
+        }
+        manualBg.classList.remove("open");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        guideBg.classList.remove("open");
+        manualBg.classList.remove("open");
+        confirmBg.classList.remove("open");
+      });
+
       function stepDate(delta) {
         if (range === "all") return;
         const step = range === "week" ? 7 : range === "month" ? 30 : 1;
@@ -2364,8 +2575,14 @@
         setState(s, force = false) { rawState = s; render(force); },
         playEntrance() { },
         stepDate,
-        closeConfirm() { confirmBg.classList.remove("open"); },
-        isConfirmOpen() { return confirmBg.classList.contains("open"); }
+        closeConfirm() {
+          confirmBg.classList.remove("open");
+          guideBg.classList.remove("open");
+          manualBg.classList.remove("open");
+        },
+        isConfirmOpen() {
+          return confirmBg.classList.contains("open") || guideBg.classList.contains("open") || manualBg.classList.contains("open");
+        }
       };
     }
   };
