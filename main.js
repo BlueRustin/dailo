@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const { app, BrowserWindow, Tray, Menu, ipcMain, globalShortcut, nativeImage, Notification, screen, dialog, shell, clipboard } = require("electron");
+const { app, BrowserWindow, Tray, Menu, ipcMain, globalShortcut, nativeImage, Notification, screen, dialog, shell, clipboard, powerMonitor } = require("electron");
 const zlib = require("zlib");
 const net = require("net");
 const {
@@ -335,7 +335,7 @@ function applyRecoveredPayload(rawInput) {
     if (!widgetSize.w || widgetSize.w < 160 || widgetSize.w > 650) widgetSize.w = WIDGET_W;
     if (!widgetSize.h || widgetSize.h < 90 || widgetSize.h > 1000) widgetSize.h = WIDGET_H;
   }
-  const ALLOWED_CLOCKS = ["dots", "flip", "text", "seg", "mono", "ticks"];
+  const ALLOWED_CLOCKS = ["dots", "flip", "text", "seg", "ticks"];
   state.clockStyle = (raw.clockStyle && ALLOWED_CLOCKS.includes(raw.clockStyle)) ? raw.clockStyle : "dots";
   if (raw.dock) {
     Object.assign(dock, raw.dock);
@@ -402,6 +402,21 @@ setInterval(() => {
   const now = Date.now();
   const elapsed = Math.floor((now - lastT) / 1000);
   if (elapsed < 1) return;
+  // Guard against OS sleep / hibernate / timer freeze so sleep time is never logged as focus
+  if (elapsed > 20) {
+    lastT = now;
+    if (state.mode === "tracking" || elapsed > 90) {
+      state.running = false;
+      if (activeBlock && (state.mode !== "pomodoro" || state.phase === "focus")) {
+        activeBlock.pauseCount = (activeBlock.pauseCount || 0) + 1;
+        activeBlock.pausedAt = now;
+      }
+      logLife(`sleep/gap guard paused timer after ${elapsed}s jump`);
+      persist();
+      broadcast();
+      return;
+    }
+  }
   lastT += elapsed * 1000;
   applySeconds(elapsed);
 }, 250);
@@ -1137,7 +1152,7 @@ const cmds = {
     }
   },
   setTheme() { state.theme = "dark"; },
-  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ticks"].includes(v)) state.clockStyle = v; },
+  setClockStyle(v) { if (["dots", "flip", "text", "seg", "ticks"].includes(v)) state.clockStyle = v; },
   setSettings(o) {
     if (!o) return;
     if (!state.settings) state.settings = {};
@@ -2617,6 +2632,21 @@ function startPrimaryInstance() {
       broadcast();
       applyAppIcon();
       updateManager.startSchedule();
+      try {
+        powerMonitor.on("suspend", () => {
+          if (state.running) {
+            state.running = false;
+            lastT = Date.now();
+            if (activeBlock && (state.mode !== "pomodoro" || state.phase === "focus")) {
+              activeBlock.pauseCount = (activeBlock.pauseCount || 0) + 1;
+              activeBlock.pausedAt = Date.now();
+            }
+            logLife("powerMonitor suspend: paused active timer");
+            flushPersist();
+            broadcast();
+          }
+        });
+      } catch (e) { logLife("powerMonitor bind warning: " + e.message); }
       logLife("whenReady fully finished");
     } catch (err) {
       logLife("whenReady ERROR: " + (err && err.stack ? err.stack : err));

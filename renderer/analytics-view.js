@@ -111,9 +111,10 @@
       display: grid;
       place-items: center;
       color: var(--av-ink2);
-      transition: background 0.12s ease, color 0.12s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, color 0.12s ease;
     }
     .av-icon-btn:hover:not(:disabled) { background: #242529; color: var(--av-ink); }
+    .av-icon-btn:active:not(:disabled) { transform: scale(0.92); }
     .av-icon-btn:disabled { opacity: 0.3; cursor: default; }
     .av-icon-btn svg { width: 12px; height: 12px; }
 
@@ -123,17 +124,104 @@
       font-size: 11px;
       font-weight: 550;
       color: var(--av-ink3);
-      transition: background 0.14s ease, color 0.14s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, color 0.14s ease;
       white-space: nowrap;
     }
     .av-seg button:hover { color: var(--av-ink2); }
+    .av-seg button:active { transform: scale(0.95); }
     .av-seg button.active {
       background: #25272C;
       color: #F4F4F1;
     }
 
     .av-date-wrap { position: relative; display: inline-flex; align-items: center; }
-    .av-date-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+    .av-cal-pop {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 0;
+      z-index: 9400;
+      width: 256px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #17181C;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      transform-origin: top left;
+      animation: avPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .av-cal-pop.open { display: flex; }
+    @keyframes avPopIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .av-cal-hd { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .av-cal-m { font-size: 12px; font-weight: 600; color: #F4F4F1; letter-spacing: -0.01em; }
+    .av-cal-nav { display: inline-flex; gap: 4px; }
+    .av-cal-wk {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #717582;
+      letter-spacing: 0.04em;
+    }
+    .av-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    .av-cal-day {
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #D4D6DE;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, color 0.12s ease;
+      position: relative;
+    }
+    .av-cal-day:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .av-cal-day:active:not(:disabled) { transform: scale(0.92); }
+    .av-cal-day.is-other { color: #545864; }
+    .av-cal-day.is-future { color: #3D404B; opacity: 0.45; cursor: default; pointer-events: none; }
+    .av-cal-day.is-today { border: 1px solid rgba(199, 215, 238, 0.42); }
+    .av-cal-day.is-sel { background: #C7D7EE; color: #101114; font-weight: 700; border-color: transparent; }
+    .av-cal-day.has-focus::after {
+      content: "";
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+    .av-cal-day.is-sel.has-focus::after { background: #101114; }
+    .av-cal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 6px;
+    }
+    .av-cal-qbtn {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #AEB2BE;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .av-cal-qbtn:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
     .av-pill-btn {
       display: inline-flex;
       align-items: center;
@@ -146,10 +234,11 @@
       font-size: 11px;
       font-weight: 550;
       color: var(--av-ink2);
-      transition: background 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.13s ease, border-color 0.13s ease, color 0.13s ease;
       white-space: nowrap;
     }
     .av-pill-btn:hover { background: #23252A; border-color: rgba(255,255,255,0.14); color: var(--av-ink); }
+    .av-pill-btn:active { transform: scale(0.96); }
     .av-pill-btn.active {
       background: rgba(59, 130, 246, 0.16);
       border-color: rgba(59, 130, 246, 0.42);
@@ -1154,6 +1243,7 @@
       flex-direction: column;
       gap: 10px;
       color: #F4F4F1;
+      animation: avPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .av-modal h3 { font-size: 14px; font-weight: 700; }
     .av-modal p { font-size: 12px; color: #A6A8B1; line-height: 1.45; }
@@ -1402,13 +1492,13 @@
                 <button data-range="all">All Time</button>
               </div>
               <div class="av-date-wrap">
-                <button class="av-pill-btn" id="avDateBtn" title="Jump to date">
+                <button class="av-pill-btn" id="avDateBtn" data-act="openDatePick" title="Jump to any custom date">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v3.5M16 3v3.5M3.5 9.5h17"/>
                   </svg>
                   <span id="avDateTxt">Today</span>
                 </button>
-                <input type="date" class="av-date-input" id="avDatePick" />
+                <div class="av-cal-pop" id="avCalPop" role="dialog" aria-label="Select date"></div>
               </div>
               <button class="av-subj-chip" id="avSubjChip" title="Clear subject filter">
                 <span id="avSubjChipTxt"></span>
@@ -1484,8 +1574,11 @@
       const tipEl = container.querySelector("#avTip");
       const confirmBg = container.querySelector("#avConfirmBg");
       const manualBg = container.querySelector("#avManualBg");
-      const datePick = container.querySelector("#avDatePick");
+      const calPop = container.querySelector("#avCalPop");
+      const dateBtn = container.querySelector("#avDateBtn");
       const dateTxt = container.querySelector("#avDateTxt");
+      let calViewYear = anchorDate.getFullYear();
+      let calViewMonth = anchorDate.getMonth();
       const subjChip = container.querySelector("#avSubjChip");
       const subjChipTxt = container.querySelector("#avSubjChipTxt");
       const sessionSel = container.querySelector("#avSessionSel");
@@ -1660,9 +1753,6 @@
 
         container.querySelectorAll("#avDepthSeg button").forEach(b => b.classList.toggle("active", b.dataset.depth === depthMode));
         container.querySelectorAll("#avRangeSeg button").forEach(b => b.classList.toggle("active", b.dataset.range === range));
-
-        datePick.value = isoInputVal(anchorDate);
-        datePick.max = isoInputVal(today);
 
         const label = range === "all" ? "All Time"
           : range === "week" ? (isAtToday ? "Last 7 Days" : `7d · ${MONTHS_SHORT[anchorDate.getMonth()]} ${anchorDate.getDate()}`)
@@ -2626,7 +2716,16 @@
         const act = actEl.dataset.act;
         if (act === "prev") stepDate(-1);
         else if (act === "next") stepDate(1);
-        else if (act === "openDatePick") { if (datePick.showPicker) datePick.showPicker(); else datePick.click(); }
+        else if (act === "openDatePick") {
+          const isOpen = calPop.classList.contains("open");
+          if (isOpen) { calPop.classList.remove("open"); }
+          else {
+            calViewYear = anchorDate.getFullYear();
+            calViewMonth = anchorDate.getMonth();
+            renderCalendarPopover();
+            calPop.classList.add("open");
+          }
+        }
         else if (act === "switchToAdvance") {
           depthMode = "advance";
           try { localStorage.setItem("dailo.avDepth", "advance"); } catch (_) { }
@@ -2691,12 +2790,92 @@
         }
       });
 
-      datePick.addEventListener("change", () => {
-        if (!datePick.value) return;
-        const [y, m, d] = datePick.value.split("-").map(Number);
-        anchorDate = new Date(y, m - 1, d);
-        if (range === "all") range = "today";
-        render(true);
+      const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      function renderCalendarPopover() {
+        if (!calPop) return;
+        const st = effectiveState();
+        const hist = getHistoryMap(st);
+        const today = startOfDay(new Date());
+        const firstDay = new Date(calViewYear, calViewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday start
+        const gridStart = addDays(firstDay, -startOffset);
+        const selKey = dayKey(anchorDate);
+        const todayKey = dayKey(today);
+
+        let cellsHtml = "";
+        for (let i = 0; i < 42; i++) {
+          const d = addDays(gridStart, i);
+          const dk = dayKey(d);
+          const inMonth = d.getMonth() === calViewMonth;
+          const isFuture = d > today;
+          const hasFocus = !isFuture && (hist[dk]?.sec || 0) > 0;
+          const cls = [
+            "av-cal-day",
+            !inMonth ? "is-other" : "",
+            isFuture ? "is-future" : "",
+            dk === todayKey ? "is-today" : "",
+            dk === selKey ? "is-sel" : "",
+            hasFocus ? "has-focus" : ""
+          ].filter(Boolean).join(" ");
+          cellsHtml += `<button type="button" class="${cls}" data-cal-day="${esc(dk)}" title="${hasFocus ? fmtDur(hist[dk].sec) : dk}">${d.getDate()}</button>`;
+        }
+
+        const nextMonthFirst = new Date(calViewYear, calViewMonth + 1, 1);
+        const disableNext = nextMonthFirst > today;
+
+        calPop.innerHTML = `
+          <div class="av-cal-hd">
+            <span class="av-cal-m">${MONTHS_LONG[calViewMonth]} ${calViewYear}</span>
+            <div class="av-cal-nav">
+              <button type="button" class="av-icon-btn" data-cal-nav="-1" title="Previous month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="av-icon-btn" data-cal-nav="1" ${disableNext ? "disabled" : ""} title="Next month">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="av-cal-wk"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="av-cal-grid">${cellsHtml}</div>
+          <div class="av-cal-foot">
+            <button type="button" class="av-cal-qbtn" data-cal-quick="-1">Yesterday</button>
+            <button type="button" class="av-cal-qbtn" data-cal-quick="0">Today</button>
+          </div>
+        `;
+      }
+
+      calPop?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const navBtn = e.target.closest("[data-cal-nav]");
+        if (navBtn) {
+          const delta = Number(navBtn.dataset.calNav);
+          const nxt = new Date(calViewYear, calViewMonth + delta, 1);
+          calViewYear = nxt.getFullYear();
+          calViewMonth = nxt.getMonth();
+          renderCalendarPopover();
+          return;
+        }
+        const dayBtn = e.target.closest("[data-cal-day]");
+        if (dayBtn && dayBtn.dataset.calDay) {
+          anchorDate = parseDayKey(dayBtn.dataset.calDay);
+          if (range === "all") range = "today";
+          calPop.classList.remove("open");
+          render(true);
+          return;
+        }
+        const qBtn = e.target.closest("[data-cal-quick]");
+        if (qBtn) {
+          const offset = Number(qBtn.dataset.calQuick);
+          anchorDate = addDays(startOfDay(new Date()), offset);
+          if (range === "all") range = "today";
+          calPop.classList.remove("open");
+          render(true);
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (calPop && calPop.classList.contains("open") && !e.target.closest(".av-date-wrap")) {
+          calPop.classList.remove("open");
+        }
       });
 
       sessionSel.addEventListener("change", () => { sessionFilter = sessionSel.value; render(true); });
@@ -2741,6 +2920,7 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
+        calPop?.classList.remove("open");
         manualBg.classList.remove("open");
         confirmBg.classList.remove("open");
       });
@@ -2759,11 +2939,12 @@
         playEntrance() { },
         stepDate,
         closeConfirm() {
+          calPop?.classList.remove("open");
           confirmBg.classList.remove("open");
           manualBg.classList.remove("open");
         },
         isConfirmOpen() {
-          return confirmBg.classList.contains("open") || manualBg.classList.contains("open");
+          return (calPop?.classList.contains("open")) || confirmBg.classList.contains("open") || manualBg.classList.contains("open");
         }
       };
     }

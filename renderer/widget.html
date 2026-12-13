@@ -1895,8 +1895,8 @@ $("#tmDelete").addEventListener("click", () => {
   if (i >= 0) api.cmd("delSub", i);
 });
 
-const STYLES = ["dots", "flip", "text", "seg", "mono", "ticks"];
-const STYLENAME = { dots:"Dot matrix", flip:"Flip clock", text:"Type", seg:"LCD", mono:"Chrono", ticks:"Progress" };
+const STYLES = ["dots", "flip", "text", "seg", "ticks"];
+const STYLENAME = { dots:"Dot matrix", flip:"Flip clock", text:"Type", seg:"LCD", ticks:"Progress" };
 let toastT = 0;
 function toast(msg){
   const t = $("#toast");

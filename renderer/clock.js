@@ -41,32 +41,7 @@ window.DailoClock = (function () {
   function build(host, style) {
     host.innerHTML = "";
     host.className = "matrix style-" + style;
-    const ctx = { style, host, digits: [], prev: ["", "", "", ""], colon: null, ringArc: null, ringTime: null, monoLeft: null, monoRight: null, monoUnitL: null, monoUnitR: null };
-
-    if (style === "mono") {
-      const capL = el("div", "mono-cap");
-      const valL = el("span", "mono-val", "25");
-      const unitL = el("span", "mono-unit", "MIN");
-      capL.appendChild(valL); capL.appendChild(unitL);
-
-      const c = el("div", "colon mono-colon");
-      c.innerHTML = "<i></i><i></i>";
-
-      const capR = el("div", "mono-cap");
-      const valR = el("span", "mono-val", "00");
-      const unitR = el("span", "mono-unit", "SEC");
-      capR.appendChild(valR); capR.appendChild(unitR);
-
-      host.appendChild(capL);
-      host.appendChild(c);
-      host.appendChild(capR);
-      ctx.monoLeft = valL;
-      ctx.monoRight = valR;
-      ctx.monoUnitL = unitL;
-      ctx.monoUnitR = unitR;
-      ctx.colon = c;
-      return ctx;
-    }
+    const ctx = { style, host, digits: [], prev: ["", "", "", ""], colon: null };
 
     if (style === "ticks") {
       const card = el("div", "ticks-card");
@@ -237,14 +212,6 @@ window.DailoClock = (function () {
       const ss = sec % 60;
       str = String(mm).padStart(2, "0") + String(ss).padStart(2, "0");
       ctx.host.setAttribute("data-unit", "ms");
-    }
-    if (ctx.style === "mono") {
-      ctx.monoLeft.textContent = str.slice(0, 2);
-      ctx.monoRight.textContent = str.slice(2, 4);
-      ctx.monoUnitL.textContent = isHm ? "HR" : "MIN";
-      ctx.monoUnitR.textContent = isHm ? "MIN" : "SEC";
-      if (ctx.colon) ctx.colon.classList.toggle("run", !!running);
-      return;
     }
     if (ctx.style === "ticks") {
       const doneFrac = totalSec > 0 ? Math.max(0, Math.min(1, 1 - (sec / totalSec))) : ((sec % 3600) / 3600);

@@ -455,6 +455,18 @@
                 </button>
               </div>
 
+              <div class="set-nav-grp">
+                <div class="set-nav-k">DOCUMENTATION</div>
+                <button type="button" class="set-nav-btn" data-sec="doc-stats">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h5"/></svg>
+                  <span>Stats &amp; Logic Guide</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="doc-features">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span>Features &amp; Workflow</span>
+                </button>
+              </div>
+
               <div class="set-sidebar-foot">Dailo · Open source</div>
             </aside>
 
@@ -529,7 +541,7 @@
               </div>
 
               <!-- Section 2: Appearance -->
-              <div class="set-section" data-sec="appearance" data-tags="appearance clock face dots flip text lcd chrono progress ticks theme background black aurora gradient ascii shader">
+              <div class="set-section" data-sec="appearance" data-tags="appearance clock face dots flip text lcd progress ticks theme background black aurora gradient ascii shader">
                 <div class="set-sec-title">Appearance</div>
                 <div class="set-sec-sub">Switch clock face instrumentation and optional ambient background styles.</div>
 
@@ -538,7 +550,7 @@
                   <div class="set-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
                     <span>Timer typography &amp; readout</span>
                     <span class="csrow" id="setCsRow" style="max-width:100%;">
-                      <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ticks">Progress</button>
+                      <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="ticks">Progress</button>
                     </span>
                   </div>
                 </div>
@@ -794,6 +806,136 @@
                       <button class="set-btn" id="btnRestoreBackup" type="button" title="Restore newest safety backup">Recover</button>
                       <button class="set-btn" id="btnCopyDiag" type="button" title="Copy sanitized diagnostic log JSON">Diagnostics</button>
                     </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 9: Guide Page 1 — Stats & Logic Reference -->
+              <div class="set-section" data-sec="doc-stats" data-tags="guide documentation stats logic reset midnight streak grace sleep disconnect threshold calculation formulas history logs">
+                <div class="set-sec-title">Stats &amp; Logic Guide</div>
+                <div class="set-sec-sub">How every metric is computed, minimum logging thresholds, midnight resets, and sleep protection.</div>
+
+                <div class="set-group-k">TELEMETRY &amp; RETENTION RULES</div>
+                <div class="doc-grid">
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Daily Focus Hours &amp; Midnight Rollover</span>
+                      <span class="doc-tag ok">Exact Second Credit</span>
+                    </div>
+                    <div class="doc-v">Every elapsed second during Pomodoro Focus, Countdown, or Freeform Tracking is credited live to today’s local date key (<code>YYYY-M-D</code>), active workspace, subject, pinned task item, mode, and 2-hour clock bucket.</div>
+                    <div class="doc-rule">
+                      <span><strong>Daily counter reset:</strong> Midnight (<code>00:00</code> local) resets <code>sessionsToday</code> to <code>0</code></span>
+                      <span><strong>Historical archive:</strong> Never auto-deleted (manual Reset only)</span>
+                    </div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Session Logs &amp; Minimum Duration Thresholds</span>
+                      <span class="doc-tag">Anti-Noise Filter</span>
+                    </div>
+                    <div class="doc-v">Completed focus blocks log as long as they ran at least <code>15s</code> (for quick tests/micro blocks). Incomplete, reset, or switched blocks are saved only if at least <code>60s</code> elapsed, filtering out accidental taps.</div>
+                    <div class="doc-rule">
+                      <span><strong>Rolling capacity:</strong> Latest <code>2,000</code> session entries retained</span>
+                      <span><strong>Ratings:</strong> <code>Deep</code>, <code>Good</code>, <code>Drift</code> (nullable anytime)</span>
+                    </div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Streak Counter &amp; 1-Day Grace Rule</span>
+                      <span class="doc-tag">Habit Shield</span>
+                    </div>
+                    <div class="doc-v">A day qualifies for your streak when you log <code>&ge; 1 completed block</code> OR at least <code>20 minutes</code> of total focus. Missing 1 single rest day preserves your streak (<code>diff &le; 2</code> days); missing 2 consecutive days resets the active streak to <code>0</code> while keeping your all-time <code>Best Streak</code> intact.</div>
+                    <div class="doc-rule">
+                      <span><strong>Recalculation:</strong> Scoped dynamically per active workspace or All Workspaces</span>
+                    </div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Sleep, Hibernate &amp; Disconnect Guard</span>
+                      <span class="doc-tag warn">Zero Phantom Hours</span>
+                    </div>
+                    <div class="doc-v">When your laptop sleeps, hibernates, or suspends via OS <code>powerMonitor</code>, any running timer auto-pauses cleanly. If an unannounced tick jump exceeds <code>20s</code> in Tracking mode (or <code>&gt; 90s</code> in Pomodoro/Countdown), Dailo pauses rather than logging idle sleep time as focus hours.</div>
+                    <div class="doc-rule">
+                      <span><strong>Persistence:</strong> Atomic save + rotating <code>.bak</code> self-healing recovery</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="set-group-k">ADVANCE ANALYTICS FORMULAS</div>
+                <div class="doc-grid">
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Focus Trajectory &amp; Comparison Curves</span>
+                      <span class="doc-tag">Window Comparison</span>
+                    </div>
+                    <div class="doc-v"><code>7D</code>, <code>14D</code>, and <code>30D</code> plot cumulative focus hours across the selected window ending on your chosen Calendar date against the exact equal-length prior window. <code>12W</code> plots weekly totals vs your 4-week rolling average; <code>Mon–Sun</code> compares weekday averages to your daily goal; <code>Hourly</code> contrasts productive volume vs drift/pauses.</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Focus Intelligence (Rhythm · Endurance · Weaknesses)</span>
+                      <span class="doc-tag">Cognitive Diagnostics</span>
+                    </div>
+                    <div class="doc-v"><strong>Rhythm</strong> identifies your highest-output 2-hour circadian window, typical block length, and completion rate. <strong>Endurance</strong> computes unbroken blocks (<code>0 pauses</code>) and Goal Met days. <strong>Weaknesses</strong> surfaces your highest-friction 2-hour drift window, estimation ratio (<code>actual / estSec</code>), and subjects idle for <code>3+</code> days.</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">24H Timeline &amp; Session Merging</span>
+                      <span class="doc-tag">Chronological Rail</span>
+                    </div>
+                    <div class="doc-v">Plots every block across <code>00:00 – 24:00</code> for the inspected day. Rapid back-to-back sprints on the same subject within 4 minutes merge visually on the rail while keeping individual audit rows clickable in the session list below.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 10: Guide Page 2 — Features & Workflow -->
+              <div class="set-section" data-sec="doc-features" data-tags="guide documentation features pomodoro countdown tracking loop tasks estimates obsidian widget quick note hotkeys shortcuts themes">
+                <div class="set-sec-title">Features &amp; Workflow Guide</div>
+                <div class="set-sec-sub">Practical reference for timer modes, task estimation tags, calendar slicing, and local ecosystem integrations.</div>
+
+                <div class="doc-grid">
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Focus Modes &amp; Continuous Deep Flow</span>
+                      <span class="doc-tag ok">Core Engine</span>
+                    </div>
+                    <div class="doc-v">Use <strong>Pomodoro</strong> for structured Focus + Short/Long Break rounds, <strong>Countdown</strong> for fixed single sprints, or <strong>Tracking / Loop</strong> for open-ended flow that counts up and banks earned break time at a <code>5:1</code> ratio (capped at <code>60m</code>).</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Smart Task Input &amp; Estimation Calibration</span>
+                      <span class="doc-tag">Inline Syntax</span>
+                    </div>
+                    <div class="doc-v">Append estimates right inside a task name: <code>Problems ~2</code> sets 2 Pomodoro rounds, <code>RFC Draft ~45m</code> sets 45 min, or <code>Architecture ~1.5h</code> sets 90 min. Pin any task with its circle target so Analytics attributes focus to that exact item.</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Custom Date Calendar &amp; Offline Manual Logging</span>
+                      <span class="doc-tag">Historical Audit</span>
+                    </div>
+                    <div class="doc-v">Click the Calendar date pill in Analytics to inspect any historical date (days with logged hours show a green indicator dot) across <code>Today</code>, <code>7 Days</code>, or <code>30 Days</code>. Use <code>+ Log</code> to record whiteboard or offline reading sessions into both history and daily Markdown.</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Milestones &amp; Multi-Deadline Pace Engine</span>
+                      <span class="doc-tag">Required h/d</span>
+                    </div>
+                    <div class="doc-v">Create exam or launch milestones in <strong>Goals &amp; Milestones</strong> with an optional hour budget. Dailo tracks only hours logged from each milestone’s creation date onward so older history never inflates deadline progress.</div>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-item-hd">
+                      <span class="doc-k">Obsidian Sync, Hermes Data &amp; Ambient Backdrops</span>
+                      <span class="doc-tag">Local-First</span>
+                    </div>
+                    <div class="doc-v">100% offline JSON state + optional Obsidian daily Markdown notes and Hermes JSON feeds (accessible anytime via <strong>Data &amp; Backups → Open folder</strong>). Experimental <strong>Aurora</strong> and <strong>ASCII</strong> canvas themes remain optional and instantly reversible back to Obsidian Black.</div>
                   </div>
                 </div>
               </div>
@@ -3187,8 +3329,9 @@
         items.push(
           { sec: "Timer", title: s.running ? "Pause Timer" : "Start Timer", tag: "Space", run: () => api.cmd("toggle") },
           { sec: "Timer", title: "Extend Unbroken Focus (+5m Flow)", tag: "Flow", run: () => api.cmd("extendFlow", 5) },
-          { sec: "Timer", title: "Clock Face: Chrono Split", tag: "Clock", run: () => api.cmd("setClockStyle", "mono") },
           { sec: "Timer", title: "Clock Face: Progress Bar", tag: "Clock", run: () => api.cmd("setClockStyle", "ticks") },
+          { sec: "Documentation", title: "Guide: Stats, Logic & Reset Rules", tag: "Docs", run: () => { switchDashTab("settings"); if (typeof switchSetSection === "function") switchSetSection("doc-stats"); } },
+          { sec: "Documentation", title: "Guide: Features & Workflows", tag: "Docs", run: () => { switchDashTab("settings"); if (typeof switchSetSection === "function") switchSetSection("doc-features"); } },
           { sec: "Timer", title: "Reset Timer", tag: "R", run: () => api.cmd("reset") },
           { sec: "Timer", title: "Skip / End Current Phase", tag: "Next", run: () => api.cmd("nextPhase") },
           { sec: "Timer", title: s.mode === "tracking" ? "Return to Pomodoro Intervals" : "Toggle Continuous Loop ∞", tag: "Loop", run: () => api.cmd("toggleLoopFocus") },
@@ -3590,7 +3733,7 @@
       $("#addSub").addEventListener("keydown", e => {
         if (e.key === "Enter" && e.target.value.trim()) { api.cmd("addSub", e.target.value.trim()); e.target.value = ""; }
       });
-      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ticks"];
+      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "ticks"];
       document.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cmdkOverlay").classList.contains("open") ? closeCmdK() : openCmdK(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key === "1") { e.preventDefault(); switchDashTab("focus"); return; }
