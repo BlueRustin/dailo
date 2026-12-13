@@ -50,61 +50,108 @@ function distToSegment(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - (x1 + t * vx), py - (y1 + t * vy));
 }
 
+function sdPointyHex(px, py, r) {
+  const kx = -0.866025404;
+  const ky = 0.5;
+  const kz = 0.577350269;
+  let ax = Math.abs(px);
+  let ay = Math.abs(py);
+  // Rotate 90deg -> pointy-top/bottom regular hexagon (vertical sides on left/right)
+  let x = ay, y = ax;
+  const dot = 2 * Math.min(kx * x + ky * y, 0);
+  x -= dot * kx;
+  y -= dot * ky;
+  x -= Math.max(-kz * r, Math.min(kz * r, x));
+  y -= r;
+  return Math.hypot(x, y) * Math.sign(y);
+}
+
+function sdTri(px, py, ax, ay, bx, by, cx, cy) {
+  const e0x = bx - ax, e0y = by - ay, v0x = px - ax, v0y = py - ay;
+  const e1x = cx - bx, e1y = cy - by, v1x = px - bx, v1y = py - by;
+  const e2x = ax - cx, e2y = ay - cy, v2x = px - cx, v2y = py - cy;
+  const pq0x = v0x - e0x * Math.max(0, Math.min(1, (v0x * e0x + v0y * e0y) / (e0x * e0x + e0y * e0y)));
+  const pq0y = v0y - e0y * Math.max(0, Math.min(1, (v0x * e0x + v0y * e0y) / (e0x * e0x + e0y * e0y)));
+  const pq1x = v1x - e1x * Math.max(0, Math.min(1, (v1x * e1x + v1y * e1y) / (e1x * e1x + e1y * e1y)));
+  const pq1y = v1y - e1y * Math.max(0, Math.min(1, (v1x * e1x + v1y * e1y) / (e1x * e1x + e1y * e1y)));
+  const pq2x = v2x - e2x * Math.max(0, Math.min(1, (v2x * e2x + v2y * e2y) / (e2x * e2x + e2y * e2y)));
+  const pq2y = v2y - e2y * Math.max(0, Math.min(1, (v2x * e2x + v2y * e2y) / (e2x * e2x + e2y * e2y)));
+  const s = Math.sign(e0x * e2y - e0y * e2x);
+  const d0x = pq0x * pq0x + pq0y * pq0y, d0y = s * (v0x * e0y - v0y * e0x);
+  const d1x = pq1x * pq1x + pq1y * pq1y, d1y = s * (v1x * e1y - v1y * e1x);
+  const d2x = pq2x * pq2x + pq2y * pq2y, d2y = s * (v2x * e2y - v2y * e2x);
+  const mx = Math.min(d0x, d1x, d2x);
+  const my = Math.min(d0y, d1y, d2y);
+  return -Math.sqrt(mx) * Math.sign(my);
+}
+
+function sdRoundedParallelogram(dx, dy, size) {
+  const u = dx + size * 0.135;
+  const v = (dy - 0.56 * dx) - size * 0.005;
+  const hw = size * 0.102;
+  const hh = size * 0.088;
+  const cr = size * 0.024;
+  const qx = Math.abs(u) - (hw - cr);
+  const qy = Math.abs(v) - (hh - cr);
+  const body = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - cr;
+
+  // Connected sharp downward tail fused seamlessly into the lower-right vertex of the cutout
+  const tail = sdTri(
+    dx, dy,
+    -size * 0.085, size * 0.015,
+    -size * 0.033, size * 0.005,
+    -size * 0.033, size * 0.142
+  );
+  return Math.min(body, tail);
+}
+
 function renderDailoIconRgba(size) {
   const buf = Buffer.alloc(size * size * 4);
   const half = size / 2;
-  const rad = size * 0.22;
-  const margin = size * 0.04;
+  const rad = size * 0.23;
+  const margin = size * 0.035;
   const boxHalf = half - margin;
-  const ringR = size * 0.285;
-  const strokeW = Math.max(1.3, size * 0.068);
+  const hexR = size * 0.255;
+  const hexRound = size * 0.068;
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const px = x + 0.5;
       const py = y + 0.5;
+      const dx = px - half;
+      const dy = py - half;
 
-      // Signed distance to rounded rect background
-      const qx = Math.abs(px - half) - (boxHalf - rad);
-      const qy = Math.abs(py - half) - (boxHalf - rad);
+      // Signed distance to rounded squircle card background
+      const qx = Math.abs(dx) - (boxHalf - rad);
+      const qy = Math.abs(dy) - (boxHalf - rad);
       const sdf = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad;
       const bgAlpha = Math.max(0, Math.min(1, 0.5 - sdf));
       if (bgAlpha <= 0) continue;
 
-      // Subtle dark obsidian card surface (#111319 -> #191d26 vertical gradient)
+      // Rich matte obsidian dark squircle (#111215 -> #18191D)
       const tGrad = y / size;
-      const baseR = Math.round(18 + 6 * tGrad);
-      const baseG = Math.round(20 + 6 * tGrad);
-      const baseB = Math.round(26 + 8 * tGrad);
-      blendPixel(buf, size, x, y, baseR, baseG, baseB, bgAlpha);
+      blendPixel(buf, size, x, y, Math.round(16 + 7 * tGrad), Math.round(17 + 7 * tGrad), Math.round(20 + 8 * tGrad), bgAlpha);
 
-      // Hairline border inside rounded square
-      const borderA = Math.max(0, Math.min(1, 1 - Math.abs(sdf + 0.6))) * 0.28 * bgAlpha;
+      // Hairline bevel border
+      const borderA = Math.max(0, Math.min(1, 1 - Math.abs(sdf + 0.65))) * 0.22 * bgAlpha;
       if (borderA > 0) blendPixel(buf, size, x, y, 255, 255, 255, borderA);
 
-      // Clock ring + active focus arc (matching rail .logo SVG mark)
-      const dx = px - half;
-      const dy = py - half;
-      const dCircle = Math.abs(Math.hypot(dx, dy) - ringR);
-      const ringA = Math.max(0, Math.min(1, strokeW * 0.5 + 0.5 - dCircle));
-      if (ringA > 0) {
-        const angle = Math.atan2(dy, dx); // -PI/2 is 12 o'clock, 0 is 3 o'clock
-        const isActiveArc = angle >= -Math.PI / 2 && angle <= 0.08;
-        if (isActiveArc) {
-          blendPixel(buf, size, x, y, 96, 165, 250, ringA); // #60A5FA crisp accent arc
-        } else {
-          blendPixel(buf, size, x, y, 226, 232, 240, ringA * 0.34);
-        }
-      }
+      // Isometric rounded cube hexagon mark + left-facet dark cutout
+      const dHex = sdPointyHex(dx, dy, hexR) - hexRound;
+      const hexA = Math.max(0, Math.min(1, 0.5 - dHex));
+      if (hexA > 0) {
+        const nx = Math.max(-1, Math.min(1, dx / (hexR + hexRound)));
+        const ny = Math.max(-1, Math.min(1, dy / (hexR + hexRound)));
+        // Pearlescent pastel isometric lighting: cream top-left -> ice blue top-right -> warm blush bottom
+        const rCol = Math.round(Math.max(0, Math.min(255, 245 - nx * 28 + ny * 10)));
+        const gCol = Math.round(Math.max(0, Math.min(255, 236 - nx * 4 - ny * 8)));
+        const bCol = Math.round(Math.max(0, Math.min(255, 248 + nx * 12 - ny * 6)));
 
-      // Clock hands: center -> 12 o'clock and center -> ~4:30
-      const dHand1 = distToSegment(px, py, half, half, half, half - size * 0.145);
-      const dHand2 = distToSegment(px, py, half, half, half + size * 0.10, half + size * 0.065);
-      const handA = Math.max(
-        Math.max(0, Math.min(1, strokeW * 0.44 + 0.45 - dHand1)),
-        Math.max(0, Math.min(1, strokeW * 0.44 + 0.45 - dHand2))
-      );
-      if (handA > 0) blendPixel(buf, size, x, y, 244, 246, 250, handA);
+        const dCut = sdRoundedParallelogram(dx, dy, size);
+        const cutMask = Math.max(0, Math.min(1, 0.5 + dCut)); // 0 inside cutout, 1 on cube face
+        const finalA = hexA * cutMask * bgAlpha;
+        if (finalA > 0) blendPixel(buf, size, x, y, rCol, gCol, bCol, finalA);
+      }
     }
   }
   return buf;

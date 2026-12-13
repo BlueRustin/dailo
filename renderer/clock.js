@@ -1,4 +1,4 @@
-/* Dailo clock engine — six faces: dots | flip | text | seg | mono | ring
+/* Dailo clock engine — nine faces: dots | flip | text | seg | mono | ring | split | meter | ticks
    Shared by widget and dashboard. Pure DOM, theme-aware via CSS vars. */
 window.DailoClock = (function () {
   "use strict";
@@ -95,6 +95,92 @@ window.DailoClock = (function () {
       return ctx;
     }
 
+    if (style === "split") {
+      const card = el("div", "split-clock");
+      const left = el("div", "split-left");
+      const lbl = el("span", "split-lbl", "Timer");
+      const tm = el("div", "split-time", "25:00");
+      const pill = el("span", "split-pill", "Ready");
+      left.appendChild(lbl); left.appendChild(tm); left.appendChild(pill);
+
+      const right = el("div", "split-right");
+      const svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("viewBox", "0 0 80 80");
+      svg.setAttribute("class", "split-svg");
+      const trk = document.createElementNS(SVGNS, "circle");
+      trk.setAttribute("cx", "40"); trk.setAttribute("cy", "40"); trk.setAttribute("r", "31");
+      trk.setAttribute("class", "split-track");
+      const arc = document.createElementNS(SVGNS, "circle");
+      arc.setAttribute("cx", "40"); arc.setAttribute("cy", "40"); arc.setAttribute("r", "31");
+      arc.setAttribute("class", "split-arc");
+      const circ = 2 * Math.PI * 31;
+      arc.style.strokeDasharray = circ.toFixed(2);
+      arc.style.strokeDashoffset = "0";
+      svg.appendChild(trk); svg.appendChild(arc);
+
+      const glyph = el("div", "split-glyph");
+      glyph.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg>`;
+      right.appendChild(svg);
+      right.appendChild(glyph);
+      card.appendChild(left);
+      card.appendChild(right);
+      host.appendChild(card);
+
+      ctx.splitTime = tm;
+      ctx.splitPill = pill;
+      ctx.splitArc = arc;
+      ctx.splitCirc = circ;
+      ctx.splitGlyph = glyph;
+      return ctx;
+    }
+
+    if (style === "meter") {
+      const card = el("div", "meter-clock");
+      const top = el("div", "meter-top");
+      const pctWrap = el("div", "meter-pct-wrap");
+      pctWrap.innerHTML = `<span class="meter-bolt">⚡</span><span class="meter-pct">100%</span>`;
+      const tm = el("div", "meter-rem", "25:00 left");
+      top.appendChild(pctWrap); top.appendChild(tm);
+
+      const scale = el("div", "meter-scale");
+      scale.innerHTML = `<span>0</span><span>50</span><span>100</span>`;
+      const bar = el("div", "meter-bar");
+      const fill = el("div", "meter-fill");
+      bar.appendChild(fill);
+      card.appendChild(top); card.appendChild(scale); card.appendChild(bar);
+      host.appendChild(card);
+
+      ctx.meterPct = pctWrap.querySelector(".meter-pct");
+      ctx.meterRem = tm;
+      ctx.meterFill = fill;
+      return ctx;
+    }
+
+    if (style === "ticks") {
+      const card = el("div", "ticks-clock");
+      const top = el("div", "ticks-top");
+      const tm = el("span", "ticks-time", "25:00");
+      const pill = el("span", "ticks-pill", "100%");
+      const sub = el("span", "ticks-sub", "remaining");
+      top.appendChild(tm); top.appendChild(pill); top.appendChild(sub);
+
+      const row = el("div", "ticks-bars");
+      const bars = [];
+      for (let i = 0; i < 24; i++) {
+        const b = el("span", "tick-seg");
+        row.appendChild(b);
+        bars.push(b);
+      }
+      card.appendChild(top); card.appendChild(row);
+      host.appendChild(card);
+
+      ctx.ticksTime = tm;
+      ctx.ticksPill = pill;
+      ctx.ticksSub = sub;
+      ctx.tickBars = bars;
+      return ctx;
+    }
+
     for (let i = 0; i < 4; i++) {
       if (i === 2) {
         if (style === "text") {
@@ -187,6 +273,37 @@ window.DailoClock = (function () {
       const frac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : 1;
       const offset = ctx.ringCirc * (1 - frac);
       ctx.ringArc.style.strokeDashoffset = offset.toFixed(2);
+      return;
+    }
+    if (ctx.style === "split") {
+      ctx.splitTime.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
+      ctx.splitPill.textContent = running ? "Running" : (isNeg ? "Overtime" : "Paused");
+      ctx.host.classList.toggle("run", !!running);
+      const frac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : 1;
+      ctx.splitArc.style.strokeDashoffset = (ctx.splitCirc * (1 - frac)).toFixed(2);
+      ctx.splitGlyph.innerHTML = running
+        ? `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8.5 5.5v13l10-6.5z"/></svg>`;
+      return;
+    }
+    if (ctx.style === "meter") {
+      const doneFrac = totalSec > 0 ? Math.max(0, Math.min(1, 1 - (sec / totalSec))) : ((sec % 3600) / 3600);
+      const pct = totalSec > 0 ? Math.round(doneFrac * 100) : Math.min(100, Math.round((sec / 3600) * 100));
+      ctx.meterPct.textContent = `${pct}%`;
+      ctx.meterRem.textContent = `${str.slice(0, 2)}:${str.slice(2, 4)} ${totalSec > 0 ? "left" : ""}`.trim();
+      ctx.meterFill.style.width = `${Math.max(4, pct)}%`;
+      ctx.host.classList.toggle("run", !!running);
+      return;
+    }
+    if (ctx.style === "ticks") {
+      const remFrac = totalSec > 0 ? Math.max(0, Math.min(1, sec / totalSec)) : ((sec % 3600) / 3600);
+      const pct = Math.round(remFrac * 100);
+      ctx.ticksTime.textContent = str.slice(0, 2) + ":" + str.slice(2, 4);
+      ctx.ticksPill.textContent = `${pct}%`;
+      ctx.ticksSub.textContent = running ? "live" : (isNeg ? "overtime" : "paused");
+      const litCount = totalSec > 0 ? Math.round(remFrac * ctx.tickBars.length) : Math.max(1, Math.round(remFrac * ctx.tickBars.length));
+      ctx.tickBars.forEach((b, idx) => b.classList.toggle("on", idx < litCount));
+      ctx.host.classList.toggle("run", !!running);
       return;
     }
     const textTickEls = [];

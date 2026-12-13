@@ -99,4 +99,71 @@ svg.seg .sg.on{fill:var(--dot-on)}
   letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);
 }
 
-.matrix.overtime .td,.matrix.overtime .fd,.matrix.overtime .mono-val,.matrix.overtime .ring-time{color:#F59E0B}
+/* ---- split (Dual Capsule + Glowing Cyan Ring) ---- */
+.style-split{height:var(--th,86px);width:calc(var(--tw,70px) * 4.2 + 18px);max-width:100%}
+.split-clock{
+  width:100%;height:100%;border-radius:18px;
+  background:#090A0D;border:1.5px solid var(--tile-br);
+  display:grid;grid-template-columns:1fr calc(var(--th,86px) * .96);
+  align-items:center;padding:6px 6px 6px 14px;gap:10px;
+}
+.split-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0}
+.split-lbl{font-size:10px;font-weight:600;letter-spacing:.04em;color:#8D919D;line-height:1}
+.split-time{font-size:calc(var(--fs-flip,46px) * .76);font-weight:550;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#F8FAFC;line-height:1}
+.split-pill{
+  font-size:9.5px;font-weight:600;padding:2px 9px;border-radius:99px;
+  background:#222429;color:#D4D7DF;line-height:1.25;
+}
+.split-right{
+  width:100%;height:100%;border-radius:14px;background:#11364A;
+  position:relative;display:grid;place-items:center;overflow:hidden;
+}
+.split-svg{width:84%;height:84%;transform:rotate(-90deg)}
+.split-track{fill:none;stroke:rgba(34,211,238,.22);stroke-width:6.5}
+.split-arc{
+  fill:none;stroke:#22D3EE;stroke-width:6.5;stroke-linecap:round;
+  transition:stroke-dashoffset .45s cubic-bezier(.16,1,.3,1);
+}
+.style-split.run .split-arc{filter:drop-shadow(0 0 6px rgba(34,211,238,.55))}
+.split-glyph{position:absolute;inset:0;display:grid;place-items:center;color:#F8FAFC;pointer-events:none}
+
+/* ---- meter (Telemetry Linear Fill Bar) ---- */
+.style-meter{height:var(--th,86px);width:calc(var(--tw,70px) * 4.2 + 18px);max-width:100%}
+.meter-clock{
+  width:100%;height:100%;border-radius:18px;
+  background:#090A0D;border:1.5px solid var(--tile-br);
+  padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.meter-pct-wrap{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:600;color:#F8FAFC;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.meter-bolt{font-size:13px;color:#FF5328;line-height:1}
+.meter-rem{font-size:15px;font-weight:500;color:#EAEAE4;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.meter-scale{display:flex;justify-content:space-between;font-size:8.5px;font-weight:600;color:#7C808B;font-variant-numeric:tabular-nums}
+.meter-bar{
+  height:24px;width:100%;border-radius:6px;background:#D6D7DC;overflow:hidden;padding:0;
+}
+.meter-fill{
+  height:100%;background:#FF5328;border-radius:4px;
+  transition:width .35s cubic-bezier(.16,1,.3,1);
+}
+
+/* ---- ticks (Segmented Vertical Pulse Bar) ---- */
+.style-ticks{height:var(--th,86px);width:calc(var(--tw,70px) * 4.2 + 18px);max-width:100%}
+.ticks-clock{
+  width:100%;height:100%;border-radius:18px;
+  background:#090A0D;border:1.5px solid var(--tile-br);
+  padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+}
+.ticks-top{display:flex;align-items:center;gap:8px}
+.ticks-time{font-size:21px;font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#F6F7FA;line-height:1}
+.ticks-pill{
+  font-size:10px;font-weight:650;padding:2px 8px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.22);color:#E5E7EB;font-variant-numeric:tabular-nums;
+}
+.ticks-sub{margin-left:auto;font-size:10px;font-weight:500;color:#8E919B;text-transform:uppercase;letter-spacing:.05em}
+.ticks-bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2.5px;height:28px;align-items:stretch}
+.tick-seg{border-radius:2px;background:#2C2E35;transition:background .14s ease}
+.tick-seg.on{background:#F4F4F1}
+.style-ticks.run .tick-seg.on{background:var(--av-ice,#C7D7EE)}
+
+.matrix.overtime .td,.matrix.overtime .fd,.matrix.overtime .mono-val,.matrix.overtime .ring-time,.matrix.overtime .split-time,.matrix.overtime .ticks-time{color:#F59E0B}

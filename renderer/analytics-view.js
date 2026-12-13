@@ -696,148 +696,159 @@
       border: 1px solid rgba(199, 215, 238, 0.2);
     }
 
-    /* Trajectory Chart Stage + Dashed Goal Line */
-    .av-traj-stage {
-      margin-top: auto;
-      padding-top: 10px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+    /* Smooth Dual-Spline Area Trajectory Card (Image 1 Exact Twin) */
+    .av-traj-wrap {
+      margin-top: 10px;
       flex: 1 1 auto;
-      min-height: 150px;
-    }
-    .av-traj-plot {
-      position: relative;
-      height: 148px;
-      display: grid;
-      gap: 8px;
-      align-items: end;
-    }
-    .av-goal-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      border-top: 1px dashed rgba(199, 215, 238, 0.36);
-      pointer-events: none;
-      z-index: 2;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .av-goal-line span {
-      transform: translateY(-100%);
-      padding: 1px 6px 2px;
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--av-ice);
-      background: rgba(27, 28, 30, 0.88);
-      border-radius: 4px;
-    }
-    .av-traj-col {
-      height: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      cursor: pointer;
+      gap: 8px;
+      min-height: 170px;
+    }
+    .av-traj-canvas {
       position: relative;
+      flex: 1 1 auto;
+      min-height: 146px;
+      border-radius: 16px;
+      background-color: #111215;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      overflow: hidden;
+    }
+    .av-traj-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .av-traj-ypills {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
       z-index: 3;
     }
-    .av-traj-bar {
-      width: min(14px, 78%);
+    .av-traj-ypill {
+      padding: 2px 8px;
       border-radius: 99px;
-      background: #2F333E;
-      min-height: 6px;
-      transition: height 0.34s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, transform 0.14s ease;
-    }
-    .av-traj-bar.met { background: var(--av-ice); }
-    .av-traj-bar.peak { background: #FFFFFF; }
-    .av-traj-bar.empty { width: 7px; height: 7px !important; background: #262932; }
-    .av-traj-col:hover .av-traj-bar { transform: scaleY(1.04); filter: brightness(1.12); }
-
-    .av-hr-stack {
-      width: min(14px, 80%);
-      border-radius: 99px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column-reverse;
-      background: #262932;
-      min-height: 6px;
-      transition: transform 0.14s ease;
-    }
-    .av-traj-col:hover .av-hr-stack { transform: scaleY(1.04); }
-    .av-hr-seg.deep { background: var(--av-ice); }
-    .av-hr-seg.good { background: #64748B; }
-    .av-hr-seg.drift { background: #F59E0B; }
-    .av-hr-seg.other { background: #4B5563; }
-
-    .av-traj-axis {
-      display: grid;
-      gap: 8px;
-      margin-top: 8px;
+      background: rgba(29, 31, 37, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 10px;
-      font-weight: 500;
-      color: #8E919B;
-      text-align: center;
+      font-weight: 600;
+      color: #C4C7D2;
       font-variant-numeric: tabular-nums;
+      width: fit-content;
     }
-
-    /* Editorial Ice Blue Diagnostic Card */
-    .av-pat-verdict {
-      font-size: 28px;
-      font-weight: 430;
-      letter-spacing: -0.04em;
-      color: #101114;
-      margin-top: 8px;
-      line-height: 1.08;
-    }
-    .av-pat-lead {
-      font-size: 12px;
-      color: rgba(16, 17, 20, 0.72);
-      line-height: 1.45;
-      margin-top: 4px;
-    }
-    .av-pat-list {
-      margin-top: auto;
-      padding-top: 10px;
+    .av-traj-float {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      bottom: 12px;
       display: flex;
       flex-direction: column;
-    }
-    .av-pat-item {
-      display: flex;
-      align-items: baseline;
+      justify-content: center;
       gap: 10px;
-      padding: 7px 0;
-      border-top: 1px solid rgba(16, 17, 20, 0.11);
-      font-size: 11.5px;
-      line-height: 1.38;
-      color: #101114;
+      pointer-events: none;
+      z-index: 4;
     }
-    .av-pat-k {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(16, 17, 20, 0.65);
-      min-width: 78px;
-      flex: 0 0 auto;
+    .av-traj-callout {
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(34, 37, 45, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
-    .av-pat-foot {
-      margin-top: 4px;
-      padding-top: 9px;
+    .av-traj-callout small { font-size: 9px; font-weight: 600; color: #9DA1AE; letter-spacing: 0.03em; }
+    .av-traj-callout-v { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #F8FAFC; font-variant-numeric: tabular-nums; }
+    .av-traj-dot-cur { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
+    .av-traj-dot-cmp { width: 7px; height: 7px; border-radius: 50%; background: #E5E7EB; }
+    .av-traj-xpills {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      border-top: 1px solid rgba(16, 17, 20, 0.14);
-      font-size: 11px;
-      color: rgba(16, 17, 20, 0.72);
-      font-variant-numeric: tabular-nums;
-      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 4px;
     }
-    .av-pat-foot strong { color: #101114; font-weight: 650; }
+    .av-traj-xpill {
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #141519;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 10px;
+      font-weight: 550;
+      color: #9A9DA8;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .av-traj-xpill:hover, .av-traj-xpill.on { background: #262932; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.14); }
+
+    /* Focus Intelligence Ice Blue Card (Image 2 Exact Twin) */
+    .av-intel-seg {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .av-intel-tab {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(16, 17, 20, 0.5);
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+    .av-intel-tab:hover { color: rgba(16, 17, 20, 0.8); }
+    .av-intel-tab.on { color: #101114; font-weight: 700; }
+    .av-intel-hero {
+      font-size: 27px;
+      font-weight: 450;
+      letter-spacing: -0.035em;
+      color: #101114;
+      margin-top: 6px;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+    }
+    .av-intel-sub {
+      font-size: 11.5px;
+      color: rgba(16, 17, 20, 0.68);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .av-intel-wave {
+      margin-top: auto;
+      padding-top: 8px;
+      width: 100%;
+    }
+    .av-intel-wave svg { width: 100%; height: 82px; display: block; overflow: visible; }
+    .av-intel-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(16, 17, 20, 0.56);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .av-intel-foot {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(16, 17, 20, 0.13);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .av-intel-fcol { display: flex; flex-direction: column; gap: 2px; }
+    .av-intel-fk { font-size: 10.5px; color: rgba(16, 17, 20, 0.65); font-weight: 500; }
+    .av-intel-fv { font-size: 17px; font-weight: 550; color: #101114; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 
     /* Compact Precision Heatmap (~35% Smaller) + Goal Stepper */
     .av-stepper {
@@ -1291,6 +1302,7 @@
       let subjectFilter = null;
       let allocMode = "subjects"; // "subjects" | "tasks" | "est" | "modes"
       let advTelemetryMode = "14d"; // "7d" | "14d" | "30d" | "12w" | "weekday" | "hourly"
+      let intelMode = "rhythm"; // "rhythm" | "endurance" | "weakness"
       let consMode = "heatmap"; // "heatmap" | "apps"
       let logFilter = "all";
       let logSearch = "";
@@ -1336,6 +1348,7 @@
             <div class="av-ctrl-right">
               <select class="av-select" id="avSessionSel" title="Filter workspace"></select>
               <button class="av-pill-btn" data-act="openManual" id="avManualBtn" title="Log missed or offline focus session">+ Log</button>
+              <button class="av-pill-btn" data-act="openFolder" id="avFolderBtn" title="Open local analytics data & backup folder">Folder</button>
               <button class="av-pill-btn" data-act="export" title="Export analytics CSV">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
@@ -1879,100 +1892,113 @@
           : { twoHour: [], frictionWindow: null, frictionPauses: 0, frictionDriftSec: 0, idleSubjects: [] };
         const idleMap = new Map(patDiag.idleSubjects.map(s => [s.name, s.idleDays]));
 
-        // 1. Focus Trajectory Card (14d / 7d / 30d / 12w / weekday / hourly) + Dashed Goal Line
+        // Smooth Catmull-Rom cubic Bezier builder clamped cleanly to plot bounds
+        const buildSplinePath = (pts, closeToY = null) => {
+          if (!pts.length) return "";
+          if (pts.length === 1) {
+            const p = pts[0];
+            return closeToY !== null ? `M 0,${closeToY} L ${p.x},${p.y} L ${p.x},${closeToY} Z` : `M ${p.x},${p.y}`;
+          }
+          let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const p0 = pts[i === 0 ? 0 : i - 1];
+            const p1 = pts[i];
+            const p2 = pts[i + 1];
+            const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+            const c1x = p1.x + (p2.x - p0.x) / 6;
+            const c1y = Math.max(8, Math.min(closeToY || 140, p1.y + (p2.y - p0.y) / 6));
+            const c2x = p2.x - (p3.x - p1.x) / 6;
+            const c2y = Math.max(8, Math.min(closeToY || 140, p2.y - (p3.y - p1.y) / 6));
+            d += ` C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+          }
+          if (closeToY !== null) {
+            d += ` L ${pts[pts.length - 1].x.toFixed(1)},${closeToY} L ${pts[0].x.toFixed(1)},${closeToY} Z`;
+          }
+          return d;
+        };
+
+        // 1. Focus Trajectory Card (Image 1 Exact Twin — Dual Smooth Spline + Y/X Pills + Crosshair)
+        let seriesCur = [];
+        let seriesCmp = [];
+        let curLabel = "Current";
+        let cmpLabel = "Prior";
         let trajNum = `${(agg.sec / 3600).toFixed(1)}h`;
         let trajSub = m.deltaPct !== null ? `${m.deltaPct >= 0 ? "+" : ""}${m.deltaPct}% vs prior` : `${wsName} · ${agg.sessions || compCount} pomos`;
-        let trajChip = `Goal ${goalHours}h/d`;
-        let trajPlotHtml = "";
-        let trajAxisHtml = "";
-        let trajGoalHtml = "";
-        let trajCols = 14;
 
         if (advTelemetryMode === "hourly") {
-          const buckets = patDiag.twoHour.length ? patDiag.twoHour : Array.from({ length: 12 }, (_, idx) => ({ idx, h1: idx * 2, totalSec: (agg.hourly[idx * 2] || 0) + (agg.hourly[idx * 2 + 1] || 0), deepSec: 0, goodSec: 0, driftSec: 0, otherSec: (agg.hourly[idx * 2] || 0) + (agg.hourly[idx * 2 + 1] || 0) }));
-          const maxB = Math.max(1, ...buckets.map(b => b.totalSec));
+          curLabel = "Deep / Focus";
+          cmpLabel = "Drift / Pause";
           trajNum = m.primeWindow || "—";
-          trajSub = patDiag.frictionWindow ? `Drift / pauses peak: ${patDiag.frictionWindow}` : "2-hour quality distribution";
-          trajChip = "Deep · Good · Drift";
-          trajCols = 12;
-          trajPlotHtml = buckets.map(b => {
-            const hPct = b.totalSec > 0 ? Math.max(14, Math.round((b.totalSec / maxB) * 96)) : 0;
-            if (!hPct) return `<div class="av-traj-col" data-tip-main="${fmtHourShort(b.h1)} · 0m"><div class="av-traj-bar empty"></div></div>`;
-            const seg = (val, cls) => val > 0 ? `<i class="av-hr-seg ${cls}" style="flex:${val} 0 0"></i>` : "";
-            return `<div class="av-traj-col" data-tip-main="${fmtHourShort(b.h1)} · ${fmtDur(b.totalSec)}" data-tip-sub="Deep ${fmtDur(b.deepSec)} · Drift ${fmtDur(b.driftSec)} · ${b.pauseCount || 0}p"><div class="av-hr-stack" style="height:${hPct}%">${seg(b.deepSec, "deep")}${seg(b.goodSec, "good")}${seg(b.otherSec, "other")}${seg(b.driftSec, "drift")}</div></div>`;
-          }).join("");
-          trajAxisHtml = buckets.map((b, i) => `<span>${i % 2 === 0 ? fmtHourShort(b.h1) : ""}</span>`).join("");
+          trajSub = patDiag.frictionWindow ? `Drift peak: ${patDiag.frictionWindow}` : "2-hour circadian quality";
+          const bks = patDiag.twoHour.length ? patDiag.twoHour : Array.from({ length: 12 }, (_, idx) => ({ idx, h1: idx * 2, totalSec: (agg.hourly[idx * 2] || 0) + (agg.hourly[idx * 2 + 1] || 0), driftSec: 0, pauseCount: 0 }));
+          seriesCur = bks.map(b => ({ lbl: fmtHourShort(b.h1), val: b.totalSec, dk: "" }));
+          seriesCmp = bks.map(b => ({ val: (b.driftSec || 0) + (b.pauseCount || 0) * 900 }));
         } else if (advTelemetryMode === "weekday") {
-          const days = wbAll.days || [];
-          const peakSec = Math.max(0, ...days.map(x => x.avgSec));
-          const showGoal = peakSec >= dayGoalSec * 0.65;
-          const maxW = showGoal ? Math.max(dayGoalSec, peakSec) : Math.max(1, peakSec);
-          const goalBottom = Math.min(90, Math.max(12, Math.round((dayGoalSec / maxW) * 90)));
+          curLabel = "Weekday Avg";
+          cmpLabel = `${goalHours}h Goal`;
           trajNum = bestWd ? `${bestWd.full}` : "—";
-          trajSub = bestWd ? `Best weekday avg · ${fmtDur(bestWd.avgSec)}/day` : "Log more days to reveal weekly rhythm";
-          trajChip = `Goal ${goalHours}h/d`;
-          trajCols = 7;
-          trajGoalHtml = showGoal ? `<div class="av-goal-line" style="bottom:${goalBottom}%"><span>${goalHours}h goal</span></div>` : "";
-          trajPlotHtml = days.map(x => {
-            const h = x.avgSec > 0 ? Math.max(14, Math.round((x.avgSec / maxW) * 90)) : 0;
-            const met = x.avgSec >= dayGoalSec;
-            const isPeak = bestWd && x.idx === bestWd.idx && x.avgSec > 0;
-            return `<div class="av-traj-col" data-tip-main="${esc(x.full)} · Avg ${fmtDur(x.avgSec)}" data-tip-sub="${x.activeDays} active days">${h ? `<div class="av-traj-bar${isPeak ? " peak" : met ? " met" : ""}" style="height:${h}%"></div>` : `<div class="av-traj-bar empty"></div>`}</div>`;
-          }).join("");
-          trajAxisHtml = days.map(x => `<span>${x.short}</span>`).join("");
+          trajSub = bestWd ? `Best avg · ${fmtDur(bestWd.avgSec)}/day` : "Mon–Sun average profile";
+          const days = wbAll.days || [];
+          seriesCur = days.map(x => ({ lbl: x.short, val: x.avgSec, dk: "" }));
+          seriesCmp = days.map(() => ({ val: dayGoalSec }));
         } else if (advTelemetryMode === "12w") {
+          curLabel = "Weekly Focus";
+          cmpLabel = "4-Wk Moving Avg";
           const wkList = engine && engine.computeWeeklyTrend ? engine.computeWeeklyTrend(hist, 12, end) : [];
-          const wkGoalSec = dayGoalSec * 5;
           const wTotal = wkList.reduce((a, w) => a + w.totalSec, 0);
-          const pkVal = Math.max(0, ...wkList.map(w => w.totalSec));
-          const showGoal = pkVal >= wkGoalSec * 0.65;
-          const maxW = showGoal ? Math.max(wkGoalSec, pkVal) : Math.max(1, pkVal);
           trajNum = `${(wTotal / 3600).toFixed(1)}h`;
-          trajSub = `12-week rolling total · Peak ${fmtDur(pkVal)}`;
-          trajChip = `${Math.round(wkGoalSec / 3600)}h/wk pace`;
-          trajCols = Math.max(1, wkList.length);
-          const goalBottom = Math.min(90, Math.max(12, Math.round((wkGoalSec / maxW) * 90)));
-          trajGoalHtml = showGoal ? `<div class="av-goal-line" style="bottom:${goalBottom}%"><span>${Math.round(wkGoalSec / 3600)}h wk</span></div>` : "";
-          trajPlotHtml = wkList.map((w, i) => {
-            const h = w.totalSec > 0 ? Math.max(14, Math.round((w.totalSec / maxW) * 90)) : 0;
-            const met = w.totalSec >= wkGoalSec;
-            const isPeak = w.totalSec > 0 && w.totalSec === pkVal;
-            return `<div class="av-traj-col" data-jump="${esc(w.weekKey)}" data-tip-main="Wk ${esc(w.label)} · ${(w.totalSec / 3600).toFixed(1)}h" data-tip-sub="${w.activeDays} active days">${h ? `<div class="av-traj-bar${isPeak ? " peak" : met ? " met" : ""}" style="height:${h}%"></div>` : `<div class="av-traj-bar empty"></div>`}</div>`;
-          }).join("");
-          trajAxisHtml = wkList.map((w, i) => `<span>${i % 3 === 0 || i === wkList.length - 1 ? w.label : ""}</span>`).join("");
+          trajSub = `12-week macro trajectory`;
+          seriesCur = wkList.map(w => ({ lbl: w.label, val: w.totalSec, dk: w.weekKey }));
+          seriesCmp = wkList.map((_, i) => {
+            const win = wkList.slice(Math.max(0, i - 3), i + 1);
+            return { val: Math.round(win.reduce((a, z) => a + z.totalSec, 0) / win.length) };
+          });
         } else {
           const winDays = advTelemetryMode === "7d" ? 7 : advTelemetryMode === "30d" ? 30 : 14;
           const step = advTelemetryMode === "30d" ? 2 : 1;
           const bucketCount = advTelemetryMode === "30d" ? 15 : winDays;
-          const cols = [];
+          const curPts = [];
+          const cmpPts = [];
           let winTotal = 0;
           for (let i = bucketCount - 1; i >= 0; i--) {
             const d = addDays(end, -(i * step));
-            let sec = 0;
-            for (let k = 0; k < step; k++) sec += hist[dayKey(addDays(d, -k))]?.sec || 0;
+            const dPrev = addDays(d, -winDays);
+            let sec = 0, pSec = 0;
+            for (let k = 0; k < step; k++) {
+              sec += hist[dayKey(addDays(d, -k))]?.sec || 0;
+              pSec += hist[dayKey(addDays(dPrev, -k))]?.sec || 0;
+            }
             winTotal += sec;
-            cols.push({ d, sec, dk: dayKey(d), lbl: step === 1 && winDays <= 14 ? `${DAYS_SHORT[d.getDay()][0]}${d.getDate()}` : `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}` });
+            curPts.push({ lbl: step === 1 && winDays <= 7 ? DAYS_SHORT[d.getDay()] : `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`, val: sec, dk: dayKey(d) });
+            cmpPts.push({ val: pSec });
           }
-          const barGoalSec = dayGoalSec * step;
-          const pkVal = Math.max(0, ...cols.map(c => c.sec));
-          const showGoal = pkVal >= barGoalSec * 0.65;
-          const maxC = showGoal ? Math.max(barGoalSec, pkVal) : Math.max(1, pkVal);
-          const goalBottom = Math.min(90, Math.max(12, Math.round((barGoalSec / maxC) * 90)));
+          seriesCur = curPts;
+          seriesCmp = cmpPts;
           trajNum = `${(winTotal / 3600).toFixed(1)}h`;
-          trajSub = `${winDays}-day window · ${m.deltaPct !== null ? `${m.deltaPct >= 0 ? "+" : ""}${m.deltaPct}% vs prior` : "click bar to inspect"}`;
-          trajChip = step > 1 ? `${goalHours * step}h/2d target` : `${goalHours}h/d target`;
-          trajCols = cols.length;
-          trajGoalHtml = showGoal ? `<div class="av-goal-line" style="bottom:${goalBottom}%"><span>${goalHours * step}h goal</span></div>` : "";
-          trajPlotHtml = cols.map(c => {
-            const h = c.sec > 0 ? Math.max(14, Math.round((c.sec / maxC) * 90)) : 0;
-            const met = c.sec >= barGoalSec;
-            const isPeak = c.sec > 0 && c.sec === pkVal;
-            return `<div class="av-traj-col" data-jump="${esc(c.dk)}" data-tip-main="${esc(MONTHS_SHORT[c.d.getMonth()])} ${c.d.getDate()} · ${fmtDur(c.sec)}" data-tip-sub="${Math.round((c.sec / barGoalSec) * 100)}% of target · Click to jump">${h ? `<div class="av-traj-bar${isPeak ? " peak" : met ? " met" : ""}" style="height:${h}%"></div>` : `<div class="av-traj-bar empty"></div>`}</div>`;
-          }).join("");
-          trajAxisHtml = cols.map((c, i) => `<span>${cols.length <= 7 || i % 2 === 0 || i === cols.length - 1 ? esc(c.lbl) : ""}</span>`).join("");
+          trajSub = `${winDays}-day spline vs prior ${winDays}d`;
         }
 
-        // 2. Patterns & Weaknesses Card
+        const svgW = 540, svgH = 148, padL = 56, padR = 128, padT = 16, padB = 14;
+        const maxVal = Math.max(1800, ...seriesCur.map(p => p.val), ...seriesCmp.map(p => p.val));
+        const plotW = svgW - padL - padR;
+        const baseY = svgH - padB;
+        const mapCoords = (arr) => arr.map((p, i) => ({
+          x: padL + (arr.length <= 1 ? plotW / 2 : (i / (arr.length - 1)) * plotW),
+          y: Math.max(padT, baseY - (p.val / maxVal) * (baseY - padT))
+        }));
+        const cCoords = mapCoords(seriesCur);
+        const pCoords = mapCoords(seriesCmp);
+        const curLine = buildSplinePath(cCoords);
+        const curArea = buildSplinePath(cCoords, baseY);
+        const cmpLine = buildSplinePath(pCoords);
+        const activeIdx = Math.max(0, cCoords.length - 1);
+        const axPt = cCoords[activeIdx] || { x: padL, y: baseY };
+        const pxPt = pCoords[activeIdx] || { x: padL, y: baseY };
+        const yTicks = [maxVal, Math.round(maxVal * 0.66), Math.round(maxVal * 0.33), 0].map(v => v >= 3600 ? `${(v / 3600).toFixed(1)}h` : `${Math.round(v / 60)}m`);
+        const xStep = Math.max(1, Math.floor((seriesCur.length - 1) / 5));
+        const xPillIndices = Array.from(new Set(seriesCur.map((_, i) => i).filter(i => i === 0 || i === seriesCur.length - 1 || i % xStep === 0))).slice(0, 6);
+
+        // 2. Focus Intelligence Ice Blue Card (Image 2 Exact Twin — Rhythm / Endurance / Weaknesses)
         const evalDates = dates || Object.keys(hist || {}).filter(k => (hist[k]?.sec || 0) > 0).map(parseDayKey);
         const goalMetDays = evalDates.filter(d => (hist[dayKey(d)]?.sec || 0) >= dayGoalSec).length;
         const evalCount = Math.max(1, evalDates.length);
@@ -1981,29 +2007,61 @@
         const deepShare = ratedCount > 0 ? (m.deepPct ?? 0) : null;
         const unbrokenVal = m.unbrokenPct ?? (compCount > 0 ? 100 : 0);
         const breakSec = agg.breakSec || 0;
-        const patVerdict = m.deltaPct !== null
-          ? `${Math.abs(m.deltaPct)}% ${m.deltaPct >= 0 ? "ahead of" : "behind"} prior`
-          : (agg.sec > 0 ? `${Math.round((agg.sec / Math.max(1, goalTargetSec)) * 100)}% of ${fmtHoursCompact(goalTargetSec)}h goal` : "Ready to start focusing");
-        const patCallouts = [
-          {
-            key: "PEAK & DRIFT",
-            text: patDiag.frictionWindow && (patDiag.frictionPauses > 0 || patDiag.frictionDriftSec > 0)
-              ? `Peak ${m.primeWindow} · Drift & pauses cluster ${patDiag.frictionWindow} (${patDiag.frictionPauses} ${patDiag.frictionPauses === 1 ? "pause" : "pauses"}).`
-              : `Peak ${m.primeWindow} · ${unbrokenVal}% unbroken execution (${m.totalPauses || 0} ${(m.totalPauses || 0) === 1 ? "pause" : "pauses"}).`
-          },
-          {
-            key: exam ? "DEADLINE" : "EXECUTION",
-            text: exam
-              ? `${exam.label}: ${exam.daysLeft}d left · Need ${exam.reqDaily.toFixed(1)}h/d (${Math.round(exam.progressPct || 0)}% done).`
-              : `${deepShare !== null ? `${deepShare}% Deep` : `${compCount}/${Math.max(compCount, totalBlockCount)} finished`} · Avg ${avgBlockSec > 0 ? fmtDur(avgBlockSec) : "0m"}${breakSec > 0 && m.focusBreakRatio ? ` · ${m.focusBreakRatio}:1 rest` : ""}.`
-          },
-          {
-            key: patDiag.idleSubjects.length ? "NEGLECTED" : (cal ? "CALIBRATION" : "RHYTHM"),
-            text: patDiag.idleSubjects.length
-              ? `${patDiag.idleSubjects.slice(0, 2).map(s => `${s.name} (${s.idleDays}d idle)`).join(", ")}${cal ? ` · Est ${cal.ratio}×` : ""}.`
-              : (cal ? `Estimate accuracy (${cal.count}): ${cal.ratio}× (${cal.avgActMin}m actual vs ${cal.avgEstMin}m est).` : `Strongest day: ${bestWd ? `${bestWd.full} (${fmtDur(bestWd.avgSec)}/d avg)` : "log more days"}.`)
+
+        let intelHero = m.primeWindow !== "—" ? m.primeWindow.replace("–", " — ") : "08 — 10 AM";
+        let intelSub = "Peak uninterrupted window";
+        let intelWavePts = [];
+        let intelAxis = ["00", "06", "12", "18", "24"];
+        let intelPeakBand = null;
+        let intelFootL = ["Typical block", avgBlockSec > 0 ? fmtDur(avgBlockSec) : "0m"];
+        let intelFootR = ["Completion", `${m.completionPct ?? 100}%`];
+
+        if (intelMode === "endurance") {
+          intelHero = `${unbrokenVal}% Unbroken`;
+          intelSub = exam ? `Deadline ${exam.label} · Need ${exam.reqDaily.toFixed(1)}h/d (${exam.daysLeft}d left)` : `${goalMetDays}/${evalCount}d met ${goalHours}h goal · Best ${bestWd ? bestWd.short : "—"}`;
+          const last10 = seriesCur.slice(-10);
+          const mxE = Math.max(1800, ...last10.map(x => x.val));
+          intelWavePts = (last10.length >= 2 ? last10 : [{ val: 0 }, { val: 0 }]).map((p, i, arr) => ({
+            x: (i / (arr.length - 1)) * 280,
+            y: 74 - (p.val / mxE) * 60
+          }));
+          intelAxis = [last10[0]?.lbl || "Start", "", "", "", last10[last10.length - 1]?.lbl || "Now"];
+          intelFootL = ["Avg active day", avgActiveDaySec > 0 ? `${fmtDur(avgActiveDaySec)}/d` : "0m"];
+          intelFootR = [breakSec > 0 && m.focusBreakRatio ? "Focus:Break" : "Deep Focus", breakSec > 0 && m.focusBreakRatio ? `${m.focusBreakRatio}:1` : `${deepShare ?? unbrokenVal}%`];
+        } else if (intelMode === "weakness") {
+          const idleTop = patDiag.idleSubjects[0];
+          intelHero = patDiag.frictionWindow && (patDiag.frictionPauses > 0 || patDiag.frictionDriftSec > 0)
+            ? patDiag.frictionWindow.replace("–", " — ")
+            : (idleTop ? `${idleTop.name}` : "Low Friction");
+          intelSub = patDiag.frictionWindow && (patDiag.frictionPauses > 0 || patDiag.frictionDriftSec > 0)
+            ? `Most pauses & drift occur here (${patDiag.frictionPauses} ${patDiag.frictionPauses === 1 ? "pause" : "pauses"})`
+            : (idleTop ? `Neglected for ${idleTop.idleDays} days · Due for a block` : "No recurring drift windows detected yet");
+          const bks = patDiag.twoHour.length ? patDiag.twoHour : Array.from({ length: 12 }, (_, idx) => ({ idx, driftSec: 0, pauseCount: 0 }));
+          const mxW = Math.max(600, ...bks.map(b => (b.driftSec || 0) + (b.pauseCount || 0) * 600));
+          intelWavePts = bks.map((b, i) => ({
+            x: (i / (bks.length - 1)) * 280,
+            y: 74 - (((b.driftSec || 0) + (b.pauseCount || 0) * 600) / mxW) * 60
+          }));
+          intelFootL = ["Est accuracy", cal ? `${cal.ratio}× (${cal.count} tasks)` : "Tag ~rounds"];
+          intelFootR = ["Neglected (3d+)", patDiag.idleSubjects.length ? `${patDiag.idleSubjects.length} subjects` : "0 subjects"];
+        } else {
+          // Default "Rhythm": 24-hour circadian profile matching Image 2
+          const bks = patDiag.twoHour.length ? patDiag.twoHour : Array.from({ length: 12 }, (_, idx) => ({ idx, totalSec: (agg.hourly[idx * 2] || 0) + (agg.hourly[idx * 2 + 1] || 0) }));
+          const mxR = Math.max(1800, ...bks.map(b => b.totalSec || 0));
+          intelWavePts = bks.map((b, i) => ({
+            x: (i / (bks.length - 1)) * 280,
+            y: 74 - ((b.totalSec || 0) / mxR) * 62
+          }));
+          const pkB = bks.reduce((best, cur) => (cur.totalSec || 0) > (best.totalSec || 0) ? cur : best, bks[0]);
+          if (pkB && pkB.totalSec > 0) {
+            const xCenter = (pkB.idx / (bks.length - 1)) * 280;
+            intelPeakBand = { x: Math.max(0, xCenter - 16), w: 32 };
           }
-        ];
+          intelFootL = ["Typical block", avgBlockSec > 0 ? fmtDur(avgBlockSec) : "0m"];
+          intelFootR = ["Completion", `${m.completionPct ?? 100}%`];
+        }
+        const intelLinePath = buildSplinePath(intelWavePts);
+        const intelAreaPath = buildSplinePath(intelWavePts, 78);
 
         // 3. Consistency Heatmap & Foreground Apps Card
         const todayMonIdx = (today.getDay() + 6) % 7;
@@ -2149,31 +2207,70 @@
                 <div class="av-a-num">${esc(trajNum)}</div>
                 <div class="av-a-sub">${esc(trajSub)}</div>
               </div>
-              <span class="av-a-chip">${esc(trajChip)}</span>
+              <span class="av-a-chip">${m.deltaPct !== null ? `${m.deltaPct >= 0 ? "↗ +" : "↘ "}${m.deltaPct}% vs prior` : `Goal ${goalHours}h/d`}</span>
             </div>
-            <div class="av-traj-stage">
-              <div class="av-traj-plot" style="grid-template-columns:repeat(${trajCols}, minmax(0, 1fr))">${trajGoalHtml}${trajPlotHtml}</div>
-              <div class="av-traj-axis" style="grid-template-columns:repeat(${trajCols}, minmax(0, 1fr))">${trajAxisHtml}</div>
+            <div class="av-traj-wrap">
+              <div class="av-traj-canvas" id="avTrajCanvas">
+                <div class="av-traj-ypills">${yTicks.map(t => `<span class="av-traj-ypill">${t}</span>`).join("")}</div>
+                <div class="av-traj-float">
+                  <div class="av-traj-callout">
+                    <small id="avCalloutCurLbl">${esc(curLabel)}</small>
+                    <span class="av-traj-callout-v"><i class="av-traj-dot-cur"></i><span id="avCalloutCurVal">${fmtDur(seriesCur[activeIdx]?.val || 0)}</span></span>
+                  </div>
+                  <div class="av-traj-callout">
+                    <small id="avCalloutCmpLbl">${esc(cmpLabel)}</small>
+                    <span class="av-traj-callout-v"><i class="av-traj-dot-cmp"></i><span id="avCalloutCmpVal">${fmtDur(seriesCmp[activeIdx]?.val || 0)}</span></span>
+                  </div>
+                </div>
+                <svg class="av-traj-svg" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="avSplineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#34D399"/>
+                      <stop offset="55%" stop-color="#38BDF8"/>
+                      <stop offset="100%" stop-color="#60A5FA"/>
+                    </linearGradient>
+                    <pattern id="avHatch" width="8" height="8" patternTransform="rotate(42 0 0)" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,0.085)" stroke-width="2.2"/>
+                    </pattern>
+                  </defs>
+                  <path d="${curArea}" fill="url(#avHatch)"/>
+                  <path d="${cmpLine}" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="${curLine}" fill="none" stroke="url(#avSplineGrad)" stroke-width="2.8" stroke-linecap="round"/>
+                  <line id="avCrossHair" x1="${axPt.x.toFixed(1)}" y1="${padT}" x2="${axPt.x.toFixed(1)}" y2="${baseY}" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                  <circle id="avCrossCmp" cx="${pxPt.x.toFixed(1)}" cy="${pxPt.y.toFixed(1)}" r="3.5" fill="#E5E7EB" stroke="#111215" stroke-width="1.5"/>
+                  <circle id="avCrossCur" cx="${axPt.x.toFixed(1)}" cy="${axPt.y.toFixed(1)}" r="4.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="av-traj-xpills">${xPillIndices.map((idx, i) => `<button class="av-traj-xpill${i === xPillIndices.length - 1 ? " on" : ""}" data-jump="${esc(seriesCur[idx]?.dk || "")}">${esc(seriesCur[idx]?.lbl || "")}</button>`).join("")}</div>
             </div>
           </section>
 
           <section class="av-a-card av-c-pat">
             <div class="av-a-hd">
-              <span class="av-a-title">FOCUS DIAGNOSTIC</span>
+              <span class="av-a-title">FOCUS INTELLIGENCE</span>
               <div class="av-a-pills">
                 <button class="av-a-pill" data-act="copyBrief">Copy Brief</button>
                 <button class="av-a-pill" data-act="copyAiPrompt">AI Prompt</button>
               </div>
             </div>
-            <div class="av-pat-verdict">${esc(patVerdict)}</div>
-            <div class="av-pat-lead">${esc(brief.headline)}</div>
-            <div class="av-pat-list">
-              ${patCallouts.map(c => `<div class="av-pat-item"><span class="av-pat-k">${c.key}</span><span>${esc(c.text)}</span></div>`).join("")}
+            <div class="av-intel-seg">
+              <span class="av-intel-tab${intelMode === "rhythm" ? " on" : ""}" data-intel="rhythm">Rhythm</span>
+              <span class="av-intel-tab${intelMode === "endurance" ? " on" : ""}" data-intel="endurance">Endurance</span>
+              <span class="av-intel-tab${intelMode === "weakness" ? " on" : ""}" data-intel="weakness">Weaknesses</span>
             </div>
-            <div class="av-pat-foot">
-              <span>GOAL MET <strong>${goalMetDays}/${evalCount}D</strong></span>
-              <span>AVG ACTIVE <strong>${avgActiveDaySec > 0 ? fmtDur(avgActiveDaySec).toUpperCase() : "0M"}/D</strong></span>
-              <span>LIFETIME <strong>${(lifeSec / 3600).toFixed(1)}H</strong></span>
+            <div class="av-intel-hero">${esc(intelHero)}</div>
+            <div class="av-intel-sub">${esc(intelSub)}</div>
+            <div class="av-intel-wave">
+              <svg viewBox="0 0 280 80" preserveAspectRatio="none">
+                ${intelPeakBand ? `<rect x="${intelPeakBand.x.toFixed(1)}" y="6" width="${intelPeakBand.w}" height="72" rx="4" fill="rgba(16,17,20,0.09)"/>` : ""}
+                <path d="${intelAreaPath}" fill="rgba(59, 77, 107, 0.18)"/>
+                <path d="${intelLinePath}" fill="none" stroke="#3B4D6B" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+              <div class="av-intel-axis">${intelAxis.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+            </div>
+            <div class="av-intel-foot">
+              <div class="av-intel-fcol"><span class="av-intel-fk">${esc(intelFootL[0])}</span><span class="av-intel-fv">${esc(intelFootL[1])}</span></div>
+              <div class="av-intel-fcol"><span class="av-intel-fk">${esc(intelFootR[0])}</span><span class="av-intel-fv">${esc(intelFootR[1])}</span></div>
             </div>
           </section>
 
@@ -2248,6 +2345,28 @@
             listEl.innerHTML = renderLogRows(periodLogs, logFilter, logSearch);
           });
         }
+        const trajBox = advanceWrap.querySelector("#avTrajCanvas");
+        if (trajBox && cCoords.length) {
+          trajBox.addEventListener("mousemove", (ev) => {
+            const rect = trajBox.getBoundingClientRect();
+            const relX = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * svgW;
+            let bestI = 0, bestD = Infinity;
+            cCoords.forEach((pt, i) => { const d = Math.abs(pt.x - relX); if (d < bestD) { bestD = d; bestI = i; } });
+            const cPt = cCoords[bestI], pPt = pCoords[bestI] || cPt;
+            const ch = advanceWrap.querySelector("#avCrossHair");
+            const cc = advanceWrap.querySelector("#avCrossCur");
+            const cp = advanceWrap.querySelector("#avCrossCmp");
+            if (ch) { ch.setAttribute("x1", cPt.x.toFixed(1)); ch.setAttribute("x2", cPt.x.toFixed(1)); }
+            if (cc) { cc.setAttribute("cx", cPt.x.toFixed(1)); cc.setAttribute("cy", cPt.y.toFixed(1)); }
+            if (cp) { cp.setAttribute("cx", pPt.x.toFixed(1)); cp.setAttribute("cy", pPt.y.toFixed(1)); }
+            const lblCur = advanceWrap.querySelector("#avCalloutCurLbl");
+            const valCur = advanceWrap.querySelector("#avCalloutCurVal");
+            const valCmp = advanceWrap.querySelector("#avCalloutCmpVal");
+            if (lblCur && seriesCur[bestI]?.lbl) lblCur.textContent = `${curLabel} (${seriesCur[bestI].lbl})`;
+            if (valCur) valCur.textContent = fmtDur(seriesCur[bestI]?.val || 0);
+            if (valCmp) valCmp.textContent = fmtDur(seriesCmp[bestI]?.val || 0);
+          });
+        }
       }
 
       let lastComputedBrief = null;
@@ -2263,7 +2382,7 @@
           st.theme || "dark", st.goal || 4, st.examDate || "", st.examTargetHours || 40, st.examLabel || "",
           JSON.stringify(st.milestones || []), st.milestoneSummary?.combinedReqDaily || 0,
           st.activeSession || "", sampleMode ? "1" : "0",
-          range, depthMode, advTelemetryMode, consMode, allocMode, dayKey(anchorDate), sessionFilter, subjectFilter || "",
+          range, depthMode, advTelemetryMode, intelMode, consMode, allocMode, dayKey(anchorDate), sessionFilter, subjectFilter || "",
           logFilter, logSearch, logLimit, aggKey, logSig, st.streakData?.streak || 0
         ].join("#");
       }
@@ -2313,6 +2432,9 @@
         }
         const rangeBtn = e.target.closest("#avRangeSeg button");
         if (rangeBtn) { range = rangeBtn.dataset.range; render(true); return; }
+
+        const intelBtn = e.target.closest("[data-intel]");
+        if (intelBtn && intelBtn.dataset.intel) { intelMode = intelBtn.dataset.intel; render(true); return; }
 
         const consBtn = e.target.closest("[data-cons]");
         if (consBtn && consBtn.dataset.cons) { consMode = consBtn.dataset.cons; render(true); return; }
@@ -2399,6 +2521,8 @@
               setTimeout(() => { actEl.textContent = orig; }, 1400);
             }).catch(() => { });
           }
+        } else if (act === "openFolder") {
+          if (api && api.ui) api.ui("openAnalyticsFolder");
         } else if (act === "openManual") {
           const st = effectiveState();
           const now = new Date();

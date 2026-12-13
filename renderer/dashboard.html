@@ -14,15 +14,12 @@
 
     <nav class="rail">
       <div class="logo" title="Dailo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-          <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35" />
-          <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" />
-          <path d="M12 8v4l2.8 1.8" />
-        </svg>
+        <img src="assets/icon.png" alt="Dailo" style="width:26px;height:26px;border-radius:7px;display:block;object-fit:cover;">
       </div>
-      <button class="ri on" id="railFocus" data-view="focus" title="Focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <button class="ri on" id="railFocus" data-view="focus" title="Focus · Axis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3a9 9 0 0 0 9 9 9 9 0 0 0-9 9 9 9 0 0 0-9-9 9 9 0 0 0 9-9Z" />
+          <path d="M8 4.5H5.5a1 1 0 0 0-1 1V8M16 4.5h2.5a1 1 0 0 1 1 1V8M8 19.5H5.5a1 1 0 0 1-1-1V16M16 19.5h2.5a1 1 0 0 0 1-1V16" />
+          <polygon points="12,9.1 14.9,12 12,14.9 9.1,12" fill="currentColor" stroke="none" />
         </svg></button>
       <button class="ri" id="railAnalytics" title="Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -202,6 +199,17 @@
               <button class="dash-next-btn" id="btnDashNext" title="End session" style="display:none;">End</button>
             </div>
           </div><!-- /workbox -->
+
+          <div class="dash-focus-strip" id="dashFocusStrip" title="Open Analytics">
+            <div class="dash-fs-left">
+              <span class="dash-fs-k">Total Focus</span>
+              <div class="dash-fs-val">
+                <span class="dash-fs-num" id="dashStripTotal">0h</span>
+                <span class="dash-fs-sub" id="dashStripSub">0 sessions · 12w</span>
+              </div>
+            </div>
+            <div class="dash-mini-heat" id="dashMiniHeat" aria-label="12 week focus heatmap"></div>
+          </div>
 
         </div>
 
@@ -398,258 +406,395 @@
         </div>
         <section id="analyticsView" class="view-pane"></section>
         <section id="settingsView" class="view-pane">
-          <div class="settings-wrap">
-            <div class="settings-head">
-              <div>
-                <div class="settings-title">Settings</div>
-                <div class="settings-sub">Configure timer cycles, custom alerts, goal pace, and local backups.</div>
-              </div>
-              <span class="settings-pill">Saved locally · Open Source</span>
-            </div>
-
-            <div class="settings-grid">
-              <!-- Card 1: Timer & Flow -->
-              <div class="set-card">
-                <div class="set-card-h">
-                  <span class="set-card-t">Timer &amp; Flow</span>
-                  <span class="set-card-d">Durations, daily target &amp; cycle</span>
+          <div class="settings-wrap" id="settingsWrap">
+            <aside class="set-sidebar" aria-label="Settings navigation">
+              <div class="set-sidebar-top">
+                <div class="set-search-box">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input id="setSearchInp" type="search" placeholder="Find settings..." autocomplete="off" spellcheck="false" />
                 </div>
-                <div class="set-row">
-                  <span>Quick cadence</span>
-                  <div class="pop-presets" id="setPresets" style="margin:0;">
-                    <button type="button" class="pop-preset-btn" data-p="25,5,15">25 / 5</button>
-                    <button type="button" class="pop-preset-btn" data-p="50,10,20">50 / 10</button>
-                    <button type="button" class="pop-preset-btn" data-p="90,20,30">90 / 20</button>
+              </div>
+
+              <div class="set-nav-grp">
+                <div class="set-nav-k">WORKSPACE</div>
+                <button type="button" class="set-nav-btn on" data-sec="focus">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 3h6"/></svg>
+                  <span>Focus &amp; Timer</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="appearance">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.2 1-2.2 2.2-2.2H18a3 3 0 0 0 3-3A8.5 8.5 0 0 0 12 3Z"/></svg>
+                  <span>Appearance</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="goals">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                  <span>Goals &amp; Milestones</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="sound">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span>Sound &amp; Alerts</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="shortcuts">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+                  <span>Keyboard Shortcuts</span>
+                </button>
+              </div>
+
+              <div class="set-nav-grp">
+                <div class="set-nav-k">APPLICATION</div>
+                <button type="button" class="set-nav-btn" data-sec="integrations">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8h12Z"/></svg>
+                  <span>Integrations</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="data">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                  <span>Data &amp; Backups</span>
+                </button>
+                <button type="button" class="set-nav-btn" data-sec="system">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.4 1.09H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                  <span>System</span>
+                </button>
+              </div>
+
+              <div class="set-sidebar-foot">Dailo · Open source</div>
+            </aside>
+
+            <div class="set-main" id="setMain">
+              <div class="settings-head">
+                <div>
+                  <div class="settings-title">Settings</div>
+                  <div class="settings-sub">Configure timer rhythm, clock faces, ambient backdrops, alerts, and local backups.</div>
+                </div>
+                <span class="settings-pill">Saved locally · Open Source</span>
+              </div>
+
+              <!-- Section 1: Focus & Timer -->
+              <div class="set-section on" data-sec="focus" data-tags="focus timer preset cadence duration short long break countdown round auto flow backlog goal">
+                <div class="set-sec-title">Focus &amp; Timer</div>
+                <div class="set-sec-sub">Configure your focus rhythm and session behaviour.</div>
+                <div class="set-group-k">FOCUS PRESET</div>
+                <div class="set-preset-cards" id="setPresets">
+                  <button type="button" class="set-preset-card" data-p="25,5,15">
+                    <span class="pc-k">Classic</span>
+                    <span class="pc-v">25 / 5</span>
+                    <span class="pc-u">min</span>
+                  </button>
+                  <button type="button" class="set-preset-card" data-p="50,10,20">
+                    <span class="pc-k">Balanced</span>
+                    <span class="pc-v">50 / 10</span>
+                    <span class="pc-u">min</span>
+                  </button>
+                  <button type="button" class="set-preset-card" data-p="90,20,30">
+                    <span class="pc-k">Deep work</span>
+                    <span class="pc-v">90 / 20</span>
+                    <span class="pc-u">min</span>
+                  </button>
+                </div>
+
+                <div class="set-card">
+                  <div class="set-row">
+                    <span>Focus duration<br><small style="color:var(--ink3);font-size:10.5px;">Length of each working block</small></span>
+                    <span class="step" data-k="focus"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span>
+                  </div>
+                  <div class="set-row"><span>Short break</span><span class="step" data-k="short"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                  <div class="set-row"><span>Long break</span><span class="step" data-k="long"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                  <div class="set-row"><span>Countdown</span><span class="step" data-k="countdown"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
+                  <div class="set-row"><span>Long break after</span><span class="step"><button id="loopMinus">−</button><span class="v" style="min-width:70px" id="loopVal">4 Rounds</span><button id="loopPlus">+</button></span></div>
+                  <div class="set-row" title="Daily target hours used for Analytics progress ring &amp; week bars"><span>Daily focus goal</span><span class="step"><button id="goalMinus">−</button><span class="v" style="min-width:56px" id="goalVal">4h / d</span><button id="goalPlus">+</button></span></div>
+                  <div class="set-row" id="rowCurrentSess">
+                    <span>Current round</span>
+                    <span style="display:flex;align-items:center;gap:6px">
+                      <span class="v" id="popCurrentSess" style="min-width:38px;text-align:center;font-weight:600;font-size:11.5px;color:var(--ink)">1 / 4</span>
+                      <button id="btnResetSessCount" class="sess-reset-chip" title="Reset session cycle back to 1">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4">
+                          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                          <path d="M3 3v5h5" />
+                        </svg>
+                        <span>Reset to 1</span>
+                      </button>
+                    </span>
                   </div>
                 </div>
-                <div class="set-row"><span>Focus duration</span><span class="step" data-k="focus"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="set-row"><span>Short break</span><span class="step" data-k="short"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="set-row"><span>Long break</span><span class="step" data-k="long"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="set-row"><span>Countdown</span><span class="step" data-k="countdown"><button data-d="-1">−</button><span class="v"></span><button data-d="1">+</button></span></div>
-                <div class="set-row"><span>Long break after</span><span class="step"><button id="loopMinus">−</button><span class="v" style="min-width:70px" id="loopVal">4 Rounds</span><button id="loopPlus">+</button></span></div>
-                <div class="set-row" title="Daily target hours used for Analytics progress ring &amp; week bars"><span>Daily focus goal</span><span class="step"><button id="goalMinus">−</button><span class="v" style="min-width:56px" id="goalVal">4h / d</span><button id="goalPlus">+</button></span></div>
-                <div class="set-row" id="rowCurrentSess">
-                  <span>Current round</span>
-                  <span style="display:flex;align-items:center;gap:6px">
-                    <span class="v" id="popCurrentSess" style="min-width:38px;text-align:center;font-weight:600;font-size:11.5px;color:var(--ink)">1 / 4</span>
-                    <button id="btnResetSessCount" class="sess-reset-chip" title="Reset session cycle back to 1">
-                      <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4">
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                        <path d="M3 3v5h5" />
-                      </svg>
-                      <span>Reset to 1</span>
-                    </button>
-                  </span>
+
+                <div class="set-group-k">SESSION BEHAVIOUR</div>
+                <div class="set-card">
+                  <div class="set-row" title="Automatically advance Focus → Break → Focus without pausing">
+                    <span>Automatically advance<br><small style="color:var(--ink3);font-size:10.5px;">Begin the next phase automatically.</small></span>
+                    <span class="tgl" id="tglAutoFlow"></span>
+                  </div>
+                  <div class="set-row" title="Fold tasks untouched for 7+ days into Backlog">
+                    <span>Quiet backlog<br><small style="color:var(--ink3);font-size:10.5px;">Fold tasks untouched for 7+ days.</small></span>
+                    <span class="tgl" id="tglBacklog"></span>
+                  </div>
                 </div>
-                <div class="set-row" title="Automatically advance Focus → Break → Focus without pausing"><span>Auto-Flow between phases</span><span class="tgl" id="tglAutoFlow"></span></div>
-                <div class="set-row" title="Fold tasks untouched for 7+ days into Backlog"><span>Quiet backlog (7d+)</span><span class="tgl" id="tglBacklog"></span></div>
               </div>
 
-              <!-- Card 2: Clock & Milestones -->
-              <div class="set-card" id="examGoalCard">
-                <div class="set-card-h">
-                  <span class="set-card-t">Clock &amp; Milestones</span>
-                  <span class="set-card-d">Track deadlines from start date</span>
+              <!-- Section 2: Appearance -->
+              <div class="set-section" data-sec="appearance" data-tags="appearance clock face dots flip text lcd chrono dial split meter ticks theme background black aurora gradient ascii shader">
+                <div class="set-sec-title">Appearance</div>
+                <div class="set-sec-sub">Switch clock face instrumentation and optional ambient background styles.</div>
+
+                <div class="set-group-k">CLOCK FACE</div>
+                <div class="set-card">
+                  <div class="set-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+                    <span>Timer typography &amp; readout</span>
+                    <span class="csrow" id="setCsRow" style="max-width:100%;">
+                      <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ring">Dial</button><button data-cs="split">Dual Ring</button><button data-cs="meter">Meter</button><button data-cs="ticks">Ticks</button>
+                    </span>
+                  </div>
                 </div>
-                <div class="set-row" style="align-items:flex-start;">
-                  <span style="padding-top:4px;">Clock face</span>
-                  <span class="csrow" id="setCsRow" style="max-width:240px;">
-                    <button data-cs="dots">Dots</button><button data-cs="flip">Flip</button><button data-cs="text">Type</button><button data-cs="seg">LCD</button><button data-cs="mono">Chrono</button><button data-cs="ring">Dial</button>
-                  </span>
+
+                <div class="set-group-k">BACKGROUND THEME · EXPERIMENTAL</div>
+                <div class="set-card">
+                  <div class="set-row">
+                    <span>Canvas backdrop<br><small style="color:var(--ink3);font-size:10.5px;">Default stays Obsidian Black; toggle reversible live backdrops.</small></span>
+                    <div class="set-seg" id="setBgModeSeg">
+                      <button type="button" data-bg="black" class="on">Black</button>
+                      <button type="button" data-bg="aurora">Aurora</button>
+                      <button type="button" data-bg="ascii">ASCII</button>
+                    </div>
+                  </div>
+                  <div id="ambientSubControls" style="display:none;flex-direction:column;gap:4px;">
+                    <div class="set-row">
+                      <span>Color palette</span>
+                      <div class="set-seg" id="setBgPresetRow">
+                        <button type="button" data-bp="arctic" class="on">Arctic</button>
+                        <button type="button" data-bp="cyber">Neon</button>
+                        <button type="button" data-bp="amethyst">Violet</button>
+                        <button type="button" data-bp="ember">Ember</button>
+                      </div>
+                    </div>
+                    <div class="set-row">
+                      <span>Intensity</span>
+                      <input type="range" class="set-range" id="rngBgIntensity" min="15" max="100" value="55">
+                    </div>
+                    <div class="set-row">
+                      <span>Motion speed</span>
+                      <input type="range" class="set-range" id="rngBgSpeed" min="20" max="220" value="100">
+                    </div>
+                  </div>
                 </div>
-                <div class="set-row-stack" id="examGoalSection" style="margin-top:4px;padding-top:10px;border-top:1px solid var(--line);">
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-weight:600;color:var(--ink);">Deadlines &amp; Effort Budgets</span>
+              </div>
+
+              <!-- Section 3: Goals & Milestones -->
+              <div class="set-section" data-sec="goals" data-tags="goals milestones deadline exam budget hours date">
+                <div class="set-sec-title">Goals &amp; Milestones</div>
+                <div class="set-sec-sub">Track deadlines and effort budgets across your workspaces.</div>
+                <div class="set-card" id="examGoalCard">
+                  <div class="set-card-h">
+                    <span class="set-card-t">Deadlines &amp; Effort Budgets</span>
                     <span class="set-saved-badge" id="examSavedBadge">Saved ✓</span>
                   </div>
-                  <div class="set-fields-grid">
-                    <div class="set-field">
-                      <span class="set-field-lbl">Milestone Name</span>
-                      <input class="set-inp" id="inpMsTitle" type="text" placeholder="e.g. OS Exam, v1.0 Ship">
+                  <div class="set-row-stack" id="examGoalSection">
+                    <div class="set-fields-grid">
+                      <div class="set-field">
+                        <span class="set-field-lbl">Milestone Name</span>
+                        <input class="set-inp" id="inpMsTitle" type="text" placeholder="e.g. OS Exam, v1.0 Ship">
+                      </div>
+                      <div class="set-field">
+                        <span class="set-field-lbl">Target Date</span>
+                        <input class="set-inp" id="inpSetExamDate" type="date">
+                      </div>
+                      <div class="set-field">
+                        <span class="set-field-lbl">Scope</span>
+                        <select class="set-inp" id="selMsScope">
+                          <option value="all">All Workspaces</option>
+                        </select>
+                      </div>
+                      <div class="set-field">
+                        <span class="set-field-lbl">Effort Hrs (optional)</span>
+                        <input class="set-inp" id="inpMsHours" type="number" min="0" max="2000" placeholder="Countdown only">
+                      </div>
                     </div>
-                    <div class="set-field">
-                      <span class="set-field-lbl">Target Date</span>
-                      <input class="set-inp" id="inpSetExamDate" type="date">
+                    <div class="set-inp-row" style="justify-content:space-between;gap:8px;">
+                      <span class="set-helper" id="msPaceSummary">Counts focus hours logged from creation date onward.</span>
+                      <button class="set-btn primary" id="btnAddMilestone" type="button">+ Add Milestone</button>
                     </div>
-                    <div class="set-field">
-                      <span class="set-field-lbl">Scope</span>
-                      <select class="set-inp" id="selMsScope">
-                        <option value="all">All Workspaces</option>
-                      </select>
-                    </div>
-                    <div class="set-field">
-                      <span class="set-field-lbl">Effort Hrs (optional)</span>
-                      <input class="set-inp" id="inpMsHours" type="number" min="0" max="2000" placeholder="Countdown only">
-                    </div>
-                  </div>
-                  <div class="set-inp-row" style="justify-content:space-between;gap:8px;">
-                    <span class="set-helper" id="msPaceSummary">Counts focus hours logged from creation date onward.</span>
-                    <button class="set-btn primary" id="btnAddMilestone" type="button">+ Add Milestone</button>
-                  </div>
-                  <div class="ms-list" id="msList"></div>
-                </div>
-              </div>
-
-              <!-- Card 3: Audio & Shortcuts -->
-              <div class="set-card">
-                <div class="set-card-h">
-                  <span class="set-card-t">Audio &amp; Fast Shortcuts</span>
-                  <span class="set-card-d">Completion chimes &amp; hotkeys</span>
-                </div>
-                <div class="set-row"><span>Desktop notifications</span><span class="tgl" id="setTglNotify"></span></div>
-                <div class="set-row"><span>Sound alerts</span><span class="tgl" id="setTglSound"></span></div>
-                <div class="set-row"><span>Subtle second tick</span><span class="tgl" id="tglTick"></span></div>
-
-                <div class="snd-group" id="sndGroup" style="margin:2px 0;">
-                  <div class="snd-card">
-                    <div class="snd-info">
-                      <span class="snd-label">Focus end audio</span>
-                      <span class="snd-detail" id="lblFocusSound">Zen Gong</span>
-                    </div>
-                    <div class="snd-ctrls">
-                      <button class="snd-btn" id="btnTestFocusSound" title="Preview Focus Audio">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                      </button>
-                      <button class="snd-select" id="btnPickFocusSound" title="Change Focus Audio">
-                        <span id="txtFocusSound">Zen Gong</span>
-                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="snd-card">
-                    <div class="snd-info">
-                      <span class="snd-label">Break end audio</span>
-                      <span class="snd-detail" id="lblBreakSound">Soft Chime</span>
-                    </div>
-                    <div class="snd-ctrls">
-                      <button class="snd-btn" id="btnTestBreakSound" title="Preview Break Audio">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                      </button>
-                      <button class="snd-select" id="btnPickBreakSound" title="Change Break Audio">
-                        <span id="txtBreakSound">Soft Chime</span>
-                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="kbd-list" id="setKbdList" style="margin-top:4px;padding-top:8px;border-top:1px solid var(--line);">
-                  <div class="kbd-row">
-                    <span>Global Quick Note <button type="button" id="btnTestQuickNote" class="set-tok-chip" style="margin-left:5px;">Open</button></span>
-                    <span class="kbd-cap" id="kbdGlobalNote">Ctrl+Alt+N · Alt+Shift+Q</span>
-                  </div>
-                  <div class="kbd-row"><span>Global Start / Pause</span><span class="kbd-cap" id="kbdGlobalToggle">Alt+Shift+Space</span></div>
-                  <div class="kbd-row"><span>Global Toggle Widget</span><span class="kbd-cap" id="kbdGlobalWidget">Alt+Shift+D</span></div>
-                  <div class="kbd-row"><span>In-App Quick Note · Widget · Clock</span><span class="kbd-cap">N · W · C</span></div>
-                  <div class="kbd-row"><span>Switch Tabs · Palette · Back</span><span class="kbd-cap">Ctrl+1/2/3 · Ctrl+K · Esc</span></div>
-                </div>
-              </div>
-
-              <!-- Card 4: Custom Notification Copy -->
-              <div class="set-card">
-                <div class="set-card-h">
-                  <span class="set-card-t">Notification Messages</span>
-                  <span class="set-saved-badge" id="notifySavedBadge">Saved ✓</span>
-                </div>
-                <div class="set-tok-row">
-                  <span class="set-helper">Click token to insert:</span>
-                  <button type="button" class="set-tok-chip" data-tok="{mins}">{mins}</button>
-                  <button type="button" class="set-tok-chip" data-tok="{task}">{task}</button>
-                </div>
-                <div class="set-fields-2">
-                  <div class="set-field">
-                    <span class="set-field-lbl">Focus Complete Title</span>
-                    <input class="set-inp" id="inpNotifyFocusTitle" type="text" placeholder="Focus session complete">
-                  </div>
-                  <div class="set-field">
-                    <span class="set-field-lbl">Focus Complete Message</span>
-                    <input class="set-inp" id="inpNotifyFocusBody" type="text" placeholder="Time for a break! ({mins}m · {task})">
-                  </div>
-                </div>
-                <div class="set-fields-2">
-                  <div class="set-field">
-                    <span class="set-field-lbl">Break Complete Title</span>
-                    <input class="set-inp" id="inpNotifyBreakTitle" type="text" placeholder="Break finished">
-                  </div>
-                  <div class="set-field">
-                    <span class="set-field-lbl">Break Complete Message</span>
-                    <input class="set-inp" id="inpNotifyBreakBody" type="text" placeholder="Ready for {task}?">
-                  </div>
-                </div>
-                <div class="set-helper">Press Enter or leave any field to save immediately.</div>
-                <div class="set-inp-row" style="justify-content:space-between;margin-top:auto;">
-                  <div class="set-inp-row">
-                    <button class="set-btn" id="btnTestNotifyFocus" type="button">Test Focus Alert</button>
-                    <button class="set-btn" id="btnTestNotifyBreak" type="button">Test Break Alert</button>
-                  </div>
-                  <button class="set-btn" id="btnResetNotifyText" type="button">Reset Defaults</button>
-                </div>
-              </div>
-
-              <!-- Card 5: Updates, Channel & Diagnostics -->
-              <div class="set-card" id="updateHealthCard">
-                <div class="set-card-h">
-                  <span class="set-card-t">Updates &amp; Health</span>
-                  <span class="settings-pill" id="lblAppVersion">v0.1.0</span>
-                </div>
-                <div class="set-row">
-                  <span>Release channel</span>
-                  <div class="pop-presets" id="updChannelSeg" style="margin:0;">
-                    <button type="button" class="pop-preset-btn" data-ch="stable">Stable</button>
-                    <button type="button" class="pop-preset-btn" data-ch="beta">Beta</button>
-                  </div>
-                </div>
-                <div class="set-row" title="Check GitHub Releases quietly in the background without interrupting timers">
-                  <span>Auto-check updates</span>
-                  <span class="tgl" id="tglAutoUpdate"></span>
-                </div>
-                <div class="upd-box">
-                  <div class="upd-box-row">
-                    <span id="updStatusLine">Up to date · Data stays preserved across updates</span>
-                    <span class="health-pill" id="lblStorageHealth">Healthy</span>
-                  </div>
-                  <div class="upd-progress" id="updProgressWrap"><div class="upd-progress-fill" id="updProgressFill"></div></div>
-                </div>
-                <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;margin-top:auto;">
-                  <div class="set-inp-row" style="flex-wrap:wrap;">
-                    <button class="set-btn primary" id="btnCheckUpdates" type="button">Check Updates</button>
-                    <button class="set-btn primary" id="btnInstallUpdate" type="button" style="display:none;">Update &amp; Restart</button>
-                    <button class="set-btn" id="btnOpenRelease" type="button">Releases</button>
-                  </div>
-                  <div class="set-inp-row" style="flex-wrap:wrap;">
-                    <button class="set-btn" id="btnCreateSnapshot" type="button" title="Save safety snapshot before changes">Snapshot</button>
-                    <button class="set-btn" id="btnRestoreBackup" type="button" title="Restore newest safety backup">Recover</button>
-                    <button class="set-btn" id="btnCopyDiag" type="button" title="Copy sanitized diagnostic log JSON">Diagnostics</button>
+                    <div class="ms-list" id="msList"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- Card 6: Vault, Logs & Portability -->
-              <div class="set-card">
-                <div class="set-card-h">
-                  <span class="set-card-t">Obsidian Sync &amp; Backups</span>
-                  <span class="set-card-d">100% local JSON state &amp; Markdown export</span>
-                </div>
-                <div class="set-row" id="rowObsidian" style="cursor:pointer;">
-                  <span>Obsidian Vault / Markdown sync folder</span>
-                  <span style="display:flex;align-items:center;gap:6px;">
-                    <span id="lblObsidianDir" style="font-size:11px;color:var(--ink3);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not linked</span>
-                    <button id="btnClearObsidian" title="Clear custom folder" style="display:none;color:var(--ink3);font-size:12px;padding:0 4px;">×</button>
-                    <span class="set-btn" style="padding:4px 9px;">Choose</span>
-                  </span>
-                </div>
-                <div class="set-row" id="rowOpenLogs" style="cursor:pointer;">
-                  <span>Daily activity JSON / Markdown logs</span>
-                  <span class="set-btn" style="padding:4px 9px;">Open folder</span>
-                </div>
-                <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:auto;">
-                  <div class="set-inp-row" style="flex-wrap:wrap;">
-                    <button class="set-btn primary" id="btnSetExportJson" type="button">Export JSON</button>
-                    <button class="set-btn" id="btnSetImportJson" type="button">Restore JSON…</button>
-                    <button class="set-btn" id="btnSetExportCsv" type="button">Export CSV</button>
-                    <button class="set-btn" id="btnSetCopySummary" type="button">Copy Summary</button>
+              <!-- Section 4: Sound & Alerts -->
+              <div class="set-section" data-sec="sound" data-tags="sound audio chime tick notifications desktop alerts message">
+                <div class="set-sec-title">Sound &amp; Alerts</div>
+                <div class="set-sec-sub">Completion chimes, tactile second tick, and custom notification text.</div>
+                <div class="set-card">
+                  <div class="set-row"><span>Desktop notifications</span><span class="tgl" id="setTglNotify"></span></div>
+                  <div class="set-row"><span>Sound alerts</span><span class="tgl" id="setTglSound"></span></div>
+                  <div class="set-row"><span>Subtle second tick</span><span class="tgl" id="tglTick"></span></div>
+                  <div class="snd-group" id="sndGroup" style="margin:4px 0;">
+                    <div class="snd-card">
+                      <div class="snd-info">
+                        <span class="snd-label">Focus end audio</span>
+                        <span class="snd-detail" id="lblFocusSound">Zen Gong</span>
+                      </div>
+                      <div class="snd-ctrls">
+                        <button class="snd-btn" id="btnTestFocusSound" title="Preview Focus Audio">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </button>
+                        <button class="snd-select" id="btnPickFocusSound" title="Change Focus Audio">
+                          <span id="txtFocusSound">Zen Gong</span>
+                          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="snd-card">
+                      <div class="snd-info">
+                        <span class="snd-label">Break end audio</span>
+                        <span class="snd-detail" id="lblBreakSound">Soft Chime</span>
+                      </div>
+                      <div class="snd-ctrls">
+                        <button class="snd-btn" id="btnTestBreakSound" title="Preview Break Audio">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </button>
+                        <button class="snd-select" id="btnPickBreakSound" title="Change Break Audio">
+                          <span id="txtBreakSound">Soft Chime</span>
+                          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <button class="set-btn danger" id="btnSetResetAn" type="button">Reset Analytics</button>
+                </div>
+
+                <div class="set-card">
+                  <div class="set-card-h">
+                    <span class="set-card-t">Notification Messages</span>
+                    <span class="set-saved-badge" id="notifySavedBadge">Saved ✓</span>
+                  </div>
+                  <div class="set-tok-row">
+                    <span class="set-helper">Click token to insert:</span>
+                    <button type="button" class="set-tok-chip" data-tok="{mins}">{mins}</button>
+                    <button type="button" class="set-tok-chip" data-tok="{task}">{task}</button>
+                  </div>
+                  <div class="set-fields-2">
+                    <div class="set-field">
+                      <span class="set-field-lbl">Focus Complete Title</span>
+                      <input class="set-inp" id="inpNotifyFocusTitle" type="text" placeholder="Focus session complete">
+                    </div>
+                    <div class="set-field">
+                      <span class="set-field-lbl">Focus Complete Message</span>
+                      <input class="set-inp" id="inpNotifyFocusBody" type="text" placeholder="Time for a break! ({mins}m · {task})">
+                    </div>
+                  </div>
+                  <div class="set-fields-2">
+                    <div class="set-field">
+                      <span class="set-field-lbl">Break Complete Title</span>
+                      <input class="set-inp" id="inpNotifyBreakTitle" type="text" placeholder="Break finished">
+                    </div>
+                    <div class="set-field">
+                      <span class="set-field-lbl">Break Complete Message</span>
+                      <input class="set-inp" id="inpNotifyBreakBody" type="text" placeholder="Ready for {task}?">
+                    </div>
+                  </div>
+                  <div class="set-helper">Press Enter or leave any field to save immediately.</div>
+                  <div class="set-inp-row" style="justify-content:space-between;">
+                    <div class="set-inp-row">
+                      <button class="set-btn" id="btnTestNotifyFocus" type="button">Test Focus Alert</button>
+                      <button class="set-btn" id="btnTestNotifyBreak" type="button">Test Break Alert</button>
+                    </div>
+                    <button class="set-btn" id="btnResetNotifyText" type="button">Reset Defaults</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 5: Keyboard Shortcuts -->
+              <div class="set-section" data-sec="shortcuts" data-tags="keyboard shortcuts hotkey global quick note widget clock command palette">
+                <div class="set-sec-title">Keyboard Shortcuts</div>
+                <div class="set-sec-sub">Global OS hotkeys and rapid in-app navigation bindings.</div>
+                <div class="set-card">
+                  <div class="kbd-list" id="setKbdList">
+                    <div class="kbd-row">
+                      <span>Global Quick Note <button type="button" id="btnTestQuickNote" class="set-tok-chip" style="margin-left:5px;">Open</button></span>
+                      <span class="kbd-cap" id="kbdGlobalNote">Ctrl+Alt+N · Alt+Shift+Q</span>
+                    </div>
+                    <div class="kbd-row"><span>Global Start / Pause</span><span class="kbd-cap" id="kbdGlobalToggle">Alt+Shift+Space</span></div>
+                    <div class="kbd-row"><span>Global Toggle Widget</span><span class="kbd-cap" id="kbdGlobalWidget">Alt+Shift+D</span></div>
+                    <div class="kbd-row"><span>In-App Quick Note · Widget · Clock</span><span class="kbd-cap">N · W · C</span></div>
+                    <div class="kbd-row"><span>Switch Tabs · Command Palette · Back</span><span class="kbd-cap">Ctrl+1/2/3 · Ctrl+K · Esc</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 6: Integrations -->
+              <div class="set-section" data-sec="integrations" data-tags="integrations obsidian vault markdown hermes sync logs folder">
+                <div class="set-sec-title">Integrations</div>
+                <div class="set-sec-sub">Local Markdown mirrors and companion agent integration folders.</div>
+                <div class="set-card">
+                  <div class="set-row" id="rowObsidian" style="cursor:pointer;">
+                    <span>Obsidian Vault / Markdown sync folder</span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                      <span id="lblObsidianDir" style="font-size:11px;color:var(--ink3);max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not linked</span>
+                      <button id="btnClearObsidian" title="Clear custom folder" style="display:none;color:var(--ink3);font-size:12px;padding:0 4px;">×</button>
+                      <span class="set-btn" style="padding:4px 9px;">Choose</span>
+                    </span>
+                  </div>
+                  <div class="set-row" id="rowOpenLogs" style="cursor:pointer;">
+                    <span>Daily activity JSON / Markdown logs</span>
+                    <span class="set-btn" style="padding:4px 9px;">Open folder</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 7: Data & Backups -->
+              <div class="set-section" data-sec="data" data-tags="data backups export import json csv analytics folder snapshot restore reset">
+                <div class="set-sec-title">Data &amp; Backups</div>
+                <div class="set-sec-sub">Direct access to local telemetry storage, portable exports, and snapshots.</div>
+                <div class="set-card">
+                  <div class="set-row" id="rowOpenAnalyticsData" style="cursor:pointer;">
+                    <span>Local analytics &amp; state directory<br><small style="color:var(--ink3);font-size:10.5px;">Contains state.json, daily_logs, and Hermes export feeds.</small></span>
+                    <span class="set-btn" style="padding:4px 10px;">Open folder</span>
+                  </div>
+                  <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;padding-top:6px;">
+                    <div class="set-inp-row" style="flex-wrap:wrap;">
+                      <button class="set-btn primary" id="btnSetExportJson" type="button">Export JSON</button>
+                      <button class="set-btn" id="btnSetImportJson" type="button">Restore JSON…</button>
+                      <button class="set-btn" id="btnSetExportCsv" type="button">Export CSV</button>
+                      <button class="set-btn" id="btnSetCopySummary" type="button">Copy Summary</button>
+                    </div>
+                    <button class="set-btn danger" id="btnSetResetAn" type="button">Reset Analytics</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 8: System -->
+              <div class="set-section" data-sec="system" data-tags="system updates channel stable beta release snapshot diagnostics health version">
+                <div class="set-sec-title">System</div>
+                <div class="set-sec-sub">Release channel, auto-updater, integrity checks, and recovery snapshots.</div>
+                <div class="set-card" id="updateHealthCard">
+                  <div class="set-card-h">
+                    <span class="set-card-t">Updates &amp; Health</span>
+                    <span class="settings-pill" id="lblAppVersion">v0.1.0</span>
+                  </div>
+                  <div class="set-row">
+                    <span>Release channel</span>
+                    <div class="pop-presets" id="updChannelSeg" style="margin:0;">
+                      <button type="button" class="pop-preset-btn" data-ch="stable">Stable</button>
+                      <button type="button" class="pop-preset-btn" data-ch="beta">Beta</button>
+                    </div>
+                  </div>
+                  <div class="set-row" title="Check GitHub Releases quietly in the background without interrupting timers">
+                    <span>Auto-check updates</span>
+                    <span class="tgl" id="tglAutoUpdate"></span>
+                  </div>
+                  <div class="upd-box">
+                    <div class="upd-box-row">
+                      <span id="updStatusLine">Up to date · Data stays preserved across updates</span>
+                      <span class="health-pill" id="lblStorageHealth">Healthy</span>
+                    </div>
+                    <div class="upd-progress" id="updProgressWrap"><div class="upd-progress-fill" id="updProgressFill"></div></div>
+                  </div>
+                  <div class="set-inp-row" style="justify-content:space-between;flex-wrap:wrap;">
+                    <div class="set-inp-row" style="flex-wrap:wrap;">
+                      <button class="set-btn primary" id="btnCheckUpdates" type="button">Check Updates</button>
+                      <button class="set-btn primary" id="btnInstallUpdate" type="button" style="display:none;">Update &amp; Restart</button>
+                      <button class="set-btn" id="btnOpenRelease" type="button">Releases</button>
+                    </div>
+                    <div class="set-inp-row" style="flex-wrap:wrap;">
+                      <button class="set-btn" id="btnCreateSnapshot" type="button" title="Save safety snapshot before changes">Snapshot</button>
+                      <button class="set-btn" id="btnRestoreBackup" type="button" title="Restore newest safety backup">Recover</button>
+                      <button class="set-btn" id="btnCopyDiag" type="button" title="Copy sanitized diagnostic log JSON">Diagnostics</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -809,6 +954,7 @@
   <script src="synth.js"></script>
   <script src="../lib/analytics-engine.js"></script>
   <script src="analytics-view.js"></script>
+  <script src="ambient-bg.js"></script>
   <script>
     (() => {
       "use strict";
@@ -1099,6 +1245,38 @@
           if (statExamEl) statExamEl.title = "Add a milestone or deadline";
         }
         buildChart(h);
+        buildMiniHeat(h, sec, sess || (as ? (as.pomos || 0) : 0));
+      }
+
+      function buildMiniHeat(h, totalSec, totalSess) {
+        const hrs = (totalSec || 0) / 3600;
+        if ($("#dashStripTotal")) {
+          $("#dashStripTotal").textContent = (hrs >= 10 ? Math.round(hrs) : Math.round(hrs * 10) / 10) + "h";
+        }
+        if ($("#dashStripSub")) {
+          $("#dashStripSub").textContent = `${totalSess || 0} sessions · 12w`;
+        }
+        const host = $("#dashMiniHeat");
+        if (!host) return;
+        const now = new Date();
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const start = new Date(todayMid.getFullYear(), todayMid.getMonth(), todayMid.getDate() - todayMid.getDay() - 11 * 7);
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < 84; i++) {
+          const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          const cell = document.createElement("i");
+          if (d > todayMid) {
+            cell.className = "future";
+          } else {
+            const mins = Math.round(((h[dayKey(d)] && h[dayKey(d)].sec) || 0) / 60);
+            const lv = mins <= 0 ? 0 : mins < 30 ? 1 : mins < 75 ? 2 : mins < 150 ? 3 : 4;
+            cell.setAttribute("data-l", String(lv));
+            cell.title = `${dayKey(d)}: ${mins}m`;
+          }
+          frag.appendChild(cell);
+        }
+        host.innerHTML = "";
+        host.appendChild(frag);
       }
 
       /* ---- player (widget hosts the audio; this is the remote) ---- */
@@ -1331,10 +1509,18 @@
         }
         if ($("#btnClearObsidian")) $("#btnClearObsidian").style.display = obsDir ? "" : "none";
         const curFocusM = Math.round((s.durations?.focus || 1500) / 60), curShortM = Math.round((s.durations?.short || 300) / 60);
-        $$("#setPresets .pop-preset-btn").forEach(b => {
+        $$("#setPresets button").forEach(b => {
           const [pf, ps] = b.dataset.p.split(",").map(Number);
           b.classList.toggle("on", pf === curFocusM && ps === curShortM);
         });
+        if (window.DailoAmbient) {
+          window.DailoAmbient.apply({
+            mode: (s.settings && s.settings.themeBg) || "black",
+            preset: (s.settings && s.settings.auroraPreset) || "arctic",
+            intensity: (s.settings && typeof s.settings.bgIntensity === "number") ? s.settings.bgIntensity : 0.55,
+            speed: (s.settings && typeof s.settings.bgSpeed === "number") ? s.settings.bgSpeed : 1.0
+          });
+        }
         syncUpdateAndHealthUi(s);
         if (analyticsController) analyticsController.setState(s, false);
         const structList = (s.subtasks || []).map(it => ({ ...it, focusSec: 0 }));
@@ -1681,6 +1867,8 @@
       $("#tglBacklog")?.addEventListener("click", () => api.cmd("setSettings", { autoBacklog: !(cur?.settings?.autoBacklog !== false) }));
       $("#btnBreakBank")?.addEventListener("click", () => api.cmd("useEarnedBreak"));
       $("#rowOpenLogs")?.addEventListener("click", () => api.cmd("openLogsFolder"));
+      $("#rowOpenAnalyticsData")?.addEventListener("click", () => api.ui("openAnalyticsFolder"));
+      $("#dashFocusStrip")?.addEventListener("click", () => switchDashTab("analytics"));
       $("#rowObsidian")?.addEventListener("click", (e) => {
         if (e.target.closest("#btnClearObsidian")) return;
         api.cmd("pickObsidianDir");
@@ -1835,6 +2023,17 @@
       function syncSettingsInputs(s, force = false) {
         if (!s) return;
         const st = s.settings || {};
+        const bgMode = st.themeBg || "black";
+        const bgPreset = st.auroraPreset || "arctic";
+        $$("#setBgModeSeg button").forEach(b => b.classList.toggle("on", b.dataset.bg === bgMode));
+        $$("#setBgPresetRow button").forEach(b => b.classList.toggle("on", b.dataset.bp === bgPreset));
+        if ($("#ambientSubControls")) $("#ambientSubControls").style.display = bgMode === "black" ? "none" : "flex";
+        if ($("#rngBgIntensity") && document.activeElement !== $("#rngBgIntensity")) {
+          $("#rngBgIntensity").value = String(Math.round((typeof st.bgIntensity === "number" ? st.bgIntensity : 0.55) * 100));
+        }
+        if ($("#rngBgSpeed") && document.activeElement !== $("#rngBgSpeed")) {
+          $("#rngBgSpeed").value = String(Math.round((typeof st.bgSpeed === "number" ? st.bgSpeed : 1.0) * 100));
+        }
         if ($("#goalVal")) $("#goalVal").textContent = `${s.goal || 4}h / d`;
         if (s.shortcuts) {
           if ($("#kbdGlobalNote") && s.shortcuts.quickNote?.length) $("#kbdGlobalNote").textContent = s.shortcuts.quickNote.slice(0, 2).join(" · ");
@@ -2047,6 +2246,7 @@
           }
         } else {
           switchDashTab("settings");
+          if (typeof switchSetSection === "function") switchSetSection("system");
           setTimeout(() => $("#updateHealthCard")?.classList.add("flash-focus"), 80);
           setTimeout(() => $("#updateHealthCard")?.classList.remove("flash-focus"), 950);
         }
@@ -2058,11 +2258,64 @@
       });
       $("#btnBannerDismiss")?.addEventListener("click", () => api.cmd("dismissStorageNotice"));
 
-      $$("#setPresets .pop-preset-btn").forEach(b => {
+      function switchSetSection(sec) {
+        const inp = $("#setSearchInp");
+        if (inp && inp.value) {
+          inp.value = "";
+          $("#settingsWrap")?.classList.remove("is-searching");
+          $$(".set-section").forEach(el => el.classList.remove("is-hidden"));
+        }
+        $$(".set-nav-btn").forEach(b => b.classList.toggle("on", b.dataset.sec === sec));
+        $$(".set-section").forEach(el => el.classList.toggle("on", el.dataset.sec === sec));
+        if ($("#setMain")) $("#setMain").scrollTop = 0;
+      }
+      $$(".set-nav-btn").forEach(b => {
+        b.addEventListener("click", () => switchSetSection(b.dataset.sec));
+      });
+      $("#setSearchInp")?.addEventListener("input", (e) => {
+        const q = (e.target.value || "").trim().toLowerCase();
+        const wrap = $("#settingsWrap");
+        if (!wrap) return;
+        wrap.classList.toggle("is-searching", q.length > 0);
+        $$(".set-section").forEach(sec => {
+          if (!q) {
+            sec.classList.remove("is-hidden");
+            return;
+          }
+          const hay = ((sec.dataset.tags || "") + " " + (sec.textContent || "")).toLowerCase();
+          sec.classList.toggle("is-hidden", !hay.includes(q));
+        });
+      });
+
+      $$("#setPresets button").forEach(b => {
         b.addEventListener("click", () => {
           const [focus, short, long] = b.dataset.p.split(",").map(Number);
           api.cmd("setDurations", { focus, short, long });
         });
+      });
+      $$("#setBgModeSeg button").forEach(b => {
+        b.addEventListener("click", () => {
+          const nextMode = b.dataset.bg || "black";
+          api.cmd("setSettings", { themeBg: nextMode });
+          if (window.DailoAmbient) window.DailoAmbient.apply({ mode: nextMode, preset: cur?.settings?.auroraPreset || "arctic", intensity: cur?.settings?.bgIntensity ?? 0.55, speed: cur?.settings?.bgSpeed ?? 1.0 });
+        });
+      });
+      $$("#setBgPresetRow button").forEach(b => {
+        b.addEventListener("click", () => {
+          const nextPreset = b.dataset.bp || "arctic";
+          api.cmd("setSettings", { auroraPreset: nextPreset });
+          if (window.DailoAmbient) window.DailoAmbient.apply({ mode: cur?.settings?.themeBg || "black", preset: nextPreset, intensity: cur?.settings?.bgIntensity ?? 0.55, speed: cur?.settings?.bgSpeed ?? 1.0 });
+        });
+      });
+      $("#rngBgIntensity")?.addEventListener("input", (e) => {
+        const val = Math.max(0.15, Math.min(1, Number(e.target.value) / 100));
+        api.cmd("setSettings", { bgIntensity: val });
+        if (window.DailoAmbient) window.DailoAmbient.apply({ mode: cur?.settings?.themeBg || "black", preset: cur?.settings?.auroraPreset || "arctic", intensity: val, speed: cur?.settings?.bgSpeed ?? 1.0 });
+      });
+      $("#rngBgSpeed")?.addEventListener("input", (e) => {
+        const val = Math.max(0.2, Math.min(2.2, Number(e.target.value) / 100));
+        api.cmd("setSettings", { bgSpeed: val });
+        if (window.DailoAmbient) window.DailoAmbient.apply({ mode: cur?.settings?.themeBg || "black", preset: cur?.settings?.auroraPreset || "arctic", intensity: cur?.settings?.bgIntensity ?? 0.55, speed: val });
       });
       $$("#updChannelSeg button").forEach(b => {
         b.addEventListener("click", () => api.cmd("setUpdateChannel", b.dataset.ch));
@@ -2936,6 +3189,9 @@
           { sec: "Timer", title: "Extend Unbroken Focus (+5m Flow)", tag: "Flow", run: () => api.cmd("extendFlow", 5) },
           { sec: "Timer", title: "Clock Face: Chrono Split", tag: "Clock", run: () => api.cmd("setClockStyle", "mono") },
           { sec: "Timer", title: "Clock Face: Radial Dial", tag: "Clock", run: () => api.cmd("setClockStyle", "ring") },
+          { sec: "Timer", title: "Clock Face: Split Ring", tag: "Clock", run: () => api.cmd("setClockStyle", "split") },
+          { sec: "Timer", title: "Clock Face: Progress Meter", tag: "Clock", run: () => api.cmd("setClockStyle", "meter") },
+          { sec: "Timer", title: "Clock Face: Tick Bars", tag: "Clock", run: () => api.cmd("setClockStyle", "ticks") },
           { sec: "Timer", title: "Reset Timer", tag: "R", run: () => api.cmd("reset") },
           { sec: "Timer", title: "Skip / End Current Phase", tag: "Next", run: () => api.cmd("nextPhase") },
           { sec: "Timer", title: s.mode === "tracking" ? "Return to Pomodoro Intervals" : "Toggle Continuous Loop ∞", tag: "Loop", run: () => api.cmd("toggleLoopFocus") },
@@ -3321,6 +3577,7 @@
       }
       $("#statExam").addEventListener("click", () => {
         switchDashTab("settings");
+        if (typeof switchSetSection === "function") switchSetSection("goals");
         setTimeout(() => {
           const card = $("#examGoalCard");
           const inp = $("#inpSetExamDate");
@@ -3336,7 +3593,7 @@
       $("#addSub").addEventListener("keydown", e => {
         if (e.key === "Enter" && e.target.value.trim()) { api.cmd("addSub", e.target.value.trim()); e.target.value = ""; }
       });
-      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ring"];
+      const ALL_CLOCK_FACES = ["dots", "flip", "text", "seg", "mono", "ring", "split", "meter", "ticks"];
       document.addEventListener("keydown", e => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#cmdkOverlay").classList.contains("open") ? closeCmdK() : openCmdK(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key === "1") { e.preventDefault(); switchDashTab("focus"); return; }

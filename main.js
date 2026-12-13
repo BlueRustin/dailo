@@ -1133,7 +1133,7 @@ const cmds = {
     }
   },
   setTheme() { state.theme = "dark"; },
-  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ring"].includes(v)) state.clockStyle = v; },
+  setClockStyle(v) { if (["dots", "flip", "text", "seg", "mono", "ring", "split", "meter", "ticks"].includes(v)) state.clockStyle = v; },
   setSettings(o) {
     if (!o) return;
     if (!state.settings) state.settings = {};
@@ -1148,6 +1148,20 @@ const cmds = {
     }
     for (const nk of ["notifyFocusTitle", "notifyFocusBody", "notifyBreakTitle", "notifyBreakBody"]) {
       if (typeof o[nk] === "string") state.settings[nk] = o[nk].trim().slice(0, 140);
+    }
+    if (typeof o.themeBg === "string" && ["black", "aurora", "ascii"].includes(o.themeBg)) {
+      state.settings.themeBg = o.themeBg;
+    }
+    if (typeof o.auroraPreset === "string" && ["cyber", "arctic", "amethyst", "ember"].includes(o.auroraPreset)) {
+      state.settings.auroraPreset = o.auroraPreset;
+    }
+    if (o.bgIntensity !== undefined) {
+      const iv = Number(o.bgIntensity);
+      if (Number.isFinite(iv)) state.settings.bgIntensity = Math.max(0.15, Math.min(1, iv));
+    }
+    if (o.bgSpeed !== undefined) {
+      const sv = Number(o.bgSpeed);
+      if (Number.isFinite(sv)) state.settings.bgSpeed = Math.max(0.2, Math.min(2.2, sv));
     }
   },
   checkForUpdates() {
@@ -1688,6 +1702,13 @@ ipcMain.on("ui", (_e, { type, payload }) => {
     }
     case "openDashboard": openDashboard(); break;
     case "openAnalytics": openAnalytics(); break;
+    case "openAnalyticsFolder": {
+      try {
+        if (!fs.existsSync(USER_DATA_DIR)) fs.mkdirSync(USER_DATA_DIR, { recursive: true });
+        shell.openPath(USER_DATA_DIR);
+      } catch (_) { }
+      break;
+    }
     case "manageLibrary": {
       const { shell } = require("electron");
       shell.openPath(MUSIC_DIR);
@@ -2362,37 +2383,42 @@ function trayPng(progress) {
     if (a >= raw[o + 3]) { raw[o] = r; raw[o + 1] = g; raw[o + 2] = b; raw[o + 3] = a; }
   };
   const hasRing = typeof progress === "number" && progress > 0;
-  const cx = 16, cy = hasRing ? 16 : 18;
-  const bodyR = hasRing ? 9.5 : 12.5;
-  // tomato body
+  const cx = 16, cy = 16;
+  const hexR = hasRing ? 8.2 : 11.4;
+  // Crisp isometric Dailo cube mark inside system tray
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const dx = x - cx, dy = y - cy;
-    const d = Math.sqrt(dx * dx + dy * dy);
-    if (d <= bodyR) {
-      const a = Math.max(0, Math.min(1, (bodyR - d) / 1.4));
-      put(x, y, 0xE5, 0x48, 0x4D, Math.round(a * 255));
+    const dx = (x + 0.5) - cx, dy = (y + 0.5) - cy;
+    const kx = -0.8660254, ky = 0.5, kz = 0.5773503;
+    let hx = Math.abs(dy), hy = Math.abs(dx);
+    const dot = 2 * Math.min(kx * hx + ky * hy, 0);
+    hx -= dot * kx; hy -= dot * ky;
+    hx -= Math.max(-kz * hexR, Math.min(kz * hexR, hx));
+    hy -= hexR;
+    const dHex = Math.hypot(hx, hy) * Math.sign(hy) - (hasRing ? 1.4 : 1.9);
+    const hexA = Math.max(0, Math.min(1, 0.55 - dHex));
+    if (hexA > 0) {
+      const cut = dx >= -hexR * 0.85 && dx <= -hexR * 0.14 && dy >= -hexR * 0.35 + dx * 0.55 && dy <= hexR * 0.45 + dx * 0.55;
+      if (!cut) {
+        const cr = Math.round(236 - (dx / hexR) * 14);
+        const cg = Math.round(234 + (dy / hexR) * 6);
+        const cb = Math.round(248 + (dx / hexR) * 7);
+        put(x, y, cr, cg, cb, Math.round(hexA * 255));
+      }
     }
   }
   if (hasRing) {
-    // progress arc, 12 o'clock clockwise
     const lim = progress * Math.PI * 2;
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-      const dx = x - cx, dy = y - cy;
+      const dx = (x + 0.5) - cx, dy = (y + 0.5) - cy;
       const d = Math.sqrt(dx * dx + dy * dy);
-      if (d >= 12.2 && d <= 14.6) {
-        let ang = Math.atan2(dx, -dy); // 0 at top, clockwise
+      if (d >= 12.2 && d <= 14.8) {
+        let ang = Math.atan2(dx, -dy);
         if (ang < 0) ang += Math.PI * 2;
-        const edge = Math.min(1, Math.min(d - 12.2, 14.6 - d) / 0.9);
+        const edge = Math.min(1, Math.min(d - 12.2, 14.8 - d) / 0.85);
         const a = Math.round(edge * 255);
-        if (ang <= lim) put(x, y, 0xFF, 0xFF, 0xFF, a);
-        else put(x, y, 0x88, 0x88, 0x88, Math.round(a * 0.35));
+        if (ang <= lim) put(x, y, 0xC7, 0xD7, 0xEE, a);
+        else put(x, y, 0x88, 0x8C, 0x99, Math.round(a * 0.35));
       }
-    }
-  } else {
-    // idle: classic tomato with leaf
-    for (let y = 1; y <= 8; y++) for (let x = 10; x <= 22; x++) {
-      const dx = x - 16, dy = y - 4.5;
-      if ((dx * dx) / 20 + (dy * dy) / 7 <= 1) put(x, y, 0x3F, 0xA3, 0x4D, 255);
     }
   }
   const ihdr = Buffer.alloc(13);
